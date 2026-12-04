@@ -26,10 +26,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=202612041708">
+<link rel="stylesheet" href="assets/css/site.css?v=202612041829">
 <script>document.documentElement.classList.add('js')</script>
-<script src="assets/js/config.js?v=202612041708"></script>
-<script src="assets/js/site.js?v=202612041708" defer></script>
+<script src="assets/js/config.js?v=202612041829"></script>
+<script src="assets/js/site.js?v=202612041829" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"OneIWS","url":"https://www.oneiws.com/","logo":"https://www.oneiws.com/icon-512.png","slogan":"One Connected Workspace.","description":"AI-powered intelligent digital workspace","email":"hazem.hassan@oneiws.com","telephone":"+971567905905","founder":{"@type":"Person","name":"Hazem Hassan","jobTitle":"Co-founder"}}
 </script>
@@ -801,23 +801,23 @@
           <div class="field full"><label for="df-msg">Message<span class="opt">Optional</span></label><div class="control"><textarea id="df-msg" name="message" placeholder="Tell us what you'd like to see" maxlength="2000"></textarea></div></div>
         </div>
         <p class="consent">We use these details only to arrange your demo. See our <a href="privacy.html">Privacy notice</a>.</p>
-        <p class="caption muted" data-mode="mail">Book a Demo opens your email app with these details filled in. Press send to finish.</p>
+        <p class="caption muted" data-mailnote>Book a Demo opens your email app with these details filled in. Press send to finish.</p>
         <button type="submit" class="btn btn-primary btn-lg btn-block" data-submit><span data-label>Book a Demo</span></button>
       </form>
 
       <div class="form-card success" id="demo-success" tabindex="-1" hidden aria-labelledby="ds-title">
         <span class="ok-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <h3 class="h3" id="ds-title"><span data-mode="otp">Thank you, <span data-first></span>. Your request is in.</span><span data-mode="mail">Almost done, <span data-first></span>.</span></h3>
-        <p class="mist" data-mode="otp">We'll email <b data-email></b> to confirm a time<span data-date-clause>, starting from your preferred date of <span data-date-long></span></span>.</p>
-        <p class="mist" data-mode="mail">Your email app should now show your request to hazem.hassan@oneiws.com. Press send, and we'll reply to <b data-email></b> to confirm a time.</p>
+        <h3 class="h3" id="ds-title">Thank you. Your request is in.</h3>
+        <p class="mist" data-sent>We'll email <b data-email></b> to confirm a time<span data-date-clause>, starting from your preferred date of <span data-date-long></span></span>.</p>
+        <p class="mist" data-mailed hidden>Your email app should now show your request to hazem.hassan@oneiws.com. Press send, and we'll reply to <b data-email></b> to confirm a time.</p>
         <dl class="summary-list">
           <div><dt>Area of interest</dt><dd data-area></dd></div>
           <div data-date-row><dt>Preferred date</dt><dd data-date></dd></div>
           <div><dt>Organization</dt><dd data-org></dd></div>
         </dl>
-        <p class="body-sr mist" data-mode="mail">Nothing opened? Email <a class="cyan" href="mailto:hazem.hassan@oneiws.com">hazem.hassan@oneiws.com</a> or call <a class="cyan" href="tel:+971567905905">+971 56 790 5905</a>.</p>
+        <p class="body-sr mist" data-mailed hidden>Nothing opened? Email <a class="cyan" href="mailto:hazem.hassan@oneiws.com">hazem.hassan@oneiws.com</a> or call <a class="cyan" href="tel:+971567905905">+971 56 790 5905</a>.</p>
         <div class="succ-btns">
-          <a class="btn btn-primary btn-lg" href="mailto:hazem.hassan@oneiws.com?subject=OneIWS%20demo%20request" data-mailagain data-mode="mail"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Open email again</a>
+          <a class="btn btn-primary btn-lg" href="mailto:hazem.hassan@oneiws.com?subject=OneIWS%20demo%20request" data-mailagain data-mailed hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Open email again</a>
           <button type="button" class="btn btn-secondary btn-lg" data-again><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>Send another request</button>
         </div>
       </div>
@@ -968,7 +968,7 @@
       <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <span class="ok-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
-    <h2 class="h3" tabindex="-1">You're in, <span data-name></span>.</h2>
+    <h2 class="h3" tabindex="-1">You're in.</h2>
     <p class="body-sr mist">The product tour is unlocked on this device for 30 days. Explore all eight areas and enlarge any screen.</p>
     <div class="access-rows">
       <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span data-verified-by></span></div>
@@ -982,7 +982,7 @@
   <div class="pane" data-pane="mailsent" hidden>
     <div class="a-top"><span class="tag tag--green"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Request ready to send</span><button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
     <span class="ok-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-    <h2 class="h3" tabindex="-1">Almost done, <span data-name></span>.</h2>
+    <h2 class="h3" tabindex="-1">Almost done.</h2>
     <p class="body-sr mist">Your email app should now show your request to hazem.hassan@oneiws.com. Press send, and we'll reply with access to the tour.</p>
     <div class="access-rows"><div><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Nothing opened? Email <a class="cyan" href="mailto:hazem.hassan@oneiws.com">hazem.hassan@oneiws.com</a> with your name, job title and company.</span></div></div>
     <div class="a-foot"><button type="button" class="btn btn-primary btn-lg" data-close>Done</button><a class="btn btn-secondary btn-lg" href="mailto:hazem.hassan@oneiws.com?subject=OneIWS%20product%20tour%20access&amp;body=Hello%20OneIWS%20team%2C%0A%0AI%27d%20like%20access%20to%20the%20OneIWS%20product%20tour.%0A%0AName%3A%0AJob%20title%3A%0ACompany%3A%0ABusiness%20email%3A%0AMobile%20number%3A%0A%0AThanks%2C%0A" data-mailagain><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Open email again</a></div>

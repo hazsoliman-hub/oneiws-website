@@ -392,7 +392,12 @@
   }
   function demoSuccess(v) {
     var dt = parseDate(v.date);
-    $$('[data-first]', demoOk).forEach(function (el) { el.textContent = firstName(v.name); });
+    var n = firstName(v.name), mailed = !CFG.demoApi;
+    d.getElementById('ds-title').textContent = mailed
+      ? (n ? 'Almost done, ' + n + '.' : 'Almost done.')
+      : (n ? 'Thank you, ' + n + '. Your request is in.' : 'Thank you. Your request is in.');
+    $$('[data-sent]', demoOk).forEach(function (el) { el.hidden = mailed; });
+    $$('[data-mailed]', demoOk).forEach(function (el) { el.hidden = !mailed; });
     $$('[data-email]', demoOk).forEach(function (el) { el.textContent = v.email; });
     $('[data-area]', demoOk).textContent = v.area;
     $('[data-org]', demoOk).textContent = v.organization;
@@ -404,6 +409,7 @@
     focusEl(demoOk);
   }
   if (demo) {
+    if (CFG.demoApi) $$('[data-mailnote]', demo).forEach(function (el) { el.hidden = true; });
     liveValidate(demo);
     on(demo, 'submit', function (e) {
       e.preventDefault();

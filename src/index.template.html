@@ -801,23 +801,23 @@
           <div class="field full"><label for="df-msg">Message<span class="opt">Optional</span></label><div class="control"><textarea id="df-msg" name="message" placeholder="Tell us what you'd like to see" maxlength="2000"></textarea></div></div>
         </div>
         <p class="consent">We use these details only to arrange your demo. See our <a href="privacy.html">Privacy notice</a>.</p>
-        <p class="caption muted" data-mode="mail">Book a Demo opens your email app with these details filled in. Press send to finish.</p>
+        <p class="caption muted" data-mailnote>Book a Demo opens your email app with these details filled in. Press send to finish.</p>
         <button type="submit" class="btn btn-primary btn-lg btn-block" data-submit><span data-label>Book a Demo</span></button>
       </form>
 
       <div class="form-card success" id="demo-success" tabindex="-1" hidden aria-labelledby="ds-title">
         <span class="ok-icon" aria-hidden="true">{{icon:circle-check}}</span>
-        <h3 class="h3" id="ds-title"><span data-mode="otp">Thank you, <span data-first></span>. Your request is in.</span><span data-mode="mail">Almost done, <span data-first></span>.</span></h3>
-        <p class="mist" data-mode="otp">We'll email <b data-email></b> to confirm a time<span data-date-clause>, starting from your preferred date of <span data-date-long></span></span>.</p>
-        <p class="mist" data-mode="mail">Your email app should now show your request to {{email}}. Press send, and we'll reply to <b data-email></b> to confirm a time.</p>
+        <h3 class="h3" id="ds-title">Thank you. Your request is in.</h3>
+        <p class="mist" data-sent>We'll email <b data-email></b> to confirm a time<span data-date-clause>, starting from your preferred date of <span data-date-long></span></span>.</p>
+        <p class="mist" data-mailed hidden>Your email app should now show your request to {{email}}. Press send, and we'll reply to <b data-email></b> to confirm a time.</p>
         <dl class="summary-list">
           <div><dt>Area of interest</dt><dd data-area></dd></div>
           <div data-date-row><dt>Preferred date</dt><dd data-date></dd></div>
           <div><dt>Organization</dt><dd data-org></dd></div>
         </dl>
-        <p class="body-sr mist" data-mode="mail">Nothing opened? Email <a class="cyan" href="mailto:{{email}}">{{email}}</a> or call <a class="cyan" href="tel:{{tel}}">{{phone}}</a>.</p>
+        <p class="body-sr mist" data-mailed hidden>Nothing opened? Email <a class="cyan" href="mailto:{{email}}">{{email}}</a> or call <a class="cyan" href="tel:{{tel}}">{{phone}}</a>.</p>
         <div class="succ-btns">
-          <a class="btn btn-primary btn-lg" href="{{mailto:demo}}" data-mailagain data-mode="mail">{{icon:mail}}Open email again</a>
+          <a class="btn btn-primary btn-lg" href="{{mailto:demo}}" data-mailagain data-mailed hidden>{{icon:mail}}Open email again</a>
           <button type="button" class="btn btn-secondary btn-lg" data-again>{{icon:refresh-cw}}Send another request</button>
         </div>
       </div>
@@ -968,7 +968,7 @@
       <button type="button" class="icon-btn" data-close aria-label="Close">{{icon:x}}</button>
     </div>
     <span class="ok-icon" aria-hidden="true">{{icon:circle-check}}</span>
-    <h2 class="h3" tabindex="-1">You're in, <span data-name></span>.</h2>
+    <h2 class="h3" tabindex="-1">You're in.</h2>
     <p class="body-sr mist">The product tour is unlocked on this device for 30 days. Explore all eight areas and enlarge any screen.</p>
     <div class="access-rows">
       <div>{{icon:shield-check}}<span data-verified-by></span></div>
@@ -982,7 +982,7 @@
   <div class="pane" data-pane="mailsent" hidden>
     <div class="a-top"><span class="tag tag--green">{{icon:mail}}Request ready to send</span><button type="button" class="icon-btn" data-close aria-label="Close">{{icon:x}}</button></div>
     <span class="ok-icon" aria-hidden="true">{{icon:mail}}</span>
-    <h2 class="h3" tabindex="-1">Almost done, <span data-name></span>.</h2>
+    <h2 class="h3" tabindex="-1">Almost done.</h2>
     <p class="body-sr mist">Your email app should now show your request to {{email}}. Press send, and we'll reply with access to the tour.</p>
     <div class="access-rows"><div>{{icon:info}}<span>Nothing opened? Email <a class="cyan" href="mailto:{{email}}">{{email}}</a> with your name, job title and company.</span></div></div>
     <div class="a-foot"><button type="button" class="btn btn-primary btn-lg" data-close>Done</button><a class="btn btn-secondary btn-lg" href="{{mailto:access}}" data-mailagain>{{icon:mail}}Open email again</a></div>
