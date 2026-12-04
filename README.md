@@ -1,0 +1,90 @@
+# www.oneiws.com
+
+The OneIWS website: one static page plus privacy, terms and 404 pages. GitHub Pages serves it from the `docs/` folder.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `docs/` | The published website. Everything here is public. |
+| `docs/assets/js/config.js` | Site settings (contact email, verification service, demo service). The build never overwrites it. |
+| `src/index.template.html` | Home page template. `{{icon:name}}`, `{{mark:...}}` and similar placeholders are filled by the build. |
+| `src/site.css`, `src/site.js` | Styles and behaviour. Plain CSS and JavaScript, no frameworks. |
+| `src/build.py` | Builds `docs/` from `src/`. Also writes the privacy, terms and 404 pages, the sitemap and the CNAME file. |
+| `src/mark/` | Generates the OneIWS mark (SVG). |
+| `src/icons/` | Lucide icons used on the site. |
+
+## Edit and build
+
+```
+python3 src/build.py
+```
+
+Python 3 only. Open `docs/index.html` through a local web server to check it, for example `cd docs && python3 -m http.server 8765`.
+
+## Content rules
+
+- Do not add statistics, percentages, guarantees, certifications or compliance claims that cannot be evidenced.
+- Keep capability statuses current (Available, In pilot, Planned, Coming soon) and update the "Statuses as of" date when they change.
+- Use sample data only.
+- **Never commit product screenshots or the demo video to this repository.** The repository and the website are public. Product screens are shown only to verified visitors, through short-lived links from the verification service.
+
+## Product tour access
+
+The product screens and demo video are for verified visitors.
+
+**Today (no verification service):** the access form opens the visitor's email app with their details filled in, addressed to the contact email in `config.js`. You reply with access.
+
+**With a verification service:** set `accessApi` in `docs/assets/js/config.js` to its base URL. The page then switches to one-time codes by email or SMS. Before switching it on, update the privacy notice in `src/build.py` and rebuild.
+
+The service must provide these endpoints. Requests and responses are JSON, and every request is sent with credentials, so the service must set CORS headers for `https://www.oneiws.com` with `Access-Control-Allow-Credentials: true`.
+
+| Endpoint | Request | Success response |
+| --- | --- | --- |
+| `GET /session` | (cookie) | `{ ok: true, name, contact, channel, until, tour }`. Return `200` with `{ ok: false }` when there is no session. |
+| `POST /start` | `{ name, title, company, size, email, mobile, channel: "email" or "sms", consent: true }` | `{ ok: true, requestId, sentTo, expiresIn: 600, resendIn: 30 }` |
+| `POST /returning` | `{ contact, channel }` | Same as `/start`. Respond the same way whether or not the contact is registered. |
+| `POST /resend` | `{ requestId, channel }` | Same as `/start` |
+| `POST /verify` | `{ requestId, code }` | `{ ok: true, name, contact, channel, until, tour, visitor }`, and set the session cookie |
+
+Errors: `400` with `{ fields: { email: "message" } }` for invalid details; `400` with `{ error: "wrong_code", attemptsLeft }`; `410` or `{ error: "expired" }` for an expired code; `{ error: "locked" }` after too many wrong codes; `429` when rate-limited.
+
+`tour` describes the screens and the video, all as short-lived signed HTTPS links:
+
+```json
+{
+  "screens": {
+    "cc":   { "src": "https://...", "full": "https://...", "alt": "...", "caption": "...", "ring": [10, 20, 30, 25] },
+    "pp": {}, "fin": {}, "wf": {}, "ops": {}, "meet": {}, "rep": {}, "nav": {}
+  },
+  "video": { "src": "https://....mp4", "poster": "https://...", "captions": "https://....vtt", "transcript": "https://..." }
+}
+```
+
+`ring` is an optional highlight box in percent of the screen (left, top, width, height). Video and captions are loaded with `crossorigin="anonymous"`, so the storage service needs CORS for them too.
+
+Rules for the service: 6-digit codes valid for 10 minutes, stored only as a hash; 5 wrong entries per code; resend after 30 seconds; at most 3 codes per 15 minutes per email, phone number and IP address; bot protection before any code is sent; a signed, HTTP-only, secure cookie valid for 30 days; screens and video kept in private storage. If you add a bot challenge such as Cloudflare Turnstile, add its domains to the Content-Security-Policy in `src/build.py`.
+
+## Book a Demo
+
+Today the form opens the visitor's email app with the request filled in. To send requests to a service instead, set `demoApi` in `config.js` to a URL that accepts a JSON `POST` of `{ name, email, organization, title, area, date, message }` and returns `2xx`.
+
+## Deployment
+
+GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/docs`. Custom domain `www.oneiws.com`, with Enforce HTTPS on.
+
+DNS for oneiws.com:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| CNAME | `www` | `hazsoliman-hub.github.io` |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+
+Keep the email records (MX and TXT) as they are.
+
+## Credits
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
