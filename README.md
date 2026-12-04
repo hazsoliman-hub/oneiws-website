@@ -1,6 +1,6 @@
 # www.oneiws.com
 
-The OneIWS website: one static page plus privacy, terms and 404 pages. GitHub Pages serves it from the `docs/` folder.
+The OneIWS website: one static page plus privacy, terms and 404 pages. Azure Static Web Apps serves the `docs/` folder.
 
 ## Layout
 
@@ -10,7 +10,8 @@ The OneIWS website: one static page plus privacy, terms and 404 pages. GitHub Pa
 | `docs/assets/js/config.js` | Site settings (contact email, verification service, demo service). The build never overwrites it. |
 | `src/index.template.html` | Home page template. `{{icon:name}}`, `{{mark:...}}` and similar placeholders are filled by the build. |
 | `src/site.css`, `src/site.js` | Styles and behaviour. Plain CSS and JavaScript, no frameworks. |
-| `src/build.py` | Builds `docs/` from `src/`. Also writes the privacy, terms and 404 pages, the sitemap and the CNAME file. |
+| `src/build.py` | Builds `docs/` from `src/`. Also writes the privacy, terms and 404 pages, the sitemap and `staticwebapp.config.json`. |
+| `.github/workflows/azure-static-web-apps.yml` | Uploads `docs/` to Azure whenever it changes on `main`. |
 | `src/mark/` | Generates the OneIWS mark (SVG). |
 | `src/icons/` | Lucide icons used on the site. |
 
@@ -71,19 +72,22 @@ Today the form opens the visitor's email app with the request filled in. To send
 
 ## Deployment
 
-GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/docs`. Custom domain `www.oneiws.com`, with Enforce HTTPS on.
+Hosting: Azure Static Web App `swa-oneiws-website-prod` (Free plan) in resource group `rg-oneiws-website-prod`.
+Temporary address: https://yellow-sea-00aec530f.3.azurestaticapps.net
 
-DNS for oneiws.com:
+Every push to `main` that changes `docs/` runs the workflow in `.github/workflows/azure-static-web-apps.yml`. It uploads `docs/` as it is; Azure runs no build step.
 
-| Type | Host | Value |
-| --- | --- | --- |
-| CNAME | `www` | `hazsoliman-hub.github.io` |
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
+One-time setup:
 
-Keep the email records (MX and TXT) as they are.
+1. In the Azure portal, open `swa-oneiws-website-prod` → Overview → **Manage deployment token**, and copy the token.
+2. In this repository on GitHub: Settings → Secrets and variables → Actions → **New repository secret**. Name: `AZURE_STATIC_WEB_APPS_API_TOKEN`. Value: the token.
+3. Actions → **Deploy to Azure Static Web Apps** → **Run workflow**.
+
+If the token is ever exposed, reset it in the same Azure screen and update the secret.
+
+`docs/staticwebapp.config.json` is written by the build. It sets the security headers (including the Content-Security-Policy), caching and the 404 page. Change the policy in `src/build.py`, not in the generated file.
+
+Custom domain (later): add `oneiws.com` and `www.oneiws.com` under the Static Web App's Custom domains, then add the DNS records Azure shows in Porkbun. Keep the email records (MX and TXT) as they are.
 
 ## Credits
 

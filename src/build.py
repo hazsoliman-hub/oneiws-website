@@ -1,4 +1,4 @@
-"""Build www.oneiws.com into ../docs, which GitHub Pages serves.
+"""Build www.oneiws.com into ../docs, which Azure Static Web Apps serves.
 
     python3 src/build.py
 
@@ -275,7 +275,7 @@ write("privacy.html", page(
 <h2>Cookies and tracking</h2>
 <p>This website does not use cookies, analytics or advertising trackers. Fonts and images are served from this website, so no other services are loaded while you browse.</p>
 <h2>Hosting</h2>
-<p>The website is hosted on GitHub Pages. GitHub may record technical data such as your IP address to keep the service secure, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+<p>The website is hosted on Microsoft Azure. Microsoft may record technical data such as your IP address to deliver the website and keep it secure, as described in the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</p>
 <p style="margin-top:36px" class="body-s muted">Last updated: 4 December 2026</p>""",
     "https://www.oneiws.com/privacy.html"))
 
@@ -333,6 +333,26 @@ write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>https://www.oneiws.com/terms.html</loc><lastmod>{TODAY}</lastmod></url>
 </urlset>
 """)
-write("CNAME", "www.oneiws.com\n")
-write(".nojekyll", "")
+# Azure Static Web Apps settings: security headers, caching and the 404 page
+SWA_CONFIG = {
+    "responseOverrides": {"404": {"rewrite": "/404.html", "statusCode": 404}},
+    "routes": [
+        {"route": "/assets/js/config.js", "headers": {"Cache-Control": "no-cache"}},
+        {"route": "/assets/fonts/*", "headers": {"Cache-Control": "public, max-age=31536000, immutable"}},
+        {"route": "/assets/css/*", "headers": {"Cache-Control": "public, max-age=604800"}},
+        {"route": "/assets/js/*", "headers": {"Cache-Control": "public, max-age=604800"}},
+        {"route": "/assets/img/*", "headers": {"Cache-Control": "public, max-age=604800"}},
+    ],
+    "globalHeaders": {
+        "Content-Security-Policy": CSP + "; frame-ancestors 'none'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+        "Strict-Transport-Security": "max-age=31536000",
+    },
+    "mimeTypes": {".webmanifest": "application/manifest+json"},
+}
+import json  # noqa: E402
+write("staticwebapp.config.json", json.dumps(SWA_CONFIG, indent=2) + "\n")
 print("built", VERSION, os.path.getsize(os.path.join(OUT, "index.html")), "bytes ·", len(_icons), "icons")
