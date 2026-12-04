@@ -1,0 +1,65 @@
+<section class="section demo" id="demo" aria-labelledby="demo-title">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap demo-grid">
+    <div class="demo-copy reveal">
+      <header class="section-head">
+        <span class="label cyan">Book a Demo</span>
+        <h2 class="h2" id="demo-title">See OneIWS with<br><span class="accent">your own workflows.</span></h2>
+        <p class="body-l mist">Tell us what you'd like to explore, and we'll tailor the walkthrough to your organization.</p>
+      </header>
+      <div class="expect">
+        <h3 class="h4">What to expect</h3>
+        <ul class="stack" style="gap:14px">
+          <li><span class="tile tile-28 tile--green">{{icon:check}}</span>A walkthrough of the areas you choose</li>
+          <li><span class="tile tile-28 tile--green">{{icon:check}}</span>Answers on hosting, security and integrations</li>
+          <li><span class="tile tile-28 tile--green">{{icon:check}}</span>A clear next step, with no obligation</li>
+        </ul>
+      </div>
+      <p class="expect-line">{{icon:check}}A tailored walkthrough, clear answers, no obligation.</p>
+    </div>
+
+    <div class="form-slot reveal">
+      <form class="form-card" id="demo-form" novalidate aria-labelledby="df-head" action="{{mailto:demo}}" method="get">
+        <div class="fh"><h3 class="h4" id="df-head">Request a demo</h3><p class="caption muted">Fields marked <span class="cyan">*</span> are required.</p></div>
+        <div class="alert" id="df-alert" role="alert" tabindex="-1" hidden>{{icon:circle-alert}}<div><p data-alert-text>Please complete the required fields highlighted below.</p><ul class="err-links"></ul></div></div>
+        <div class="fgrid">
+          <div class="field"><label for="df-name">Full name<span class="req" aria-hidden="true">*</span></label><div class="control"><input id="df-name" name="name" autocomplete="name" placeholder="Your full name" required data-err="Enter your full name"></div><p class="ferr" id="df-name-err"></p></div>
+          <div class="field"><label for="df-email">Business email<span class="req" aria-hidden="true">*</span></label><div class="control"><input id="df-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@company.com" required data-err="Enter a business email, like name@company.com"></div><p class="ferr" id="df-email-err"></p></div>
+          <div class="field"><label for="df-org">Organization<span class="req" aria-hidden="true">*</span></label><div class="control"><input id="df-org" name="organization" autocomplete="organization" placeholder="Your organization" required data-err="Enter your organization's name"></div><p class="ferr" id="df-org-err"></p></div>
+          <div class="field"><label for="df-title">Job title<span class="req" aria-hidden="true">*</span></label><div class="control"><input id="df-title" name="title" autocomplete="organization-title" placeholder="Your job title" required data-err="Enter your job title"></div><p class="ferr" id="df-title-err"></p></div>
+          <div class="field"><label for="df-area">Area of interest<span class="req" aria-hidden="true">*</span></label><div class="control"><select id="df-area" name="area" required data-err="Choose an area of interest"><option value="" selected disabled>Choose an area</option><option>Executive AI Command Center</option><option>Portfolio &amp; projects</option><option>Finance &amp; procurement</option><option>Workforce &amp; resources</option><option>Operations &amp; services (coming soon)</option><option>Meetings &amp; collaboration</option><option>Reporting &amp; presentations</option><option>One WS AI</option><option>Hosting, security and integrations</option><option>The whole workspace</option></select>{{icon:chevron-down}}</div><p class="ferr" id="df-area-err"></p></div>
+          <div class="field"><label for="df-date">Preferred meeting date<span class="opt">Optional</span></label><div class="control"><input id="df-date" name="date" type="date" data-err="Choose a date from today onwards">{{icon:calendar}}<span class="ph" aria-hidden="true">Choose a date</span></div><p class="ferr" id="df-date-err"></p></div>
+          <div class="field full"><label for="df-msg">Message<span class="opt">Optional</span></label><div class="control"><textarea id="df-msg" name="message" placeholder="Tell us what you'd like to see" maxlength="2000"></textarea></div></div>
+        </div>
+        <p class="consent">We use these details only to arrange your demo. See our <a href="/privacy.html">Privacy notice</a>.</p>
+        <p class="caption muted" data-mailnote>Book a Demo opens your email app with these details filled in. Press send to finish.</p>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" data-submit><span data-label>Book a Demo</span></button>
+      </form>
+
+      <div class="form-card success" id="demo-success" tabindex="-1" hidden aria-labelledby="ds-title">
+        <span class="ok-icon" aria-hidden="true">{{icon:circle-check}}</span>
+        <h3 class="h3" id="ds-title">Thank you. Your request is in.</h3>
+        <p class="mist" data-sent>We'll email <b data-email></b> to confirm a time<span data-date-clause>, starting from your preferred date of <span data-date-long></span></span>.</p>
+        <p class="mist" data-mailed hidden>Your email app should now show your request to {{email}}. Press send, and we'll reply to <b data-email></b> to confirm a time.</p>
+        <dl class="summary-list">
+          <div><dt>Area of interest</dt><dd data-area></dd></div>
+          <div data-date-row><dt>Preferred date</dt><dd data-date></dd></div>
+          <div><dt>Organization</dt><dd data-org></dd></div>
+        </dl>
+        <p class="body-sr mist" data-mailed hidden>Nothing opened? Email <a class="cyan" href="mailto:{{email}}">{{email}}</a> or call <a class="cyan" href="tel:{{tel}}">{{phone}}</a>.</p>
+        <div class="succ-btns">
+          <a class="btn btn-primary btn-lg" href="{{mailto:demo}}" data-mailagain data-mailed hidden>{{icon:mail}}Open email again</a>
+          <button type="button" class="btn btn-secondary btn-lg" data-again>{{icon:refresh-cw}}Send another request</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card contact-card reveal">
+      <h3 class="h4">Contact us</h3>
+      <p class="body-sr mist hide-m">Prefer to talk first? Reach OneIWS directly.</p>
+      <a href="mailto:{{email}}"><span class="tile tile-36">{{icon:mail}}</span>{{email}}</a>
+      <a href="tel:{{tel}}"><span class="tile tile-36">{{icon:phone}}</span>{{phone}}</a>
+      <a href="https://www.oneiws.com/"><span class="tile tile-36">{{icon:globe}}</span>www.oneiws.com</a>
+    </div>
+  </div>
+</section>

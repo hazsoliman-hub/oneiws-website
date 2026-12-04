@@ -186,8 +186,100 @@ def write(rel, text):
         f.write(text)
 
 
-# ------------------------------------------------------------------ home page, styles, script
-write("index.html", fill(open(os.path.join(HERE, "index.template.html")).read()))
+# ------------------------------------------------------------------ pages
+SITE = "https://www.oneiws.com"
+PART = os.path.join(HERE, "partials")
+
+
+def part(name):
+    return open(os.path.join(PART, name + ".html")).read()
+
+
+PAGES = [
+    {"slug": "", "title": "OneIWS · AI-powered intelligent digital workspace",
+     "desc": "Connect your people, processes, systems and data in one intelligent digital workspace. OneIWS turns fragmented information into actionable insights and accelerates decisions with One WS AI.",
+     "sections": ["hero", "overview"], "next": None},
+    {"slug": "platform", "title": "Platform · OneIWS",
+     "desc": "From fragmented work to one intelligent enterprise. Connect the systems you have, or start without them.",
+     "sections": ["challenge", "ecosystem"], "next": ("one-ws-ai", "One WS AI")},
+    {"slug": "one-ws-ai", "title": "One WS AI · OneIWS",
+     "desc": "One WS AI answers in context, prepares the work and acts only with the right person's authorization.",
+     "sections": ["ai"], "next": ("product-tour", "Product Tour")},
+    {"slug": "product-tour", "title": "Product tour · OneIWS",
+     "desc": "Eight areas, one workspace. The product tour shows sample data to verified visitors.",
+     "sections": ["tour"], "next": ("business-value", "Business Value")},
+    {"slug": "business-value", "title": "Business value · OneIWS",
+     "desc": "Less fragmentation. More intelligence. Better decisions. What changes when every team works from one intelligent workspace.",
+     "sections": ["value"], "next": ("editions", "Editions")},
+    {"slug": "editions", "title": "Editions · OneIWS",
+     "desc": "Every organization gets its own edition of OneIWS, with its own name, branding, modules and data.",
+     "sections": ["editions"], "next": ("security", "Security")},
+    {"slug": "security", "title": "Security and trust · OneIWS",
+     "desc": "How OneIWS protects access, data and decisions, confirmed for each deployment.",
+     "sections": ["security"], "next": ("about", "About Us")},
+    {"slug": "about", "title": "About OneIWS",
+     "desc": "OneIWS simplifies work, connects people and processes, and accelerates intelligent decisions.",
+     "sections": ["about"], "next": None},
+    {"slug": "book-a-demo", "title": "Book a Demo · OneIWS",
+     "desc": "See OneIWS with your own workflows. Tell us what you'd like to explore, and we'll tailor the walkthrough to your organization.",
+     "sections": ["demo"], "next": None, "cta": False},
+]
+NAV_SLUGS = ["platform", "one-ws-ai", "product-tour", "business-value", "editions", "security", "about", "book-a-demo"]
+JSONLD = ('<script type="application/ld+json">\n{"@context":"https://schema.org","@type":"Organization","name":"OneIWS","url":"' + SITE + '/",'
+          '"logo":"' + SITE + '/icon-512.png","slogan":"One Connected Workspace.","description":"AI-powered intelligent digital workspace",'
+          '"email":"{{email}}","telephone":"{{tel}}","founder":{"@type":"Person","name":"Hazem Hassan","jobTitle":"Co-founder"}}\n</script>\n')
+
+
+def promote_heading(html):
+    """The first section of an inner page carries the page's h1, and its other headings move up one level
+    (same look, since the styles come from classes) so the outline has no gaps."""
+    i = html.find('<h2 class="h2')
+    if i < 0:
+        return html
+    j = html.index("</h2>", i)
+    before, title, after = html[:i], "<h1" + html[i + 3:j] + "</h1>", html[j + 5:]
+    for lvl in (3, 4, 5):
+        after = after.replace(f"<h{lvl} ", f"<h{lvl - 1} ").replace(f"<h{lvl}>", f"<h{lvl - 1}>").replace(f"</h{lvl}>", f"</h{lvl - 1}>")
+    return before + title + after
+
+
+def assemble(p):
+    slug = p["slug"]
+    url = SITE + "/" + (slug + "/" if slug else "")
+    blocks = []
+    for k, name in enumerate(p["sections"]):
+        s = part(name)
+        cls = "section" + (" section--deep" if k % 2 else "") + (" page-first" if k == 0 and slug else "")
+        s = s.replace('<section class="section', '<section class="' + cls, 1) if name != "hero" else s
+        if k == 0 and slug:
+            s = promote_heading(s)
+        blocks.append(s)
+    if p.get("cta", True):
+        nxt = p["next"]
+        link = (f'<a class="next-link" href="/{nxt[0]}/">Next: {nxt[1]}{{{{icon:arrow-right}}}}</a>' if nxt else "")
+        band = part("cta").replace("{{next}}", link)
+        if len(p["sections"]) % 2:
+            band = band.replace('<section class="section cta-band"', '<section class="section section--deep cta-band"', 1)
+        blocks.append(band)
+    html = (part("head") + '<body id="top">\n<a class="skip" href="#main">Skip to content</a>\n\n' + part("nav")
+            + '\n<main id="main">\n\n' + "\n".join(blocks) + "\n</main>\n\n" + part("footer")
+            + ("\n" + part("sticky") if p.get("cta", True) else "") + "\n" + part("dialogs") + "</body>\n</html>\n")
+    for n in NAV_SLUGS:
+        cur = n == slug
+        html = html.replace("{{nav:" + n + "}}", (' aria-current="page"' if n == "book-a-demo" else ' class="active" aria-current="page"') if cur else "")
+    html = (html.replace("{{page:title}}", html_escape(p["title"])).replace("{{page:desc}}", html_escape(p["desc"]))
+            .replace("{{page:url}}", url).replace("{{page:jsonld}}", JSONLD if not slug else "").replace("{{site}}", SITE))
+    return fill(html)
+
+
+def html_escape(s):
+    return html.escape(s, quote=True)
+
+
+for p in PAGES:
+    write((p["slug"] + "/" if p["slug"] else "") + "index.html", assemble(p))
+
+# ------------------------------------------------------------------ styles, script
 write("assets/css/site.css", open(os.path.join(HERE, "site.css")).read())
 write("assets/js/site.js", open(os.path.join(HERE, "site.js")).read())
 if not os.path.exists(os.path.join(OUT, "assets/js/config.js")):
@@ -238,7 +330,7 @@ def page(title, desc, body, canonical, robots=""):
 </style>
 </head>
 <body>
-<header class="nav page-nav"><div class="wrap nav-row"><a class="logo" href="/" aria-label="OneIWS home">{{{{mark:small:page}}}}<span class="wordmark" aria-hidden="true"><span class="one">One</span><span class="iws">IWS</span></span></a><a class="btn btn-primary btn-sm" href="/#demo">Book a Demo</a></div></header>
+<header class="nav page-nav"><div class="wrap nav-row"><a class="logo" href="/" aria-label="OneIWS home">{{{{mark:small:page}}}}<span class="wordmark" aria-hidden="true"><span class="one">One</span><span class="iws">IWS</span></span></a><a class="btn btn-primary btn-sm" href="/book-a-demo/">Book a Demo</a></div></header>
 <main class="page"><div class="wrap">{body}</div></main>
 </body>
 </html>
@@ -325,14 +417,10 @@ write("site.webmanifest", """{
   ]
 }
 """)
-write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://www.oneiws.com/sitemap.xml\n")
-write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.oneiws.com/</loc><lastmod>{TODAY}</lastmod></url>
-  <url><loc>https://www.oneiws.com/privacy.html</loc><lastmod>{TODAY}</lastmod></url>
-  <url><loc>https://www.oneiws.com/terms.html</loc><lastmod>{TODAY}</lastmod></url>
-</urlset>
-""")
+write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: " + SITE + "/sitemap.xml\n")
+urls = [SITE + "/" + (p["slug"] + "/" if p["slug"] else "") for p in PAGES] + [SITE + "/privacy.html", SITE + "/terms.html"]
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+      + "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 # Azure Static Web Apps settings: security headers, caching and the 404 page
 SWA_CONFIG = {
     "responseOverrides": {"404": {"rewrite": "/404.html", "statusCode": 404}},

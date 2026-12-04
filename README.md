@@ -1,6 +1,8 @@
 # www.oneiws.com
 
-The OneIWS website: one static page plus privacy, terms and 404 pages. Azure Static Web Apps serves the `docs/` folder.
+The OneIWS website. Azure Static Web Apps serves the `docs/` folder.
+
+Pages: `/` (home), `/platform/`, `/one-ws-ai/`, `/product-tour/`, `/business-value/`, `/editions/`, `/security/`, `/about/`, `/book-a-demo/`, plus `/privacy.html`, `/terms.html` and the 404 page.
 
 ## Layout
 
@@ -8,9 +10,9 @@ The OneIWS website: one static page plus privacy, terms and 404 pages. Azure Sta
 | --- | --- |
 | `docs/` | The published website. Everything here is public. |
 | `docs/assets/js/config.js` | Site settings (contact email, verification service, demo service). The build never overwrites it. |
-| `src/index.template.html` | Home page template. `{{icon:name}}`, `{{mark:...}}` and similar placeholders are filled by the build. |
+| `src/partials/` | The building blocks: head, navigation, footer, dialogs and one file per section (`hero`, `overview`, `challenge`, `ecosystem`, `ai`, `tour`, `value`, `editions`, `security`, `about`, `demo`, `cta`). `{{icon:name}}`, `{{mark:...}}` and similar placeholders are filled by the build. |
 | `src/site.css`, `src/site.js` | Styles and behaviour. Plain CSS and JavaScript, no frameworks. |
-| `src/build.py` | Builds `docs/` from `src/`. Also writes the privacy, terms and 404 pages, the sitemap and `staticwebapp.config.json`. |
+| `src/build.py` | Builds `docs/` from `src/`. The `PAGES` list sets each page's address, title, description and sections. Also writes the privacy, terms and 404 pages, the sitemap and `staticwebapp.config.json`. |
 | `.github/workflows/azure-static-web-apps.yml` | Uploads `docs/` to Azure whenever it changes on `main`. |
 | `src/mark/` | Generates the OneIWS mark (SVG). |
 | `src/icons/` | Lucide icons used on the site. |
@@ -21,7 +23,7 @@ The OneIWS website: one static page plus privacy, terms and 404 pages. Azure Sta
 python3 src/build.py
 ```
 
-Python 3 only. Open `docs/index.html` through a local web server to check it, for example `cd docs && python3 -m http.server 8765`.
+Python 3 only. Check the result through a local web server, for example `cd docs && python3 -m http.server 8765`, then open http://127.0.0.1:8765.
 
 ## Content rules
 
