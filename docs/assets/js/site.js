@@ -692,7 +692,7 @@
   });
   var area = 'cc';
   // the Executive AI Command Center is open to everyone; the other areas arrive after verification
-  var PUBLIC = { cc: { src: '/assets/img/tour/command-center-1200.webp', full: '/assets/img/tour/command-center-2400.webp',
+  var PUBLIC = { cc: { src: '/assets/img/tour/command-center-1200.webp?v=2', full: '/assets/img/tour/command-center-2400.webp?v=2',
     alt: 'Executive AI Command Center with sample data: priorities, five strategic views and the One WS AI assistant',
     caption: 'Open to everyone. Sample data. Select the screen to enlarge it.' } };
   function screens() { var s = (session && session.tour && session.tour.screens) || {}, o = {}, k; for (k in PUBLIC) o[k] = PUBLIC[k]; for (k in s) o[k] = s[k]; return o; }
