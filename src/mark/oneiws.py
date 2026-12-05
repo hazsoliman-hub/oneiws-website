@@ -83,6 +83,7 @@ def mark(u, mode="glow", col=None, bg=INK, small=False, animate=False, stream=Fa
     flat = mode != "glow"
     glow = not flat and not c
     on = animate and glow
+    ph = {"in", "orb", "out"} if focus is None else {focus}   # which parts move (step icons move only their own part)
     w = 5.2 if small else 3.0
     hw, tw = (5.6, 2.1) if small else (4.8, 1.5)
     orb_r, socket = 13.5, 1.8
@@ -103,7 +104,7 @@ def mark(u, mode="glow", col=None, bg=INK, small=False, animate=False, stream=Fa
         if on and filters:
             d.append(f'<filter id="gl{u}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
         halo = f'<circle cx="0" cy="0" r="{orb_r * 2.2:.1f}" fill="url(#h{u})"/>'
-        if on:
+        if on and "orb" in ph:
             halo = f'<g>{slow_pulse(1, 1.3)}{halo}</g>'
         hs = ' scale(1.3)' if focus == "orb" else ''
         s.append(f'<g id="halo" transform="translate(50 50){hs}"{op("halo")}>{halo}</g>')
@@ -113,7 +114,7 @@ def mark(u, mode="glow", col=None, bg=INK, small=False, animate=False, stream=Fa
 
     # ---------- the ring
     s.append(f'<circle id="ring" cx="50" cy="50" r="{R}" fill="none" stroke="{ring_c}" stroke-width="{w}"/>')
-    if on:
+    if on and "orb" in ph:
         L = math.pi * R
         st = DEC + 180
         a1_, a2_ = arcd(R, st, st + 90), arcd(R, st + 90, st + 180)
@@ -135,7 +136,7 @@ def mark(u, mode="glow", col=None, bg=INK, small=False, animate=False, stream=Fa
             fc = f"url(#{gid})"
         bd = blade(a, r_base, r_tip, hw, tw)
         feeds.append(f'<path d="{bd}" fill="{fc}" stroke="{fc}" stroke-width="0.6" stroke-linejoin="round"/>')
-        if on:
+        if on and "in" in ph:
             o = IN_OFF[a]
             feeds.append(f'<path d="{bd}" fill="#FFFFFF" opacity="0">' + anim("opacity", [0.55 + o, 0.76 + o, 1.0 + o], [0, 0.4, 0]) + "</path>")
     s.append(f'<g id="arrows-in"{op("arrows")}>{"".join(feeds)}</g>')
@@ -157,7 +158,7 @@ def mark(u, mode="glow", col=None, bg=INK, small=False, animate=False, stream=Fa
             parts.append(f'<path d="M{P(tip)} L{back[0] + nx * 1.7:.2f} {back[1] + ny * 1.7:.2f} L{back[0] - nx * 1.7:.2f} {back[1] - ny * 1.7:.2f} Z" fill="{dot_c}"/>')
         s.append(f'<g id="data-streams">{"".join(parts)}</g>')
 
-    if on:   # waves radiate in from each endpoint, with a data dot travelling to the orb
+    if on and "in" in ph:   # waves radiate in from each endpoint, with a data dot travelling to the orb
         reach = R - (orb_r + socket) - 1.0
         for a in FEEDS:
             o = IN_OFF[a]
@@ -178,7 +179,7 @@ def mark(u, mode="glow", col=None, bg=INK, small=False, animate=False, stream=Fa
         oc = f"url(#og{u})"
     ob = blade(DEC, o_base, o_tip, hw, tw)
     s.append(f'<path id="arrow-out" d="{ob}" fill="{oc}" stroke="{oc}" stroke-width="0.6" stroke-linejoin="round"{op("out")}/>')
-    if on:
+    if on and "out" in ph:
         q0, q1 = pt(o_base + 1.0, DEC), pt(o_tip, DEC)
         s.append(f'<path d="{ob}" fill="#FFFFFF" opacity="0">' + anim("opacity", [1.88, 2.05, 2.28], [0, 0.45, 0]) + "</path>")
         s.append(wave((50, 50), DEC, orb_r + socket + 1.2, R - port_out - 0.6, 14, 1.45, 2.3, GR, 2.2, glt=glt))
@@ -204,7 +205,7 @@ def mark(u, mode="glow", col=None, bg=INK, small=False, animate=False, stream=Fa
     else:
         body = (f'<circle cx="50" cy="50" r="{orb_r}" fill="{TEAL if flat else f"url(#o{u})"}"/>'
                 f'<ellipse cx="{50 - orb_r * 0.33:.2f}" cy="{50 - orb_r * 0.42:.2f}" rx="{orb_r * 0.42:.2f}" ry="{orb_r * 0.24:.2f}" fill="#FFFFFF" fill-opacity="{0.5 if flat else 0.42}"/>')
-    if on:
+    if on and "orb" in ph:
         body += (f'<circle cx="50" cy="50" r="{orb_r}" fill="#E8FFFB" opacity="0"><animate attributeName="opacity" dur="{T}s" repeatCount="indefinite" calcMode="spline" '
                  f'keyTimes="0;0.5;1" values="0;0.24;0" keySplines="0.45 0 0.55 1;0.45 0 0.55 1"/></circle>')
         body = f'<g transform="translate(50 50)"><g>{slow_pulse(1, 1.08)}<g transform="translate(-50 -50)">{body}</g></g></g>'
@@ -214,7 +215,7 @@ def mark(u, mode="glow", col=None, bg=INK, small=False, animate=False, stream=Fa
     x, y = pt(R, DEC)
     s.append(f'<g id="team-port"{op("port")}><circle cx="{x:.2f}" cy="{y:.2f}" r="{pr}" fill="{bg if (flat or c) else INK}" stroke="{green}" stroke-width="{ps}"/>'
              f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{dr}" fill="{green}"/></g>')
-    if on:
+    if on and "out" in ph:
         s.append(f'<g transform="translate({x:.2f} {y:.2f})"><g>'
                  f'<animateTransform attributeName="transform" type="scale" dur="{T}s" repeatCount="indefinite" keyTimes="0;{kt([2.2, 2.9])};1" values="1;1;1.9;1.9"/>'
                  f'<circle cx="0" cy="0" r="{port_out * 0.95:.2f}" fill="{GR}" opacity="0">' + anim("opacity", [2.2, 2.3, 2.9], [0, 0.55, 0]) + "</circle></g></g>")

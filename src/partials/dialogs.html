@@ -4,6 +4,7 @@
     <button type="button" class="icon-btn" data-close aria-label="Close menu">{{icon:x}}</button>
   </div>
   <nav class="wrap menu-links" aria-label="Menu">
+    <a href="/"{{nav:home}}>Home{{icon:chevron-right}}</a>
     <a href="/platform/"{{nav:platform}}>Platform{{icon:chevron-right}}</a>
     <a href="/one-ws-ai/"{{nav:one-ws-ai}}>One WS AI{{icon:chevron-right}}</a>
     <a href="/product-tour/"{{nav:product-tour}}>Product Tour{{icon:chevron-right}}</a>
@@ -15,7 +16,7 @@
   <div class="wrap menu-foot">
     <a class="btn btn-secondary btn-lg btn-block" href="#signin" data-open="signin">{{icon:log-in}}Sign In</a>
     <a class="btn btn-primary btn-lg btn-block" href="/book-a-demo/">Book a Demo</a>
-    <p class="caption">{{email}} · {{phone}}</p>
+    <p class="caption">{{sales}} · {{phone}}</p>
   </div>
 </dialog>
 
@@ -133,7 +134,7 @@
 
 <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
   <div class="lb-top"><h2 class="h4" id="lb-title"></h2><button type="button" class="icon-btn round" data-close aria-label="Close">{{icon:x}}</button></div>
-  <div class="lb-pane" tabindex="0" aria-label="Screen, scroll to pan"><img alt=""></div>
+  <div class="lb-pane" tabindex="0" aria-label="Screen, scroll to pan"><span class="lb-img"><img alt=""><span class="orb-live" aria-hidden="true" hidden>{{orb:c}}</span></span></div>
   <p class="lb-cap caption">Sample data. Scroll or drag to see the whole screen.</p>
 </dialog>
 
