@@ -13,7 +13,7 @@ OUT = os.path.join(ROOT, "docs")
 ICON_DIR = os.path.join(HERE, "icons")
 LUCIDE = os.environ.get("LUCIDE_DIR", "/home/claude/tools/node_modules/lucide-static/icons")
 sys.path.insert(0, os.path.join(HERE, "mark"))
-import v8  # noqa: E402
+import oneiws  # noqa: E402  (the v19 mark)
 
 EMAIL = "hazem.hassan@oneiws.com"
 PHONE = "+971 56 790 5905"
@@ -54,8 +54,7 @@ def svg_icon(name, x, y, size, color):
 
 # ------------------------------------------------------------------ the OneIWS mark
 def mark_body(u, **k):
-    k.setdefault("ring_w", 4.8 + 2.8 if k.get("small") else 4.8)
-    return v8.mark(u, **k)
+    return oneiws.mark(u, **k)
 
 
 ALT_MARK = ("OneIWS mark: data flows in from projects and portfolios, finance and procurement, and operations and IT services; "
@@ -68,13 +67,16 @@ def svg_mark(body, label=None, cls="mark"):
 
 
 MARKS = {
-    "hero": svg_mark(mark_body("h", animate=True), ALT_MARK),
+    "hero": svg_mark(mark_body("h", animate=True, stream=True), ALT_MARK),
     "small:nav": svg_mark(mark_body("n", small=True)),
     "small:menu": svg_mark(mark_body("m", small=True)),
     "small:foot": svg_mark(mark_body("f", small=True, bg="#040C17")),
     "small:page": svg_mark(mark_body("p", small=True)),
+    "step:in": svg_mark(mark_body("si", stream=True, focus="in")),
+    "step:orb": svg_mark(mark_body("so", focus="orb")),
+    "step:out": svg_mark(mark_body("sd", focus="out")),
 }
-MARKBODY = {"eco": mark_body("e")}
+MARKBODY = {"eco": mark_body("e", stream=True)}
 
 
 # ------------------------------------------------------------------ illustrations

@@ -3,72 +3,48 @@
     <header class="section-head center reveal">
       <span class="label cyan">Product tour</span>
       <h2 class="h2" id="tour-title">See the workspace <span class="accent">at work.</span></h2>
-      <p class="body-l mist"><span class="hide-m">Eight areas, one workspace. Verify once to explore every area and enlarge any screen. All names and figures are sample data.</span><span class="only-m">Eight areas, one workspace. Verify once to swipe through them and open any screen. Sample data only.</span></p>
+      <p class="body-l mist">Explore the Executive AI Command Center now. Register once to unlock the other seven areas. Sample data only.</p>
     </header>
     <div class="tour-root reveal" id="tour-root">
       <div class="tour">
         <div class="tour-tabs" id="tour-tabs" aria-label="Product areas">
-          <button type="button" class="tour-tab" data-area="cc" data-access><span class="tile tile-40">{{icon:layout-dashboard}}</span><span class="tt"><span class="tt-title">Executive AI Command Center</span><span class="tt-desc">Priorities, five strategic views and AI briefings</span></span></button>
-          <button type="button" class="tour-tab" data-area="pp" data-access><span class="tile tile-40">{{icon:briefcase}}</span><span class="tt"><span class="tt-title">Portfolio &amp; projects</span><span class="tt-desc">Health, phases, milestones and linked records</span></span></button>
-          <button type="button" class="tour-tab" data-area="fin" data-access><span class="tile tile-40">{{icon:wallet}}</span><span class="tt"><span class="tt-title">Finance &amp; procurement</span><span class="tt-desc">Requests, approvals, budgets and ERP data</span></span></button>
-          <button type="button" class="tour-tab" data-area="wf" data-access><span class="tile tile-40">{{icon:users}}</span><span class="tt"><span class="tt-title">Workforce &amp; resources</span><span class="tt-desc">Capacity by week, skills and who is free next</span></span></button>
-          <button type="button" class="tour-tab" data-area="ops" data-access><span class="tile tile-40">{{icon:wrench}}</span><span class="tt"><span class="tt-title">Operations &amp; services</span><span class="tt-desc"><span class="soon">Coming soon</span> · requests, incidents and SLAs</span></span></button>
-          <button type="button" class="tour-tab" data-area="meet" data-access><span class="tile tile-40">{{icon:message-square}}</span><span class="tt"><span class="tt-title">Meetings &amp; collaboration</span><span class="tt-desc">WS Teams chat, meetings and Planner</span></span></button>
-          <button type="button" class="tour-tab" data-area="rep" data-access><span class="tile tile-40">{{icon:presentation}}</span><span class="tt"><span class="tt-title">Reporting &amp; presentations</span><span class="tt-desc">Meeting reports built from live data</span></span></button>
-          <button type="button" class="tour-tab" data-area="nav" data-access><span class="tile tile-40">{{icon:compass}}</span><span class="tt"><span class="tt-title">AI Navigator</span><span class="tt-desc">Shows what's missing, then waits for you</span></span></button>
+          <button type="button" class="tour-tab is-public" data-area="cc" aria-current="true"><span class="tile tile-40">{{icon:layout-dashboard}}</span><span class="tt"><span class="tt-title">Executive AI Command Center</span><span class="tt-desc">Priorities, five strategic views and AI briefings</span></span></button>
+          <button type="button" class="tour-tab" data-area="pp" data-access><span class="tile tile-40">{{icon:briefcase}}</span><span class="tt"><span class="tt-title">Portfolio &amp; projects</span><span class="tt-desc">Health, phases, milestones and linked records</span></span><span class="tt-lock" aria-label="Locked: register to view">{{icon:lock}}</span></button>
+          <button type="button" class="tour-tab" data-area="fin" data-access><span class="tile tile-40">{{icon:wallet}}</span><span class="tt"><span class="tt-title">Finance &amp; procurement</span><span class="tt-desc">Requests, approvals, budgets and ERP data</span></span><span class="tt-lock" aria-label="Locked: register to view">{{icon:lock}}</span></button>
+          <button type="button" class="tour-tab" data-area="wf" data-access><span class="tile tile-40">{{icon:users}}</span><span class="tt"><span class="tt-title">Workforce &amp; resources</span><span class="tt-desc">Capacity by week, skills and who is free next</span></span><span class="tt-lock" aria-label="Locked: register to view">{{icon:lock}}</span></button>
+          <button type="button" class="tour-tab" data-area="ops" data-access><span class="tile tile-40">{{icon:wrench}}</span><span class="tt"><span class="tt-title">Operations &amp; services</span><span class="tt-desc"><span class="soon">Coming soon</span> · requests, incidents and SLAs</span></span><span class="tt-lock" aria-label="Locked: register to view">{{icon:lock}}</span></button>
+          <button type="button" class="tour-tab" data-area="meet" data-access><span class="tile tile-40">{{icon:message-square}}</span><span class="tt"><span class="tt-title">Meetings &amp; collaboration</span><span class="tt-desc">WS Teams chat, meetings and Planner</span></span><span class="tt-lock" aria-label="Locked: register to view">{{icon:lock}}</span></button>
+          <button type="button" class="tour-tab" data-area="rep" data-access><span class="tile tile-40">{{icon:presentation}}</span><span class="tt"><span class="tt-title">Reporting &amp; presentations</span><span class="tt-desc">Meeting reports built from live data</span></span><span class="tt-lock" aria-label="Locked: register to view">{{icon:lock}}</span></button>
+          <button type="button" class="tour-tab" data-area="nav" data-access><span class="tile tile-40">{{icon:compass}}</span><span class="tt"><span class="tt-title">AI Navigator</span><span class="tt-desc">Shows what's missing, then waits for you</span></span><span class="tt-lock" aria-label="Locked: register to view">{{icon:lock}}</span></button>
         </div>
         <div class="tour-stage" id="tour-stage">
           <div class="window">
-            <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="address" data-address>{{icon:lock}}Verified visitors only</span><span class="chip chip--plain">Sample data</span></div>
-            <div class="locked-stage" data-locked>
-              <div class="skel" aria-hidden="true">
-                <i class="g" style="left:0;top:0;width:6.5%;height:100%;border-radius:0"></i>
-                <i style="left:9%;top:5.5%;width:24%;height:3.6%"></i>
-                <i style="left:85%;top:4.4%;width:9%;height:5.6%;border-radius:999px"></i>
-                <i style="left:9%;top:14%;width:34%;height:6%"></i>
-                <i class="g" style="left:9%;top:25%;width:19.5%;height:17%"></i>
-                <i class="g" style="left:30.5%;top:25%;width:19.5%;height:17%"></i>
-                <i class="g" style="left:52%;top:25%;width:19.5%;height:17%"></i>
-                <i class="g" style="left:73.5%;top:25%;width:19.5%;height:17%"></i>
-                <i class="g" style="left:9%;top:46%;width:52%;height:48%"></i>
-                <i style="left:64%;top:48%;width:29%;height:3.5%"></i>
-                <i style="left:64%;top:56%;width:24%;height:3.5%"></i>
-                <i style="left:64%;top:64%;width:29%;height:3.5%"></i>
-                <i style="left:64%;top:72%;width:20%;height:3.5%"></i>
-                <i style="left:64%;top:80%;width:26%;height:3.5%"></i>
-              </div>
-              <div class="lock-card">
-                <span class="lock-badge" aria-hidden="true">{{icon:lock}}</span>
-                <h3 class="h3">See the workspace in action</h3>
-                <p class="body-sr mist"><span data-mode="otp">Eight product areas with sample data, for verified visitors. Register once and confirm with a code sent to your email or mobile.</span><span data-mode="mail">Eight product areas with sample data, for verified visitors. Tell us who you are, and we'll reply with access.</span></p>
-                <a class="btn btn-primary btn-lg" href="{{mailto:access}}" data-access>{{icon:lock}}Unlock the product tour</a>
-                <button type="button" class="link" data-access="returning" data-mode="otp">Already registered? Get a new code</button>
-              </div>
-            </div>
+            <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="address" data-address>Executive AI Command Center</span><span class="chip chip--plain">Sample data</span></div>
+            <button type="button" class="screen" data-public="cc" aria-label="Enlarge Executive AI Command Center"><img src="/assets/img/tour/command-center-1200.webp" srcset="/assets/img/tour/command-center-1200.webp 1200w, /assets/img/tour/command-center-2400.webp 2400w" sizes="(min-width: 1100px) 760px, 100vw" width="1200" height="680" alt="Executive AI Command Center with sample data: today's priorities, five strategic views and the One WS AI assistant" decoding="async"><span class="ring" hidden></span><span class="enlarge" aria-hidden="true">{{icon:maximize-2}}</span></button>
           </div>
-          <p class="caption-row body-sr" data-caption><span class="tile tile-28">{{icon:shield-check}}</span><span><span data-mode="otp">Screens are shown only to verified visitors. It takes one short form and a one-time code.</span><span data-mode="mail">Screens are shown only to verified visitors. It takes one short form.</span></span></p>
+          <div class="unlock-row" data-locked-note>
+            <span class="tile tile-28">{{icon:lock}}</span>
+            <span class="body-sr"><b>Seven more areas</b> <span class="mist">open when you register.</span></span>
+            <a class="btn btn-primary btn-sm" href="{{mailto:access}}" data-access>Register to unlock</a>
+            <button type="button" class="link" data-access="returning" data-mode="otp">Already registered?</button>
+          </div>
         </div>
       </div>
 
       <div class="tour-compact">
-        <div class="mini-skel" aria-hidden="true">
-          <span class="rail"><i></i><i></i><i></i><i></i></span>
-          <span class="content"><span class="t"></span><span class="tiles"><i></i><i></i><i></i></span><span class="row"></span><span class="row" style="width:80%"></span><span class="row" style="width:60%"></span></span>
-          <span class="lock-badge">{{icon:lock}}</span>
-        </div>
-        <h3 class="h3">See the workspace in action</h3>
-        <p class="body-sr mist"><span data-mode="otp">Eight product areas with sample data, for verified visitors. Register once and confirm with a one-time code.</span><span data-mode="mail">Eight product areas with sample data, for verified visitors. Tell us who you are, and we'll reply with access.</span></p>
-        <ul class="areas" aria-label="Product areas">
-          <li class="pill">{{icon:layout-dashboard}}Command Center</li>
-          <li class="pill">{{icon:briefcase}}Projects</li>
-          <li class="pill">{{icon:wallet}}Finance</li>
-          <li class="pill">{{icon:users}}Workforce</li>
-          <li class="pill">{{icon:wrench}}Operations</li>
-          <li class="pill">{{icon:message-square}}Meetings</li>
-          <li class="pill">{{icon:presentation}}Reporting</li>
-          <li class="pill">{{icon:compass}}AI Navigator</li>
+        <button type="button" class="screen" data-public="cc" aria-label="Enlarge Executive AI Command Center"><img src="/assets/img/tour/command-center-1200.webp" width="1200" height="680" alt="Executive AI Command Center with sample data" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">{{icon:maximize-2}}</span></button>
+        <h3 class="h3">Executive AI Command Center</h3>
+        <p class="body-sr mist">Open to everyone. Register once to unlock the other seven areas.</p>
+        <ul class="areas" aria-label="Locked product areas">
+          <li class="pill">{{icon:briefcase}}Projects{{icon:lock}}</li>
+          <li class="pill">{{icon:wallet}}Finance{{icon:lock}}</li>
+          <li class="pill">{{icon:users}}Workforce{{icon:lock}}</li>
+          <li class="pill">{{icon:wrench}}Operations{{icon:lock}}</li>
+          <li class="pill">{{icon:message-square}}Meetings{{icon:lock}}</li>
+          <li class="pill">{{icon:presentation}}Reporting{{icon:lock}}</li>
+          <li class="pill">{{icon:compass}}AI Navigator{{icon:lock}}</li>
         </ul>
-        <a class="btn btn-primary btn-lg btn-block" href="{{mailto:access}}" data-access>{{icon:lock}}Unlock the product tour</a>
+        <a class="btn btn-primary btn-lg btn-block" href="{{mailto:access}}" data-access>{{icon:lock}}Register to unlock</a>
         <button type="button" class="link" data-access="returning" data-mode="otp">Already registered? Get a new code</button>
       </div>
 

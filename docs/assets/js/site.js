@@ -691,7 +691,11 @@
     return { id: b.getAttribute('data-area'), btn: b, title: $('.tt-title', b).textContent, desc: $('.tt-desc', b).textContent };
   });
   var area = 'cc';
-  function screens() { return (session && session.tour && session.tour.screens) || {}; }
+  // the Executive AI Command Center is open to everyone; the other areas arrive after verification
+  var PUBLIC = { cc: { src: '/assets/img/tour/command-center-1200.webp', full: '/assets/img/tour/command-center-2400.webp',
+    alt: 'Executive AI Command Center with sample data: priorities, five strategic views and the One WS AI assistant',
+    caption: 'Open to everyone. Sample data. Select the screen to enlarge it.' } };
+  function screens() { var s = (session && session.tour && session.tour.screens) || {}, o = {}, k; for (k in PUBLIC) o[k] = PUBLIC[k]; for (k in s) o[k] = s[k]; return o; }
   function areaOf(id) { for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) return AREAS[i]; return AREAS[0]; }
   function selectArea(id, focus) {
     area = id;
@@ -704,6 +708,7 @@
     stage.setAttribute('aria-labelledby', a.btn.id);
     var scr = $('.screen', stage), img = $('img', scr), ring = $('.ring', scr);
     var fresh = img.cloneNode(false);
+    fresh.removeAttribute('srcset'); fresh.removeAttribute('sizes');
     fresh.src = s.src || ''; fresh.alt = s.alt || a.title + ', sample data';
     img.replaceWith(fresh);
     if (s.ring && s.ring.length === 4) {
@@ -713,7 +718,8 @@
     } else ring.hidden = true;
     scr.setAttribute('aria-label', 'Enlarge ' + a.title);
     $('[data-address]', stage).textContent = a.title;
-    $('[data-caption]', stage).innerHTML = '<span class="tile tile-28">' + (ICON['shield-check'] || '') + '</span><span>' + esc(s.caption || 'Sample data. Select the screen to enlarge it.') + '</span>';
+    var cap = $('[data-caption]', stage);
+    if (cap) cap.innerHTML = '<span class="tile tile-28">' + (ICON['shield-check'] || '') + '</span><span>' + esc(s.caption || 'Sample data. Select the screen to enlarge it.') + '</span>';
     if (focus) focusEl(a.btn);
   }
   function unlock(j) {
@@ -740,10 +746,15 @@
         e.preventDefault(); selectArea(AREAS[t].id, true);
       });
     });
-    var scr = d.createElement('button');
-    scr.type = 'button'; scr.className = 'screen';
-    scr.innerHTML = '<img alt=""><span class="ring" hidden></span><span class="enlarge" aria-hidden="true">' + (ICON['maximize-2'] || '') + '</span>';
-    $('[data-locked]', stage).replaceWith(scr);
+    var scr = $('.screen', stage);
+    if (!scr) {
+      scr = d.createElement('button');
+      scr.type = 'button'; scr.className = 'screen';
+      scr.innerHTML = '<img alt=""><span class="ring" hidden></span><span class="enlarge" aria-hidden="true">' + (ICON['maximize-2'] || '') + '</span>';
+      $('.window', stage).appendChild(scr);
+    }
+    scr.removeAttribute('data-public');
+    AREAS[0].btn.removeAttribute('aria-current');
     on(scr, 'click', function () { openLightbox(area, scr); });
     var sc = screens();
     liveEl.innerHTML = '<div class="tcards" role="list" aria-label="Product areas">' + AREAS.map(function (a, i) {
@@ -778,6 +789,8 @@
     openDialog(dlg, opener);
     focusEl($('[data-close]', dlg));
   }
+  $$('[data-public]').forEach(function (b) { on(b, 'click', function () { if (!unlocked) openLightbox(b.getAttribute('data-public'), b); }); });
+  AREAS.forEach(function (a) { if (!a.btn.hasAttribute('data-access')) on(a.btn, 'click', function () { if (!unlocked) { var s = $('.screen', stage); if (s) focusEl(s); } }); });
   if (OTP) api('/session').then(function (j) {
     if (!j.ok) return;
     if (j.visitor) prefillDemoFrom(j.visitor);
