@@ -281,7 +281,8 @@ def html_escape(s):
 def flexify(text):
     """On wide monitors the stage grows wider than 1440. Each positioned block gets --ax/--aw: the share of
     the extra width (--E) it moves by and grows by, in proportion to its place in the 1152-wide content area.
-    data-flex="fix" keeps a block's width and centres it in its share instead."""
+    data-flex="fix" keeps a block's width and centres it in its share instead; data-flex="right" keeps
+    its width and keeps it on the right edge of the content."""
     def one(m):
         tag = m.group(0)
         sm = re.search(r'style="([^"]*)"', tag)
@@ -292,7 +293,9 @@ def flexify(text):
         if not xm:
             return tag
         x, w = float(xm.group(1)), (float(wm.group(1)) if wm else 0)
-        if 'data-flex="fix"' in tag and w:
+        if 'data-flex="right"' in tag:
+            ax, aw = 1, 0
+        elif 'data-flex="fix"' in tag and w:
             ax, aw = (x - 56) / 1152 + w / 2304, 0
         else:
             ax, aw = (x - 56) / 1152, w / 1152
