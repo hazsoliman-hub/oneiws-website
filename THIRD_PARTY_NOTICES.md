@@ -30,9 +30,15 @@ Used for body text (`docs/assets/fonts/inter-*.woff2`). https://github.com/rsms/
 
 Copyright 2016-2023 The Inter Project Authors. Licensed under the SIL Open Font License, Version 1.1 (below).
 
+## Manrope
+
+Used for headings (`docs/assets/fonts/manrope-*.woff2`). https://github.com/sharanda/manrope
+
+Copyright 2018 The Manrope Project Authors. Licensed under the SIL Open Font License, Version 1.1 (below).
+
 ## Montserrat
 
-Used for headings (`docs/assets/fonts/montserrat-*.woff2`). https://github.com/JulietaUla/Montserrat
+Used for the OneIWS wordmark and tagline (`docs/assets/fonts/montserrat-*.woff2`). https://github.com/JulietaUla/Montserrat
 
 Copyright 2011 The Montserrat Project Authors. Licensed under the SIL Open Font License, Version 1.1 (below).
 

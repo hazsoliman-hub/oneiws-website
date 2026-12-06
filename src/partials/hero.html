@@ -1,33 +1,30 @@
-<section class="hero" aria-labelledby="hero-title" data-screen="Overview">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="chip chip--green enter e1">AI-Powered Intelligent Digital Workspace</span>
-      <h1 class="display enter e2" id="hero-title">Every system.<br>Every team.<br><span class="accent">One intelligent workspace.</span></h1>
-      <p class="body-l mist enter e3">Connect your people, processes, systems and data in one intelligent digital workspace. Transform fragmented information into actionable insights, and accelerate decisions with One WS AI.</p>
-      <ul class="principles enter e5" aria-label="Principles">
-        <li class="pill">{{icon:palette}}Your Brand.</li>
-        <li class="pill">{{icon:database}}Your Data.</li>
-        <li class="pill">{{icon:sparkles}}Your Intelligence.</li>
-        <li class="pill">{{icon:sliders-horizontal}}Your Control.</li>
-      </ul>
-    </div>
-    <div class="hero-visual enter e3">
-      <div class="backlight" aria-hidden="true"></div>
-      <svg class="hv-leaders" viewBox="0 0 570 540" aria-hidden="true" focusable="false"><path d="M53.8 376.2 L32 430"/><path d="M286.2 376.2 L308 430"/></svg>
-      <div class="hero-mark">{{mark:hero}}</div>
-      <span class="hv hv-orb" aria-hidden="true">One WS AI</span>
-      <span class="chip hv hv-t" aria-hidden="true">Projects &amp; portfolios</span>
-      <span class="endpoint hv hv-r" aria-hidden="true"><span class="dot"></span><span class="ep"><span class="ep-title">Workspace &amp; workforce</span><span class="ep-sub">Decisions land here</span></span></span>
-      <span class="chip hv hv-bl" aria-hidden="true">Finance &amp; procurement</span>
-      <span class="chip hv hv-br" aria-hidden="true">Operations &amp; IT services</span>
-      <button type="button" class="anim-toggle" aria-pressed="false" aria-label="Pause animation" hidden>{{icon:pause}}{{icon:play}}</button>
-    </div>
+<section class="screen hero" id="overview" aria-labelledby="hero-title" data-screen="Overview">
+  <div class="head abs" style="--x:56px;--y:52px;--w:620px">
+    <span class="eyebrow">{{icon:sparkles}}AI-Powered Intelligent Digital Workspace</span>
+    <h1 class="headline xl" id="hero-title" data-type>Every system.<br>Every team.<br><strong class="accent">One intelligent workspace.</strong></h1>
+    <p class="intro" style="max-width:540px;margin-top:10px">Connect your people, processes, systems and data in one intelligent digital workspace. Transform fragmented information into actionable insights, and accelerate decisions with One WS AI.</p>
+    <ul class="principles" aria-label="Principles">
+      <li class="chip">{{icon:palette}}Your Brand.</li>
+      <li class="chip">{{icon:database}}Your Data.</li>
+      <li class="chip">{{icon:sparkles}}Your Intelligence.</li>
+      <li class="chip">{{icon:shield-check}}Your Control.</li>
+    </ul>
   </div>
-  <div class="wrap">
-    <ol class="steps3 enter e5" aria-label="How OneIWS works">
-      <li class="step3"><span class="step3-mark" aria-hidden="true">{{mark:step:in}}</span><span><span class="step3-title"><b>01</b>Integrate</span><span class="step3-sub">Information flows in</span></span></li>
-      <li class="step3"><span class="step3-mark" aria-hidden="true">{{mark:step:orb}}</span><span><span class="step3-title"><b>02</b>Analyse</span><span class="step3-sub">One WS AI brings context</span></span></li>
-      <li class="step3"><span class="step3-mark" aria-hidden="true">{{mark:step:out}}</span><span><span class="step3-title"><b>03</b>Decide</span><span class="step3-sub">Your team takes the lead</span></span></li>
-    </ol>
+
+  <div class="hero-stage abs" style="--x:688px;--y:52px;--w:520px;--h:478px" role="img" aria-label="The OneIWS mark at work: projects and portfolios, finance and procurement, and operations and IT services feed One WS AI, and decisions land in workspace and workforce.">
+    {{mark:hero}}
+    <span class="orb hero-orb" aria-hidden="true"><span class="ball"><span class="cl c1"></span><span class="cl c2"></span><span class="cl c3"></span><span class="cl c4"></span><span class="gloss"></span></span><span class="rim"></span></span>
+    <span class="orb-label" aria-hidden="true">One WS AI</span>
+    <svg class="leaders" viewBox="0 0 520 478" aria-hidden="true"><path d="M78 308 L104 386"/><path d="M230 308 L330 386"/></svg>
+    <div class="feed f-pp" aria-hidden="true"><b>Projects &amp; portfolios</b><span class="tick"><i>Plans and milestones</i><i>Risks and issues</i><i>Budgets vs actuals</i><i>Status reports</i></span><small>from project tools · spreadsheets</small></div>
+    <div class="feed f-fin" aria-hidden="true"><b>Finance &amp; procurement</b><span class="tick"><i>Budgets and commitments</i><i>Purchase requests</i><i>Contracts and invoices</i><i>Approvals due</i></span><small>from ERP · spreadsheets · email</small></div>
+    <div class="feed f-ops" aria-hidden="true"><b>Operations &amp; IT services</b><span class="tick"><i>Tickets and incidents</i><i>SLA status</i><i>Assets and changes</i><i>Service requests</i></span><small>from service desk · CRM · email</small></div>
+    <div class="feed f-ws" aria-hidden="true"><b>Workspace &amp; workforce</b><em>Decisions land here</em><span class="tick"><i>Decisions with clear owners</i><i>Approvals in one place</i><i>Priorities for every team</i><i>Actions tracked to done</i></span><span class="pips"><i></i><i></i><i></i><i></i></span></div>
   </div>
+
+  <ol class="steps3 abs" style="--x:56px;--y:600px;--w:1152px" aria-label="How OneIWS works">
+    <li class="card dark hov step3 s-in"><span class="sm">{{mark:step}}</span><span><b>01</b><span class="t">Integrate</span><span class="d">Information flows in</span></span></li>
+    <li class="card dark hov step3 s-orb"><span class="sm">{{mark:step}}</span><span><b>02</b><span class="t">Analyse</span><span class="d">One WS AI brings context</span></span></li>
+    <li class="card dark hov step3 s-out"><span class="sm">{{mark:step}}</span><span><b>03</b><span class="t">Decide</span><span class="d">Your team takes the lead</span></span></li>
+  </ol>
 </section>

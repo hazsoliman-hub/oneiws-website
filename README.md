@@ -4,13 +4,37 @@ The OneIWS website. Azure Static Web Apps serves the `docs/` folder.
 
 Pages: `/` (home), `/platform/`, `/one-ws-ai/`, `/product-tour/`, `/business-value/`, `/editions/`, `/security/`, `/about/`, `/book-a-demo/`, plus `/privacy.html`, `/terms.html` and the 404 page.
 
+The design is the Figma prototype "OneIWS Website v5 · App look & feel". Each page is one or more screens:
+
+| Page | Screens |
+| --- | --- |
+| Home | Overview (`hero`), Explore (`explore`) |
+| Platform | The challenge (`challenge`), Ecosystem (`ecosystem`), Starting fresh (`fresh`), Decision intelligence (`di`) |
+| One WS AI | Meet One WS AI (`meet`), Capabilities (`caps`) |
+| Product Tour | Executive AI Command Center (`tour`) |
+| Business Value | `value` |
+| Editions | Deployment (`deploy`), Tailoring (`tailor`) |
+| Security | `security` |
+| About Us | `about` |
+| Book a Demo | `demo` |
+
+## Screen sizes
+
+- **Laptops and monitors** (mouse or trackpad, window at least 1180 px wide and 600 px tall): the page is a 1440 × 900 stage scaled to fit the window, showing one screen at a time with Back and Next arrows, the dots in the footer line, the arrow keys or the mouse wheel. On short laptop windows the stage keeps a readable size (at least 82 %) and the page scrolls a little. Large and ultrawide monitors scale it up and keep it centred.
+- **Tablets and phones** (or narrower windows): the screens stack into one scrolling page. Grids reflow to the width, and the three fixed-size visuals (the hero mark, the challenge diagrams and the Command Center window) are zoomed to fit.
+- Headlines type in when a screen appears. "Pause motion" in the footer line stops all animation, and reduced-motion settings are respected.
+
+## Pictures
+
+The Platform screens use pictures from the Figma frame "Website pictures · export": `team`, `areas` and `di-simplify`, `di-connect`, `di-understand`, `di-predict`, `di-optimize`, `di-execute`, `di-learn`. Save each as WebP in `docs/assets/img/v5/<name>.webp` (team 1200 × 514, areas 1200 × 400, the seven stages 640 × 480) and rebuild. Until a picture is there, the build draws a stand-in, so the site never links a missing file.
+
 ## Layout
 
 | Path | What it is |
 | --- | --- |
 | `docs/` | The published website. Everything here is public. |
 | `docs/assets/js/config.js` | Site settings (contact email, verification service, demo service). The build never overwrites it. |
-| `src/partials/` | The building blocks: head, navigation, footer, dialogs and one file per section (`hero`, `overview`, `challenge`, `ecosystem`, `ai`, `tour`, `value`, `editions`, `security`, `about`, `demo`, `cta`). `{{icon:name}}`, `{{mark:...}}` and similar placeholders are filled by the build. |
+| `src/partials/` | The building blocks: head, navigation, footer line, footer, dialogs and one file per screen (see the table above). `{{icon:name}}`, `{{mark:...}}` and similar placeholders are filled by the build. |
 | `src/site.css`, `src/site.js` | Styles and behaviour. Plain CSS and JavaScript, no frameworks. |
 | `src/build.py` | Builds `docs/` from `src/`. The `PAGES` list sets each page's address, title, description and sections. Also writes the privacy, terms and 404 pages, the sitemap and `staticwebapp.config.json`. |
 | `.github/workflows/azure-static-web-apps.yml` | Uploads `docs/` to Azure whenever it changes on `main`. |

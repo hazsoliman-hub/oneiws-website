@@ -1,13 +1,10 @@
-<section class="section" id="ai" aria-labelledby="ai-title">
-  <div class="wrap">
-    <div class="pane" data-screen="Meet One WS AI">
-    <header class="section-head center wide reveal">
-      <span class="label cyan">Meet One WS AI</span>
-      <h2 class="h2 long" id="ai-title">Beyond conversation.<br><span class="accent">Intelligence that understands your organization and helps you act.</span></h2>
-      <p class="body-l mist"><span class="hide-m">One WS AI works across every area of the workspace. It answers in context, prepares the work and acts only with the right person's authorization.</span><span class="only-m">One WS AI answers in context, prepares the work and acts only with the right person's authorization.</span></p>
-    </header>
-
-    <div class="journey reveal" id="journey">
+<section class="screen meet" id="ai" aria-labelledby="ai-title" data-screen="Meet One WS AI">
+  <div class="head abs" style="--x:56px;--y:38px;--w:700px">
+    <span class="eyebrow">{{icon:sparkles}}Meet One WS AI</span>
+    <h2 class="headline md" id="ai-title" data-type>Beyond conversation.<br><strong>Intelligence that understands your organization and helps you act.</strong></h2>
+  </div>
+  <p class="intro s abs" style="--x:808px;--y:127px;--w:400px">One WS AI works across every area of the workspace. It answers in context, prepares the work and acts only with the right person's authorization.</p>
+    <div class="journey abs" style="--x:56px;--y:208px;--w:1152px;--h:520px" id="journey">
       <div class="steps" role="tablist" aria-label="One WS AI, step by step">
         <span class="progress" aria-hidden="true"></span><span class="track-light" aria-hidden="true"></span>
         <button type="button" class="step" style="--i:0" role="tab" id="js-1" aria-selected="true" aria-controls="jp-1"><span class="dot">{{icon:scan-search}}</span><span class="s-label">Detect</span><span class="s-desc">Spots an overdue milestone</span></button>
@@ -23,14 +20,14 @@
         <div class="slide active" id="jp-1" role="tabpanel" aria-labelledby="js-1" data-index="0">
           <div class="story">
             <span class="tag">{{icon:eye}}Sample scenario</span>
-            <span class="label cyan">Step 1 of 5 · Detect</span>
+            <span class="kicker">Step 1 of 5 · Detect</span>
             <h3 class="h3">Spots what needs attention.</h3>
             <p class="mist">One WS AI reads across projects, finance, operations and people. This morning it finds a milestone that slipped: the vendor award on Fleet maintenance program is six days overdue.</p>
             <div class="m-only">
               <div class="msg"><span class="ai-avatar">{{icon:sparkles}}</span><div class="bubble"><p class="hl">Good morning, Sara. One approval, two overdue actions and one meeting report need you today.</p></div></div>
               <p class="evidence risk">{{icon:triangle-alert}}<span>Vendor award · Fleet maintenance program is 6 days overdue</span></p>
             </div>
-            <div class="nav-btns"><button type="button" class="btn btn-secondary btn-sm" data-step="next">Next step{{icon:arrow-right}}</button></div>
+            <div class="nav-btns"><button type="button" class="btn btn-primary btn-sm" data-step="next">Next step{{icon:arrow-right}}</button></div>
           </div>
           <div class="ai-panel" role="group" aria-label="Sample conversation with One WS AI">
             <div class="ap-head"><span class="ai-avatar lg">{{icon:sparkles}}</span><span class="who"><b>One WS AI</b><span>Work mode · acting for Sara A.</span></span><span class="toggle" aria-hidden="true"><span>Chat</span><span class="on">Work</span></span></div>
@@ -49,14 +46,14 @@
         <div class="slide" id="jp-2" role="tabpanel" aria-labelledby="js-2" data-index="1">
           <div class="story">
             <span class="tag">{{icon:eye}}Sample scenario</span>
-            <span class="label cyan">Step 2 of 5 · Understand</span>
+            <span class="kicker">Step 2 of 5 · Understand</span>
             <h3 class="h3">Works out what it means.</h3>
             <p class="mist">It reads the plan, the contract and the budget together, so the impact comes back as one clear answer: what it costs, what moves and what still holds.</p>
             <div class="m-only">
               <div class="msg"><span class="ai-avatar">{{icon:sparkles}}</span><div class="bubble"><p class="hl">It affects the contract and December spend, not the finish date.</p></div></div>
               <p class="evidence">{{icon:wallet}}<span>About AED 38,000 to extend the contract; AED 120,000 moves to January</span></p>
             </div>
-            <div class="nav-btns"><button type="button" class="btn btn-ghost btn-sm" data-step="prev">Previous</button><button type="button" class="btn btn-secondary btn-sm" data-step="next">Next step{{icon:arrow-right}}</button></div>
+            <div class="nav-btns"><button type="button" class="btn btn-ghost btn-sm" data-step="prev">Previous</button><button type="button" class="btn btn-primary btn-sm" data-step="next">Next step{{icon:arrow-right}}</button></div>
           </div>
           <div class="ai-panel" role="group" aria-label="Sample conversation with One WS AI">
             <div class="ap-head"><span class="ai-avatar lg">{{icon:sparkles}}</span><span class="who"><b>One WS AI</b><span>Work mode · acting for Sara A.</span></span><span class="toggle" aria-hidden="true"><span>Chat</span><span class="on">Work</span></span></div>
@@ -78,14 +75,14 @@
         <div class="slide" id="jp-3" role="tabpanel" aria-labelledby="js-3" data-index="2">
           <div class="story">
             <span class="tag">{{icon:eye}}Sample scenario</span>
-            <span class="label cyan">Step 3 of 5 · Recommend</span>
+            <span class="kicker">Step 3 of 5 · Recommend</span>
             <h3 class="h3">Recommends the next move.</h3>
             <p class="mist">It sets out the options with their trade-offs and says which one it recommends, and why. The decision stays with you.</p>
             <div class="m-only">
               <div class="msg"><span class="ai-avatar">{{icon:sparkles}}</span><div class="bubble"><p class="hl">Three ways forward. I recommend the first: lowest cost, and it keeps the June finish.</p></div></div>
               <p class="evidence good">{{icon:lightbulb}}<span>Recommended: re-baseline to 18 Dec and extend the contract by one month</span></p>
             </div>
-            <div class="nav-btns"><button type="button" class="btn btn-ghost btn-sm" data-step="prev">Previous</button><button type="button" class="btn btn-secondary btn-sm" data-step="next">Next step{{icon:arrow-right}}</button></div>
+            <div class="nav-btns"><button type="button" class="btn btn-ghost btn-sm" data-step="prev">Previous</button><button type="button" class="btn btn-primary btn-sm" data-step="next">Next step{{icon:arrow-right}}</button></div>
           </div>
           <div class="ai-panel" role="group" aria-label="Sample conversation with One WS AI">
             <div class="ap-head"><span class="ai-avatar lg">{{icon:sparkles}}</span><span class="who"><b>One WS AI</b><span>Work mode · acting for Sara A.</span></span><span class="toggle" aria-hidden="true"><span>Chat</span><span class="on">Work</span></span></div>
@@ -105,14 +102,14 @@
         <div class="slide" id="jp-4" role="tabpanel" aria-labelledby="js-4" data-index="3">
           <div class="story">
             <span class="tag">{{icon:eye}}Sample scenario</span>
-            <span class="label cyan">Step 4 of 5 · Act with authorization</span>
+            <span class="kicker">Step 4 of 5 · Act with authorization</span>
             <h3 class="h3">Acts only with your approval.</h3>
             <p class="mist">It prepares the change request and the contract extension within your permissions. Nothing changes until the right person approves.</p>
             <div class="m-only">
               <div class="msg"><span class="ai-avatar">{{icon:sparkles}}</span><div class="bubble"><p class="hl">Here is the change. It needs your approval.</p></div></div>
               <p class="evidence">{{icon:key-round}}<span>Change request CR-014 is ready. Nothing changes until you approve.</span></p>
             </div>
-            <div class="nav-btns"><button type="button" class="btn btn-ghost btn-sm" data-step="prev">Previous</button><button type="button" class="btn btn-secondary btn-sm" data-step="next">Next step{{icon:arrow-right}}</button></div>
+            <div class="nav-btns"><button type="button" class="btn btn-ghost btn-sm" data-step="prev">Previous</button><button type="button" class="btn btn-primary btn-sm" data-step="next">Next step{{icon:arrow-right}}</button></div>
           </div>
           <div class="ai-panel" role="group" aria-label="Sample conversation with One WS AI">
             <div class="ap-head"><span class="ai-avatar lg">{{icon:sparkles}}</span><span class="who"><b>One WS AI</b><span>Work mode · acting for Sara A.</span></span><span class="toggle" aria-hidden="true"><span>Chat</span><span class="on">Work</span></span></div>
@@ -136,14 +133,14 @@
         <div class="slide" id="jp-5" role="tabpanel" aria-labelledby="js-5" data-index="4">
           <div class="story">
             <span class="tag">{{icon:eye}}Sample scenario</span>
-            <span class="label cyan">Step 5 of 5 · Verify</span>
+            <span class="kicker">Step 5 of 5 · Verify</span>
             <h3 class="h3">Checks that it worked.</h3>
             <p class="mist">It confirms each change, tells the people involved and updates the leadership report. Then it follows up on the date it set.</p>
             <div class="m-only">
               <div class="msg"><span class="ai-avatar">{{icon:sparkles}}</span><div class="bubble"><p class="hl">Done, and checked. Here is what changed:</p></div></div>
               <p class="evidence good">{{icon:circle-check}}<span>Plan, contract request, owner and leadership report are all updated</span></p>
             </div>
-            <div class="nav-btns"><button type="button" class="btn btn-ghost btn-sm" data-step="prev">Previous</button><button type="button" class="btn btn-secondary btn-sm" data-step="first">{{icon:refresh-cw}}Start again</button></div>
+            <div class="nav-btns"><button type="button" class="btn btn-ghost btn-sm" data-step="prev">Previous</button><button type="button" class="btn btn-primary btn-sm" data-step="first">{{icon:refresh-cw}}Start again</button></div>
           </div>
           <div class="ai-panel" role="group" aria-label="Sample conversation with One WS AI">
             <div class="ap-head"><span class="ai-avatar lg">{{icon:sparkles}}</span><span class="who"><b>One WS AI</b><span>Work mode · acting for Sara A.</span></span><span class="toggle" aria-hidden="true"><span>Chat</span><span class="on">Work</span></span></div>
@@ -172,60 +169,4 @@
         <p class="caption muted">Swipe through the five steps · sample scenario</p>
       </div>
     </div>
-
-    </div>
-    <div class="pane" data-screen="Capabilities">
-    <div class="caps reveal">
-      <div class="caps-head">
-        <div class="stack" style="gap:6px">
-          <h3 class="h3">What One WS AI can do</h3>
-          <p class="body-sr mist"><span class="hide-m">Each capability shows where it stands today.</span><span class="only-m">Grouped by where each capability stands today.</span></p>
-        </div>
-        <ul class="legend" aria-label="Status key">
-          <li><span class="status status--available">Available</span>In the product today</li>
-          <li><span class="status status--pilot">In pilot</span>Working, being tested with users</li>
-          <li><span class="status status--planned">Planned</span>On the roadmap</li>
-        </ul>
-      </div>
-      <div class="cap-grid">
-        <article class="card card--hover cap"><div class="ch"><span class="tile tile-40">{{icon:message-square}}</span><span class="status status--available">Available</span></div><h4 class="h4">Context-aware conversations</h4><p class="body-sr mist">Ask anything about your work. Answers come from your workspace, in the context of your role and the page you're on.</p></article>
-        <article class="card card--hover cap"><div class="ch"><span class="tile tile-40">{{icon:mic}}</span><span class="status status--pilot">In pilot</span></div><h4 class="h4">Voice interaction</h4><p class="body-sr mist">Talk to One WS AI hands-free and see the answer on screen while it speaks.</p></article>
-        <article class="card card--hover cap"><div class="ch"><span class="tile tile-40">{{icon:list-plus}}</span><span class="status status--available">Available</span></div><h4 class="h4">Work mode and task execution</h4><p class="body-sr mist">Switch from Chat to Work mode and let it prepare entries, tasks and updates for you.</p></article>
-        <article class="card card--hover cap"><div class="ch"><span class="tile tile-40">{{icon:compass}}</span><span class="status status--available">Available</span></div><h4 class="h4">Intelligent navigation</h4><p class="body-sr mist">The Navigator takes you to the right screen, record or field, and shows you what's missing.</p></article>
-        <article class="card card--hover cap"><div class="ch"><span class="tile tile-40">{{icon:bell-ring}}</span><span class="status status--pilot">In pilot</span></div><h4 class="h4">Proactive executive briefings</h4><p class="body-sr mist">A headline-first brief of what needs you today, with the detail one tap away.</p></article>
-        <article class="card card--hover cap planned"><div class="ch"><span class="tile tile-40">{{icon:target}}</span><span class="status status--planned">Planned</span></div><h4 class="h4">Risk and opportunity identification</h4><p class="body-sr mist">Flags slipping milestones, budget pressure and spare capacity before they become problems.</p></article>
-        <article class="card card--hover cap planned"><div class="ch"><span class="tile tile-40">{{icon:network}}</span><span class="status status--planned">Planned</span></div><h4 class="h4">Cross-functional analysis</h4><p class="body-sr mist">Reads projects, finance, operations and people together to answer the bigger questions.</p></article>
-        <article class="card card--hover cap"><div class="ch"><span class="tile tile-40">{{icon:workflow}}</span><span class="status status--pilot">In pilot</span></div><h4 class="h4">Authorized actions and workflow assistance</h4><p class="body-sr mist">Prepares changes and multi-step workflows, and runs them within each user's permissions.</p></article>
-        <article class="card card--hover cap"><div class="ch"><span class="tile tile-40">{{icon:user-check}}</span><span class="status status--available">Available</span></div><h4 class="h4">Human-in-the-loop decisions</h4><p class="body-sr mist">People approve. One WS AI never reports an action as done unless it is.</p></article>
-      </div>
-      <div class="groups" data-accordion>
-        <details class="group" name="caps">
-          <summary><span class="tile tile-36 tile--green">{{icon:circle-check}}</span><span class="gt"><b>Available now</b><span>Conversations · Work mode · Navigation · Human-in-the-loop</span></span><span class="status status--available">Available</span>{{icon:chevron-down}}</summary>
-          <div class="gbody">
-            <div class="gitem"><span class="tile">{{icon:message-square}}</span><div><b>Context-aware conversations</b><span>Answers from your workspace, in the context of your role and the page you're on.</span></div></div>
-            <div class="gitem"><span class="tile">{{icon:list-plus}}</span><div><b>Work mode and task execution</b><span>Let it prepare entries, tasks and updates for you.</span></div></div>
-            <div class="gitem"><span class="tile">{{icon:compass}}</span><div><b>Intelligent navigation</b><span>The Navigator takes you to the right screen, record or field.</span></div></div>
-            <div class="gitem"><span class="tile">{{icon:user-check}}</span><div><b>Human-in-the-loop decisions</b><span>People approve. One WS AI never reports an action as done unless it is.</span></div></div>
-          </div>
-        </details>
-        <details class="group" name="caps">
-          <summary><span class="tile tile-36">{{icon:scan-search}}</span><span class="gt"><b>In pilot</b><span>Voice · Executive briefings · Authorized actions</span></span><span class="status status--pilot">In pilot</span>{{icon:chevron-down}}</summary>
-          <div class="gbody">
-            <div class="gitem"><span class="tile">{{icon:mic}}</span><div><b>Voice interaction</b><span>Talk to One WS AI hands-free and see the answer on screen while it speaks.</span></div></div>
-            <div class="gitem"><span class="tile">{{icon:bell-ring}}</span><div><b>Proactive executive briefings</b><span>A headline-first brief of what needs you today, with the detail one tap away.</span></div></div>
-            <div class="gitem"><span class="tile">{{icon:workflow}}</span><div><b>Authorized actions and workflow assistance</b><span>Prepares changes and multi-step workflows, and runs them within each user's permissions.</span></div></div>
-          </div>
-        </details>
-        <details class="group" name="caps">
-          <summary><span class="tile tile-36 tile--glass">{{icon:clock}}</span><span class="gt"><b>Planned</b><span>Risk and opportunity identification · Cross-functional analysis</span></span><span class="status status--planned">Planned</span>{{icon:chevron-down}}</summary>
-          <div class="gbody">
-            <div class="gitem"><span class="tile tile--glass">{{icon:target}}</span><div><b>Risk and opportunity identification</b><span>Flags slipping milestones, budget pressure and spare capacity before they become problems.</span></div></div>
-            <div class="gitem"><span class="tile tile--glass">{{icon:network}}</span><div><b>Cross-functional analysis</b><span>Reads projects, finance, operations and people together to answer the bigger questions.</span></div></div>
-          </div>
-        </details>
-      </div>
-      <p class="note caption muted"><span class="hide-m">Statuses as of December 2026. Planned capabilities are not yet commercially available. The scenario above combines available, pilot and planned capabilities.</span><span class="only-m">Statuses as of December 2026. Planned capabilities are not yet commercially available.</span></p>
-    </div>
-    </div>
-  </div>
 </section>
