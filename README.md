@@ -20,13 +20,18 @@ The design is the Figma prototype "OneIWS Website v5 · App look & feel". Each p
 
 ## Screen sizes
 
-- **Laptops and monitors** (mouse or trackpad, window at least 1180 px wide and 600 px tall): the page is a 1440 × 900 stage scaled to fit the window, showing one screen at a time with Back and Next arrows, the dots in the footer line, the arrow keys or the mouse wheel. On short laptop windows the stage keeps a readable size (at least 82 %) and the page scrolls a little. Large and ultrawide monitors scale it up and keep it centred.
+- **Laptops and monitors** (mouse or trackpad, window at least 1180 px wide and 600 px tall): the page is a 1440 × 900 stage scaled to fit the window, showing one screen at a time with Back and Next arrows, the dots in the footer line, the arrow keys or the mouse wheel. On short laptop windows the stage keeps a readable size (at least 82 %) and the page scrolls a little. On wide monitors the stage also grows sideways (up to 2200 design px), so the panel and its content fill the screen instead of leaving empty gutters.
 - **Tablets and phones** (or narrower windows): the screens stack into one scrolling page. Grids reflow to the width, and the three fixed-size visuals (the hero mark, the challenge diagrams and the Command Center window) are zoomed to fit.
+- The layout is chosen before the page first paints, and pages cross-fade when you change tabs (in browsers that support view transitions).
 - Headlines type in when a screen appears. "Pause motion" in the footer line stops all animation, and reduced-motion settings are respected.
 
 ## Pictures
 
-The Platform screens use pictures from the Figma frame "Website pictures · export": `team`, `areas` and `di-simplify`, `di-connect`, `di-understand`, `di-predict`, `di-optimize`, `di-execute`, `di-learn`. Save each as WebP in `docs/assets/img/v5/<name>.webp` (team 1200 × 514, areas 1200 × 400, the seven stages 640 × 480) and rebuild. Until a picture is there, the build draws a stand-in, so the site never links a missing file.
+The Platform screens use the pictures from the Figma frame "Website pictures · export", saved in `docs/assets/img/v5/` as WebP: `team` (756 × 244), `areas` (600 × 200) and the seven Decision intelligence stages `di-simplify`, `di-connect`, `di-understand`, `di-predict`, `di-optimize`, `di-execute`, `di-learn` (320 × 240). To replace one, save the new picture under the same name and rebuild. If a picture is missing, the build draws a stand-in, so the site never links a missing file.
+
+## Motion
+
+The hero mark is drawn by `src/hero.py` from the Figma layers of "Hero visual · OneIWS mark (v19 motion)", with the Figma keyframes of its 3.6 s cycle: packets run down the three spokes into One WS AI, ripples travel with them, the orb thinks, and a decision flows out through the port to Workspace & workforce, which glows. The One WS AI step bar plays the Figma track light and step ripples (4 s cycle).
 
 ## Layout
 

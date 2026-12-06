@@ -143,8 +143,10 @@ MARKS = {
     "nav": svg_mark("mn"),
     "light": svg_mark("ml", disc=False),
     "step": svg_mark("ms", cls="mark step-mark"),
-    "hero": hero_svg(),
 }
+import hero as _hero  # noqa: E402
+HERO_UNDER, HERO_TOP, HERO_CSS = _hero.build()
+MARKS["hero"] = HERO_UNDER
 
 
 # ------------------------------------------------------------------ mail links (used when JavaScript is off)
@@ -161,7 +163,7 @@ MAILTO = {
     "demo": mailto("OneIWS demo request"),
 }
 
-INLINE_JS = "document.documentElement.classList.add('js')"
+INLINE_JS = ("(function(){var h=document.documentElement;h.classList.add('js');try{if(matchMedia('(min-width: 1180px) and (min-height: 600px) and (pointer: fine)').matches){var w=innerWidth,v=innerHeight,s=Math.min(w/1440,v/900),f=Math.min(w/1440,.82);if(s<f)s=f;var W=Math.max(1440,Math.min(2200,w/s)),t=900*s>v+1;h.classList.add('deck');if(t)h.classList.add('deck-scroll');h.style.setProperty('--s',s.toFixed(4));h.style.setProperty('--sw',W.toFixed(1)+'px');h.style.setProperty('--E',(W-1440).toFixed(1)+'px');h.style.setProperty('--stage-top',t?'0px':((v-900*s)/2).toFixed(1)+'px')}}catch(e){}})()")
 CSP = ("default-src 'self'; script-src 'self' 'sha256-" + base64.b64encode(hashlib.sha256(INLINE_JS.encode()).digest()).decode() + "'; "
        "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self'; "
        "connect-src 'self' https:; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
@@ -171,7 +173,7 @@ def fill(t):
     t = (t.replace("{{version}}", VERSION).replace("{{csp}}", CSP).replace("{{inline_js}}", INLINE_JS)
           .replace("{{sales}}", SALES).replace("{{support}}", SUPPORT).replace("{{email}}", EMAIL).replace("{{phone}}", PHONE).replace("{{tel}}", TEL))
     t = re.sub(r"\{\{mark:([a-z:]+)\}\}", lambda m: MARKS[m.group(1)], t)
-    t = t.replace("{{gauge}}", gauge_svg())
+    t = t.replace("{{gauge}}", gauge_svg()).replace("{{hero:top}}", HERO_TOP)
     t = re.sub(r"\{\{icon:([a-z0-9-]+)\}\}", lambda m: icon(m.group(1)), t)
     t = re.sub(r"\{\{mailto:([a-z]+)\}\}", lambda m: MAILTO[m.group(1)], t)
     # keep the product name together on one line in visible text
@@ -276,6 +278,29 @@ def html_escape(s):
     return html.escape(s, quote=True)
 
 
+def flexify(text):
+    """On wide monitors the stage grows wider than 1440. Each positioned block gets --ax/--aw: the share of
+    the extra width (--E) it moves by and grows by, in proportion to its place in the 1152-wide content area.
+    data-flex="fix" keeps a block's width and centres it in its share instead."""
+    def one(m):
+        tag = m.group(0)
+        sm = re.search(r'style="([^"]*)"', tag)
+        if not sm or "--ax" in sm.group(1):
+            return tag
+        st = sm.group(1)
+        xm, wm = re.search(r"--x:(-?[\d.]+)px", st), re.search(r"--w:([\d.]+)px", st)
+        if not xm:
+            return tag
+        x, w = float(xm.group(1)), (float(wm.group(1)) if wm else 0)
+        if 'data-flex="fix"' in tag and w:
+            ax, aw = (x - 56) / 1152 + w / 2304, 0
+        else:
+            ax, aw = (x - 56) / 1152, w / 1152
+        add = f";--ax:{ax:.4f}" + (f";--aw:{aw:.4f}" if aw else "")
+        return tag.replace(sm.group(0), 'style="' + st.rstrip(";") + add + '"')
+    return re.sub(r'<[a-z0-9]+ [^>]*class="[^"]*\babs\b[^"]*"[^>]*>', one, text)
+
+
 # Pictures from the Figma design go in docs/assets/img/v5/<name>.webp. Until a picture is there,
 # the page shows a drawn stand-in instead of a broken image, so the site never links a missing file.
 PIC_DIR = os.path.join(OUT, "assets", "img", "v5")
@@ -308,10 +333,10 @@ def pictures(text):
 
 
 for p in PAGES:
-    write((p["slug"] + "/" if p["slug"] else "") + "index.html", pictures(assemble(p)))
+    write((p["slug"] + "/" if p["slug"] else "") + "index.html", flexify(pictures(assemble(p))))
 
 # ------------------------------------------------------------------ styles, script
-write("assets/css/site.css", open(os.path.join(HERE, "site.css")).read())
+write("assets/css/site.css", open(os.path.join(HERE, "site.css")).read() + "\n/* hero motion, generated from the Figma keyframes by src/hero.py */\n" + HERO_CSS + "\n")
 write("assets/js/site.js", open(os.path.join(HERE, "site.js")).read())
 if not os.path.exists(os.path.join(OUT, "assets/js/config.js")):
     write("assets/js/config.js", """/* OneIWS website settings. Edit these values; the build never overwrites this file.
