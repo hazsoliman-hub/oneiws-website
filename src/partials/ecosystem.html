@@ -1,111 +1,72 @@
-<section class="section" id="ecosystem" aria-labelledby="eco-title" data-demo="0">
-  <div class="wrap">
-    <div class="pane" data-screen="Ecosystem">
-    <header class="section-head center wide reveal">
-      <span class="label cyan">Connected ecosystem</span>
-      <h2 class="h2" id="eco-title">Connect the systems you have,<br><span class="accent">or start without them.</span></h2>
-      <p class="body-l mist"><span class="hide-m">OneIWS is designed to complement the systems you have already invested in. If you don't have them yet, it gives you the essentials from day one.</span><span class="only-m">OneIWS complements the systems you already have. No systems yet? It gives you the essentials from day one.</span></p>
-    </header>
+<section class="screen ecosystem" id="ecosystem" aria-labelledby="eco-title" data-screen="Ecosystem">
+  <div class="head abs" style="--x:56px;--y:40px;--w:700px">
+    <span class="eyebrow">{{icon:network}}Connected ecosystem</span>
+    <h2 class="headline" id="eco-title" data-type>Connect the systems you have,<br><strong>or start without them.</strong></h2>
+    <p class="intro s" style="max-width:660px">OneIWS is designed to complement the systems you have already invested in. If you don't have them yet, it gives you the essentials from day one.</p>
+  </div>
 
-    <div class="path-label reveal"><h3 class="h3">Already have systems?<span class="demo-chip" aria-hidden="true"><i></i>Quick demo</span></h3><div class="demo-caps"><p class="body-sr mist demo-cap" data-step="0">Each system keeps its job. OneIWS brings their information together.</p><p class="body-sr mist demo-cap" data-step="1" aria-hidden="true"><b>1 ·</b> ERP and finance: budget and procurement data, such as Oracle ERP exports. File import today; live sync is built per ERP.</p><p class="body-sr mist demo-cap" data-step="2" aria-hidden="true"><b>2 ·</b> Documents and knowledge: SharePoint and OneDrive libraries, linked during onboarding.</p><p class="body-sr mist demo-cap" data-step="3" aria-hidden="true"><b>3 ·</b> CRM, projects, service desk, HR, communication and external data connect as custom builds in your integration project.</p><p class="body-sr mist demo-cap" data-step="4" aria-hidden="true"><b>4 ·</b> OneIWS brings it into one workspace, where One WS AI and your team work from the same information.</p></div></div>
+  <aside class="card hov quick abs" style="--x:820px;--y:44px;--w:388px" aria-labelledby="quick-t">
+    <div class="qt"><h3 class="h3" id="quick-t">Already have systems?</h3><span class="qd">Quick demo</span></div>
+    <div class="qlines" aria-live="off">
+      <p><b>1 ·</b> ERP and finance: budget and procurement data, such as Oracle ERP exports. File import today; live sync is built per ERP.</p>
+      <p><b>2 ·</b> Documents and knowledge: SharePoint and OneDrive libraries, linked during onboarding.</p>
+      <p><b>3 ·</b> CRM, projects, service desk, HR, communication and external data connect as custom builds in your integration project.</p>
+      <p><b>4 ·</b> OneIWS brings it into one workspace, where One WS AI and your team work from the same information.</p>
+    </div>
+    <ul class="legend">
+      <li><span class="badge live">Available</span>Ready to use</li>
+      <li><span class="badge conf">Configurable</span>Set up during onboarding</li>
+      <li><span class="badge custom">Custom build</span>Built as part of your integration project</li>
+    </ul>
+  </aside>
 
-    <div class="eco-map reveal" aria-label="Systems OneIWS connects with">
-      <div class="glow" aria-hidden="true"></div>
-      {{svg:wires}}
-      <div class="eco-center"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false" style="overflow:visible">{{markbody:eco}}</svg><div class="ec-text"><b class="h4">OneIWS</b><span class="body-sr mist">Brings the information from your systems into one workspace.</span></div></div>
-      <div class="eco-node avail" style="--x:0;--y:4px"><span class="tile">{{icon:landmark}}</span><div class="en"><b>ERP and financial systems</b><span class="d">Finance, procurement and budget data, such as Oracle ERP exports</span><span class="stat"><span class="status status--available">Available</span><small>File import today; live sync is built per ERP</small></span></div></div>
-      <div class="eco-node custom" style="--x:0;--y:170px"><span class="tile">{{icon:handshake}}</span><div class="en"><b>CRM platforms</b><span class="d">Customers, accounts and service history</span><span class="stat"><span class="status status--custom">Custom build</span></span></div></div>
-      <div class="eco-node custom" style="--x:0;--y:298px"><span class="tile">{{icon:kanban}}</span><div class="en"><b>Project management systems</b><span class="d">Plans, schedules and project records</span><span class="stat"><span class="status status--custom">Custom build</span></span></div></div>
-      <div class="eco-node custom" style="--x:0;--y:426px"><span class="tile">{{icon:headset}}</span><div class="en"><b>IT service management</b><span class="d">Tickets, incidents and service levels</span><span class="stat"><span class="status status--custom">Custom build</span></span></div></div>
-      <div class="eco-node custom" style="--x:71.667%;--y:-6px"><span class="tile">{{icon:id-card}}</span><div class="en"><b>HR and workforce systems</b><span class="d">People, roles, skills and availability</span><span class="stat"><span class="status status--custom">Custom build</span></span></div></div>
-      <div class="eco-node custom" style="--x:71.667%;--y:122px"><span class="tile">{{icon:message-square}}</span><div class="en"><b>Communication and collaboration</b><span class="d">Email, chat and meetings. WS Teams chat and meetings are built in</span><span class="stat"><span class="status status--custom">Custom build</span></span></div></div>
-      <div class="eco-node avail" style="--x:71.667%;--y:268px"><span class="tile">{{icon:folder-open}}</span><div class="en"><b>Documents and knowledge</b><span class="d">Document libraries such as SharePoint and OneDrive</span><span class="stat"><span class="status status--configurable">Configurable</span><small>Library links set up during onboarding</small></span></div></div>
-      <div class="eco-node custom" style="--x:71.667%;--y:436px"><span class="tile">{{icon:plug-zap}}</span><div class="en"><b>External APIs and data sources</b><span class="d">Partner systems, data feeds and files</span><span class="stat"><span class="status status--custom">Custom build</span></span></div></div>
+  <div class="eco-map abs" style="--x:56px;--y:286px;--w:1152px;--h:423px">
+    <svg class="eco-wires" viewBox="0 0 1152 423" aria-hidden="true">
+      <path id="ew1" class="w live" d="M372 63 C410 63 420 150 460 182"/>
+      <path id="ew2" class="w custom" d="M372 166 C410 166 420 196 458 202"/>
+      <path id="ew3" class="w custom" d="M372 254 C410 254 420 226 458 222"/>
+      <path id="ew4" class="w custom" d="M372 358 C410 358 420 270 460 244"/>
+      <path id="ew5" class="w custom" d="M780 44 C742 44 732 150 692 182"/>
+      <path id="ew6" class="w custom" d="M780 151 C742 151 732 196 694 202"/>
+      <path id="ew7" class="w conf" d="M780 269 C742 269 732 226 694 222"/>
+      <path id="ew8" class="w custom" d="M780 378 C742 378 732 270 692 244"/>
+      <g class="pk"><circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#ew1"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite"><mpath href="#ew1"/></animateMotion></circle>
+        <circle class="b" r="4"><animateMotion dur="2.8s" begin="-.7s" repeatCount="indefinite"><mpath href="#ew7"/></animateMotion></circle>
+        <circle class="b" r="4"><animateMotion dur="2.8s" begin="-2.1s" repeatCount="indefinite"><mpath href="#ew7"/></animateMotion></circle>
+        <circle class="a" r="3"><animateMotion dur="3.4s" begin="-.4s" repeatCount="indefinite"><mpath href="#ew2"/></animateMotion></circle>
+        <circle class="a" r="3"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#ew4"/></animateMotion></circle>
+        <circle class="a" r="3"><animateMotion dur="3.4s" begin="-2.6s" repeatCount="indefinite"><mpath href="#ew5"/></animateMotion></circle>
+        <circle class="a" r="3"><animateMotion dur="3.6s" begin="-1s" repeatCount="indefinite"><mpath href="#ew8"/></animateMotion></circle></g>
+    </svg>
+    <div class="eco-col left">
+      <article class="card hov sysc" style="--rh:126px"><div class="sh"><span class="tile s cyan">{{icon:landmark}}</span><h3 class="h4">ERP and financial systems</h3><span class="badge live">Available</span></div><p class="small">Finance, procurement and budget data, such as Oracle ERP exports</p><p class="small em">File import today; live sync is built per ERP</p></article>
+      <article class="card hov sysc" style="--rh:78px"><div class="sh"><span class="tile s blue">{{icon:handshake}}</span><h3 class="h4">CRM platforms</h3><span class="badge custom">Custom build</span></div><p class="small">Customers, accounts and service history</p></article>
+      <article class="card hov sysc" style="--rh:89px"><div class="sh"><span class="tile s purple">{{icon:kanban}}</span><h3 class="h4">Project management systems</h3><span class="badge custom">Custom build</span></div><p class="small">Plans, schedules and project records</p></article>
+      <article class="card hov sysc" style="--rh:89px"><div class="sh"><span class="tile s pink">{{icon:headset}}</span><h3 class="h4">IT service management</h3><span class="badge custom">Custom build</span></div><p class="small">Tickets, incidents and service levels</p></article>
     </div>
-
-    <div class="eco-foot reveal">
-      <ul class="legend" aria-label="Integration status key">
-        <li><span class="status status--available">Available</span>Ready to use</li>
-        <li><span class="status status--configurable">Configurable</span>Set up during onboarding</li>
-        <li><span class="status status--custom">Custom build</span>Built as part of your integration project</li>
-      </ul>
-      <p class="caption muted">Integration scope is agreed with each organization during Discovery.</p>
+    <div class="hub" aria-label="OneIWS brings the information into one connected workspace">
+      <svg class="hub-rings" viewBox="0 0 240 240" aria-hidden="true">
+        <defs><linearGradient id="hc1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18B4D1" stop-opacity="0"/><stop offset=".75" stop-color="#2DD7D4" stop-opacity=".7"/><stop offset="1" stop-color="#0E8C93"/></linearGradient>
+          <linearGradient id="hc2" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#8C7BD8" stop-opacity="0"/><stop offset="1" stop-color="#7C6CF0"/></linearGradient>
+          <radialGradient id="hh"><stop offset="0" stop-color="#2EE0CF" stop-opacity=".34"/><stop offset=".55" stop-color="#2EE0CF" stop-opacity=".12"/><stop offset="1" stop-color="#2EE0CF" stop-opacity="0"/></radialGradient></defs>
+        <circle class="halo" cx="120" cy="120" r="120" fill="url(#hh)"/>
+        <circle class="ticks" cx="120" cy="120" r="116"/>
+        <circle class="iring" cx="120" cy="120" r="110"/>
+        <g class="comet"><path d="M120 16 A104 104 0 0 1 224 120" stroke="url(#hc1)"/></g>
+        <g class="comet2"><path d="M120 212 A92 92 0 0 1 28 120" stroke="url(#hc2)"/></g>
+        <circle class="ripple r1" cx="120" cy="120" r="74"/><circle class="ripple r2" cx="120" cy="120" r="74"/>
+      </svg>
+      <span class="orb" style="--d:106px" aria-hidden="true"><span class="ball"><span class="cl c1"></span><span class="cl c2"></span><span class="cl c3"></span><span class="cl c4"></span><span class="gloss"></span></span><span class="rim"></span></span>
+      <span class="pill p1" aria-hidden="true">{{icon:sparkles}}Insights</span><span class="pill p2" aria-hidden="true">{{icon:file-text}}Summaries</span><span class="pill p3" aria-hidden="true">{{icon:bell-ring}}Alerts</span><span class="pill p4" aria-hidden="true">{{icon:circle-check}}Next actions</span>
+      <span class="hub-t"><b>OneIWS</b><small>One connected workspace</small></span>
     </div>
-
-    </div>
-    <div class="pane" data-screen="Starting fresh">
-    <div class="fresh reveal">
-      <div class="pitch">
-        <span class="eyebrow green">{{icon:users}}For small and medium businesses</span>
-        <h3 class="h2-s">No PPM, ERP, CRM or Jira yet?<br><span class="accent">Start with one workspace.</span></h3>
-        <p class="mist">Growing businesses don't need a separate tool for every job. OneIWS gives you the essentials in one intelligent workspace from day one, including team chat, meetings and personal planners, with One WS AI built in.</p>
-        <ul class="ticks">
-          <li><span class="tile tile-22 tile--green">{{icon:check}}</span>One workspace to buy, learn and run, instead of tools that don't talk to each other</li>
-          <li><span class="tile tile-22 tile--green">{{icon:check}}</span>No servers or IT team needed: OneIWS hosts it for you</li>
-          <li><span class="tile tile-22 tile--green">{{icon:check}}</span>Turn on areas as you grow, then connect an ERP or CRM without starting over</li>
-        </ul>
-        <p class="caption muted">Finance covers budgets, purchasing, contracts and invoices. Keep your accounting software for bookkeeping, VAT and payroll.</p>
-      </div>
-      <div class="builtin">
-        <span class="label cyan">Built in from day one</span>
-        <div class="module"><span class="tile">{{icon:kanban}}</span><span class="mt"><b>Projects and delivery</b><span>Plans, sprints, roadmaps and tasks</span></span><span class="status status--available">Available</span></div>
-        <div class="module"><span class="tile">{{icon:wallet}}</span><span class="mt"><b>Finance and procurement</b><span>Budgets, purchase requests, orders, contracts and invoices</span></span><span class="status status--available">Available</span></div>
-        <div class="module soon"><span class="tile">{{icon:wrench}}</span><span class="mt"><b>Operations and services</b><span>Service requests, incidents and service levels</span></span><span class="status status--soon">Coming soon</span></div>
-        <div class="module"><span class="tile">{{icon:users}}</span><span class="mt"><b>People and capacity</b><span>Your team, their skills and who is free next</span></span><span class="status status--available">Available</span></div>
-        <div class="module"><span class="tile">{{icon:message-square}}</span><span class="mt"><b>Communication</b><span>WS Teams chat, groups, announcements, meetings and calls</span></span><span class="status status--available">Available</span></div>
-        <div class="module"><span class="tile">{{icon:calendar-check}}</span><span class="mt"><b>Work organizers</b><span>Personal Planner, notes, reminders and calendar</span></span><span class="status status--available">Available</span></div>
-        <div class="module ai"><span class="ai-avatar lg">{{icon:sparkles}}</span><span>One WS AI works across every area: it answers questions, prepares the work and guides you to the right place.</span></div>
-        <p class="later">{{icon:plug-zap}}Ready for a dedicated ERP or CRM later? OneIWS connects to it, so you don't start over.</p>
-      </div>
-    </div>
-
-    <!-- mobile: two paths -->
-    <div class="eco-mobile reveal">
-      <div class="seg seg--cyan" role="group" aria-label="Choose a path">
-        <button type="button" aria-pressed="true" data-eco="connect">Already have systems</button>
-        <button type="button" aria-pressed="false" data-eco="start">Starting fresh</button>
-      </div>
-      <div class="eco-view" data-eco-view="connect">
-        <div class="sgroup avail">
-          <p class="sh"><span class="status status--available">Available</span>Ready to use</p>
-          <div class="srow"><span class="tile tile-36">{{icon:landmark}}</span><div><b>ERP and financial systems</b><span>File import today; live sync built per ERP</span></div></div>
-        </div>
-        <div class="sgroup avail">
-          <p class="sh"><span class="status status--configurable">Configurable</span>Set up during onboarding</p>
-          <div class="srow"><span class="tile tile-36">{{icon:folder-open}}</span><div><b>Documents and knowledge</b><span>Library links such as SharePoint and OneDrive</span></div></div>
-        </div>
-        <div class="sgroup">
-          <p class="sh"><span class="status status--custom">Custom build</span>Built in your integration project</p>
-          <div class="srow"><span class="tile tile-36 tile--glass">{{icon:handshake}}</span><div><b>CRM platforms</b></div></div>
-          <div class="srow"><span class="tile tile-36 tile--glass">{{icon:kanban}}</span><div><b>Project management</b></div></div>
-          <div class="srow"><span class="tile tile-36 tile--glass">{{icon:headset}}</span><div><b>IT service management</b></div></div>
-          <div class="srow"><span class="tile tile-36 tile--glass">{{icon:id-card}}</span><div><b>HR and workforce</b></div></div>
-          <div class="srow"><span class="tile tile-36 tile--glass">{{icon:message-square}}</span><div><b>Communication tools</b></div></div>
-          <div class="srow"><span class="tile tile-36 tile--glass">{{icon:plug-zap}}</span><div><b>External APIs and data</b></div></div>
-        </div>
-        <p class="caption muted">Integration scope is agreed with each organization during Discovery.</p>
-      </div>
-      <div class="eco-view" data-eco-view="start" hidden>
-        <div class="sgroup avail start">
-          <span class="eyebrow green">{{icon:users}}For small and medium businesses</span>
-          <h3 class="h3">No PPM, ERP, CRM or Jira yet? <span class="accent">Start with one workspace.</span></h3>
-          <p class="body-sr mist">The essentials in one workspace from day one, including chat, meetings and personal planners, with One WS AI built in. OneIWS hosts it, so you need no servers or IT team.</p>
-          <div class="srow"><span class="tile tile-36">{{icon:kanban}}</span><div><b>Projects and delivery</b></div><span class="status status--available">Available</span></div>
-          <div class="srow"><span class="tile tile-36">{{icon:wallet}}</span><div><b>Finance and procurement</b></div><span class="status status--available">Available</span></div>
-          <div class="srow"><span class="tile tile-36 tile--glass">{{icon:wrench}}</span><div><b>Operations and services</b></div><span class="status status--soon">Coming soon</span></div>
-          <div class="srow"><span class="tile tile-36">{{icon:users}}</span><div><b>People and capacity</b></div><span class="status status--available">Available</span></div>
-          <div class="srow"><span class="tile tile-36">{{icon:message-square}}</span><div><b>Communication</b></div><span class="status status--available">Available</span></div>
-          <div class="srow"><span class="tile tile-36">{{icon:calendar-check}}</span><div><b>Work organizers</b></div><span class="status status--available">Available</span></div>
-          <p class="later">{{icon:plug-zap}}Connect an ERP or CRM later, without starting over.</p>
-        </div>
-        <p class="caption muted">Keep your accounting software for bookkeeping, VAT and payroll.</p>
-      </div>
-    </div>
-
-    <div class="benefits reveal">
-      <div class="benefit"><span class="tile tile-48">{{icon:activity}}</span><div class="bt"><h3 class="h4">The backbone that keeps work running</h3><p class="body-sr mist"><span class="hide-m">If a connected system has an outage, your teams keep working in OneIWS. The latest synced records, plans, approvals, tasks and conversations stay available, so work keeps moving while the system is restored.</span><span class="only-m">If a connected system has an outage, your teams keep working in OneIWS with the latest synced records, plans, approvals and conversations.</span></p></div></div>
-      <div class="benefit comm"><span class="tile tile-48">{{icon:message-square}}</span><div class="bt"><h3 class="h4">Communication and organizers, built in</h3><p class="body-sr mist"><span class="hide-m">No separate chat app, meeting tool or to-do list needed. WS Teams gives you chat, groups, announcements, meetings and calls, and everyone gets their own Planner, notes, reminders and calendar, linked to the work.</span><span class="only-m">No separate chat app, meeting tool or to-do list needed: WS Teams, a personal Planner, notes, reminders and a calendar are included.</span></p></div></div>
-    </div>
+    <div class="eco-col right">
+      <article class="card hov sysc" style="--rh:89px"><div class="sh"><span class="tile s green">{{icon:users}}</span><h3 class="h4">HR and workforce systems</h3><span class="badge custom">Custom build</span></div><p class="small">People, roles, skills and availability</p></article>
+      <article class="card hov sysc" style="--rh:105px"><div class="sh"><span class="tile s teal">{{icon:message-square}}</span><h3 class="h4">Communication and collaboration</h3><span class="badge custom">Custom build</span></div><p class="small">Email, chat and meetings. WS Teams chat and meetings are built in</p></article>
+      <article class="card hov sysc" style="--rh:110px"><div class="sh"><span class="tile s amber">{{icon:folder-open}}</span><h3 class="h4">Documents and knowledge</h3><span class="badge conf">Configurable</span></div><p class="small">Document libraries such as SharePoint and OneDrive</p><p class="small em">Library links set up during onboarding</p></article>
+      <article class="card hov sysc" style="--rh:89px"><div class="sh"><span class="tile s blue">{{icon:globe}}</span><h3 class="h4">External APIs and data sources</h3><span class="badge custom">Custom build</span></div><p class="small">Partner systems, data feeds and files</p></article>
     </div>
   </div>
+  <p class="note abs" style="--x:56px;--y:716px;--w:1152px;text-align:center">Integration scope is agreed with each organization during Discovery.</p>
 </section>

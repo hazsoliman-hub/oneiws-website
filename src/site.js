@@ -153,6 +153,51 @@
     if (reduce) freezeAnims(); else syncAnims();
   });
 
+  /* ------------------------------------------------------- typing headlines */
+  var typeEls = $$('[data-type]');
+  function prepType(el) {
+    if (el._n !== undefined) return;
+    var label = el.textContent.replace(/\s+/g, ' ').trim(), i = 0;
+    (function walk(n) {
+      Array.prototype.slice.call(n.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = d.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(d.createTextNode(w)); return; }
+            var wd = d.createElement('span'); wd.className = 'wd';
+            w.split('').forEach(function (ch) { var sp = d.createElement('span'); sp.className = 'ch'; sp.style.setProperty('--i', i++); sp.textContent = ch; wd.appendChild(sp); });
+            frag.appendChild(wd);
+          });
+          n.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+    })(el);
+    el._n = i;
+    el.setAttribute('aria-label', label);
+    $$('.wd', el).forEach(function (w) { w.setAttribute('aria-hidden', 'true'); });
+    el.classList.add('t-prep');
+  }
+  function typeIn(scope) {
+    var el = scope && (scope.matches && scope.matches('[data-type]') ? scope : $('[data-type]', scope));
+    if (!el) return;
+    prepType(el);
+    if (reduce || userPaused) { el.classList.remove('t-wait', 't-run'); return; }
+    el.classList.remove('t-run');
+    el.classList.add('t-wait');
+    void el.offsetWidth;
+    el.classList.remove('t-wait');
+    el.classList.add('t-run');
+  }
+  typeEls.forEach(prepType);
+  if (!reduce) typeEls.forEach(function (el) { el.classList.add('t-wait'); });
+  if ('IntersectionObserver' in window) {
+    var tio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting && !html.classList.contains('deck')) { typeIn(en.target); tio.unobserve(en.target); } });
+    }, { threshold: 0.4 });
+    typeEls.forEach(function (el) { tio.observe(el); });
+  } else typeEls.forEach(function (el) { el.classList.remove('t-wait'); });
+
   /* ---------------------------------------------------------------- reveal */
   var reveals = $$('.reveal');
   if (!reduce && 'IntersectionObserver' in window) {
@@ -715,6 +760,7 @@
     });
     stage.setAttribute('aria-labelledby', a.btn.id);
     var scr = $('.screen', stage), img = $('img', scr), ring = $('.ring', scr);
+    var live = $('.cc-live', stage); if (live) live.hidden = id !== 'cc'; scr.hidden = id === 'cc';
     var fresh = img.cloneNode(false);
     fresh.removeAttribute('srcset'); fresh.removeAttribute('sizes');
     fresh.src = s.src || ''; fresh.alt = s.alt || a.title + ', sample data';
@@ -726,7 +772,7 @@
     } else ring.hidden = true;
     scr.setAttribute('aria-label', 'Enlarge ' + a.title);
     var orbEl = $('.orb-live', scr); if (orbEl) orbEl.hidden = id !== 'cc';
-    $('[data-address]', stage).textContent = a.title;
+    $('[data-address]', stage).innerHTML = (ICON.lock || '') + esc(a.title);
     var cap = $('[data-caption]', stage);
     if (cap) cap.innerHTML = '<span class="tile tile-28">' + (ICON['shield-check'] || '') + '</span><span>' + esc(s.caption || 'Sample data. Select the screen to enlarge it.') + '</span>';
     if (focus) focusEl(a.btn);
@@ -811,7 +857,7 @@
   /* ------------------------------------------- desktop screens, no scrolling */
   var PAGES = [['/', 'Home'], ['/platform/', 'Platform'], ['/one-ws-ai/', 'One WS AI'], ['/product-tour/', 'Product Tour'], ['/business-value/', 'Business Value'],
     ['/editions/', 'Editions'], ['/security/', 'Security'], ['/about/', 'About Us'], ['/book-a-demo/', 'Book a Demo']];
-  var deckQ = mq('(min-width: 1100px) and (min-height: 600px) and (pointer: fine)');
+  var deckQ = mq('(min-width: 1180px) and (min-height: 600px) and (pointer: fine)');
   var stageEl = d.getElementById('stage'), mainEl = d.getElementById('main');
   var SCREENS = $$('main [data-screen]').map(function (el) {
     return { el: el, name: el.getAttribute('data-screen'), section: el.tagName === 'SECTION' ? el : el.closest('section') };
@@ -827,28 +873,29 @@
   var activeTab = $('.nav-links a.active') || $('.nav-actions .btn[aria-current]'), segsEl = null;
 
   function deckScale() {
-    var vw = window.innerWidth, vh = window.innerHeight, s = Math.min(vw / 1440, vh / 780);
-    html.style.setProperty('--stage-s', s.toFixed(4));
-    html.style.setProperty('--stage-w', (vw / s).toFixed(2) + 'px');
-    html.style.setProperty('--stage-h', (vh / s).toFixed(2) + 'px');
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var s = Math.min(vw / 1440, vh / 900), floor = Math.min(vw / 1440, 0.82);
+    if (s < floor) s = floor;
+    var tall = 900 * s > vh + 1;
+    html.classList.toggle('deck-scroll', tall);
+    html.style.setProperty('--s', s.toFixed(4));
+    html.style.setProperty('--stage-top', tall ? '0px' : ((vh - 900 * s) / 2).toFixed(1) + 'px');
+    d.body.style.height = tall ? Math.ceil(900 * s) + 'px' : '';
   }
+  /* Desktop: the stage is scaled as a whole. Tablets and phones: the three fixed-size visuals
+     (hero mark, challenge diagrams, Command Center window) are zoomed to the width available. */
+  var FIT = [['.hero-stage', 520, 520], ['.mac .ill', 528, 528], ['.tour-stage .window', 764, 580]];
   function fitScreen() {
-    var S = SCREENS[scr]; if (!S) return;
-    var sec = S.section;
-    function apply(z) {
-      sec.style.zoom = z < 1 ? String(z) : '';
-      if (z < 1) sec.style.setProperty('--maxw', (1200 * Math.min(1 / z, 1.15)).toFixed(1) + 'px'); else sec.style.removeProperty('--maxw');
-    }
-    function fits() {
-      var mr = mainEl.getBoundingClientRect(), k = mr.height / (mainEl.clientHeight || mr.height), bottom = 0;
-      Array.prototype.forEach.call(sec.children, function (c) { var r = c.getBoundingClientRect(); if (r.height) bottom = Math.max(bottom, r.bottom); });
-      return bottom - mr.top + 14 * k <= mr.height + 0.5;
-    }
-    apply(1);
-    if (fits()) return;
-    var lo = 0.6, hi = 1, i;
-    for (i = 0; i < 7; i++) { var mid = (lo + hi) / 2; apply(mid); if (fits()) lo = mid; else hi = mid; }
-    apply(lo);
+    FIT.forEach(function (f) {
+      d.querySelectorAll(f[0]).forEach(function (el) {
+        el.setAttribute('data-fit', '');
+        if (deckOn) { el.style.zoom = ''; return; }
+        var w = window.innerWidth <= 760 ? f[2] : f[1];
+        var p = el.parentElement, cs = getComputedStyle(p);
+        var avail = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        el.style.zoom = avail > 0 && avail < w ? (avail / w).toFixed(4) : '';
+      });
+    });
   }
   function screenLabel(i) { return SCREENS[i] ? SCREENS[i].name : ''; }
   function showScreen(i, push, keepFocus) {
@@ -875,8 +922,7 @@
       var url = location.pathname + (sp.length ? '?' + sp.join('&') : '') + (typeof push === 'string' ? push : (push === true ? '' : location.hash));
       if (push === true || typeof push === 'string') history.pushState({ s: i }, '', url); else history.replaceState({ s: i }, '', url);
     }
-    fitScreen();
-    requestAnimationFrame(fitScreen);
+    typeIn(S.section);
     syncAnims();
     ecoSync();
     if (changed && !keepFocus) {
@@ -922,12 +968,14 @@
       scr = -1;
       showScreen(startScreen(), false, true);
     } else {
-      $$('main > section').forEach(function (sec) { sec.classList.remove('deck-on'); sec.style.zoom = ''; sec.style.removeProperty('--maxw'); });
+      $$('main > section').forEach(function (sec) { sec.classList.remove('deck-on'); });
+      html.classList.remove('deck-scroll'); d.body.style.height = '';
       SCREENS.forEach(function (x) { x.el.classList.remove('is-current'); });
       setFoot(false);
       prevBtn.hidden = nextBtn.hidden = true;
       syncAnims(); ecoSync();
     }
+    fitScreen();
   }
   if (SCREENS.length && stageEl) {
     // dots in the footer line and one segment per screen under the active tab
@@ -957,7 +1005,7 @@
     var wheelAcc = 0, wheelLock = 0, wheelIdle;
     on(mainEl, 'wheel', function (e) {
       if (!deckOn || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      if (mainEl.scrollHeight > mainEl.clientHeight + 2) return;
+      if (mainEl.scrollHeight > mainEl.clientHeight + 2 || html.classList.contains('deck-scroll')) return;
       if (e.target.closest && e.target.closest('.tour-tabs, .slides, textarea, select, .lb-pane')) return;
       var now = Date.now();
       clearTimeout(wheelIdle); wheelIdle = setTimeout(function () { wheelAcc = 0; }, 220);
@@ -974,11 +1022,12 @@
     var rT;
     on(window, 'resize', function () {
       clearTimeout(rT);
-      rT = setTimeout(function () { var want = !!(deckQ && deckQ.matches); if (want !== deckOn) deckEnable(want); else if (deckOn) { deckScale(); fitScreen(); } }, 80);
+      rT = setTimeout(function () { var want = !!(deckQ && deckQ.matches); if (want !== deckOn) deckEnable(want); else { if (deckOn) deckScale(); fitScreen(); } }, 80);
     });
     if (deckQ && deckQ.addEventListener) deckQ.addEventListener('change', function (e) { deckEnable(e.matches); });
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { if (deckOn) fitScreen(); });
-    on(window, 'load', function () { if (deckOn) fitScreen(); });
+    fitScreen();
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitScreen);
+    on(window, 'load', fitScreen);
   }
 
   /* ------------------------------------------- Platform: systems quick demo */

@@ -1,45 +1,62 @@
-<section class="section" id="platform" aria-labelledby="ch-title" data-screen="The challenge">
-  <div class="wrap">
-    <header class="section-head center reveal">
-      <span class="label cyan">The challenge</span>
-      <h2 class="h2" id="ch-title">From fragmented work <span class="accent">to one intelligent enterprise.</span></h2>
-      <p class="body-l mist"><span class="hide-m">Most organizations run on disconnected systems, manual reports and follow-up messages. OneIWS connects them in one workspace where information, people and decisions meet.</span><span class="only-m">OneIWS connects scattered systems, reports and follow-ups in one workspace.</span></p>
-    </header>
-    <div class="reveal">
-      <div class="seg" role="group" aria-label="Compare before and after">
-        <button type="button" aria-pressed="true" data-ba="before">Before OneIWS</button>
-        <button type="button" class="go" aria-pressed="false" data-ba="after">With OneIWS</button>
-      </div>
-      <div class="ba" data-view="before">
-        <div class="card ba-panel ba-panel--before">
-          <span class="ba-label">Before OneIWS</span>
-          <div class="ba-illus" aria-hidden="true">{{svg:before}}</div>
-          <div class="ba-divider"></div>
-          <ul class="points" aria-label="Before OneIWS">
-            <li><span class="tile tile-36 tile--glass">{{icon:unplug}}</span>Disconnected enterprise systems</li>
-            <li><span class="tile tile-36 tile--glass">{{icon:layers}}</span>Fragmented information</li>
-            <li><span class="tile tile-36 tile--glass">{{icon:file-spreadsheet}}</span>Repetitive manual reporting</li>
-            <li><span class="tile tile-36 tile--glass">{{icon:bell-ring}}</span>Constant chasing for updates</li>
-            <li><span class="tile tile-36 tile--glass">{{icon:clock}}</span>Delayed decisions</li>
-            <li><span class="tile tile-36 tile--glass">{{icon:eye}}</span>Limited cross-functional visibility</li>
-          </ul>
-        </div>
-        <div class="ba-mid" aria-hidden="true"><span class="ba-arrow">{{icon:arrow-right}}</span><span class="label cyan">OneIWS</span></div>
-        <div class="card ba-panel ba-panel--after">
-          <span class="ba-label">With OneIWS</span>
-          <div class="ba-illus" aria-hidden="true">{{svg:after}}</div>
-          <div class="ba-divider"></div>
-          <ul class="points" aria-label="With OneIWS">
-            <li><span class="tile tile-36">{{icon:network}}</span>One connected ecosystem</li>
-            <li><span class="tile tile-36">{{icon:database}}</span>Single source of truth</li>
-            <li><span class="tile tile-36">{{icon:sparkles}}</span>Automated insights</li>
-            <li><span class="tile tile-36">{{icon:lightbulb}}</span>Proactive intelligence</li>
-            <li><span class="tile tile-36">{{icon:workflow}}</span>Connected teams and workflows</li>
-            <li><span class="tile tile-36">{{icon:trending-up}}</span>Faster, informed decisions</li>
-          </ul>
-        </div>
-      </div>
-      <p class="hint caption muted center">Tap “With OneIWS” to see the change.</p>
-    </div>
+<section class="screen challenge" id="challenge" aria-labelledby="challenge-title" data-screen="The challenge">
+  <div class="head abs" style="--x:56px;--y:40px;--w:1100px">
+    <span class="eyebrow">{{icon:unplug}}The challenge</span>
+    <h2 class="headline" id="challenge-title" data-type>Your systems are connected.<br><strong>Your decisions still wait.</strong></h2>
+    <p class="intro" style="max-width:1000px">Many organizations have already integrated their ERP, CRM and other tools. Data moves between them, yet decisions still depend on reports, follow-ups and meetings. OneIWS turns connected data into context and decisions, in one workspace.</p>
   </div>
+
+  <article class="card hov mac before abs" style="--x:56px;--y:262px;--w:528px;--h:474px" aria-labelledby="before-t">
+    <div class="mac-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><h3 id="before-t">Before OneIWS</h3><span class="status amber">Decision pending</span></div>
+    <div class="ill" aria-hidden="true">
+      <svg viewBox="0 0 528 300">
+        <g class="links"><path id="bl1" d="M110 108 L268 160"/><path id="bl2" d="M300 160 L440 98"/><path id="bl3" d="M268 160 L150 242"/><path id="bl4" d="M175 242 L380 250"/></g>
+        <g class="pk"><circle r="3.5"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#bl1"/></animateMotion></circle>
+          <circle r="3.5"><animateMotion dur="3s" begin="-1.2s" repeatCount="indefinite"><mpath href="#bl2"/></animateMotion></circle>
+          <circle r="3.5"><animateMotion dur="3.6s" begin="-2s" repeatCount="indefinite"><mpath href="#bl3"/></animateMotion></circle>
+          <circle r="3.5"><animateMotion dur="3.2s" begin="-.6s" repeatCount="indefinite"><mpath href="#bl4"/></animateMotion></circle></g>
+        <g class="gap"><g transform="translate(189 134)"><circle r="10"/><text y="4">?</text></g><g transform="translate(371 129)"><circle r="10"/><text y="4">?</text></g><g transform="translate(209 201)"><circle r="10"/><text y="4">?</text></g><g transform="translate(277 246)"><circle r="10"/><text y="4">?</text></g></g>
+      </svg>
+      <span class="sys" style="left:57px;top:92px"><span class="tile xs muted">{{icon:landmark}}</span>ERP</span>
+      <span class="sys" style="left:233px;top:144px"><span class="tile xs muted">{{icon:handshake}}</span>CRM</span>
+      <span class="sys" style="left:394px;top:82px"><span class="tile xs muted">{{icon:mail}}</span>Email</span>
+      <span class="sys" style="left:86px;top:226px"><span class="tile xs muted">{{icon:file-spreadsheet}}</span>Spreadsheets</span>
+      <span class="sys" style="left:326px;top:234px"><span class="tile xs muted">{{icon:headset}}</span>Service desk</span>
+      <p class="cap">Data flows between systems. The decision is still missing.</p>
+    </div>
+    <ul class="points" aria-label="Before OneIWS">
+      <li>{{icon:unplug}}No shared context</li><li>{{icon:layers}}Data synced, no insight</li>
+      <li>{{icon:clipboard-list}}No recommendations</li><li>{{icon:bell-ring}}Chasing approvals</li>
+      <li>{{icon:clock}}Decisions still delayed</li><li>{{icon:eye}}Impact seen too late</li>
+    </ul>
+  </article>
+
+  <div class="transform abs" style="--x:603px;--y:470px;--w:58px" aria-hidden="true"><span>{{icon:arrow-right}}</span><b>OneIWS</b></div>
+
+  <article class="card hov mac with abs" style="--x:680px;--y:262px;--w:528px;--h:474px" aria-labelledby="with-t">
+    <div class="mac-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><h3 id="with-t">With OneIWS</h3><span class="status green">Decisions flowing</span></div>
+    <div class="ill" aria-hidden="true">
+      <svg viewBox="0 0 528 300">
+        <circle class="ring-o" cx="264" cy="164" r="100"/><circle class="ring-i" cx="264" cy="164" r="52"/>
+        <g class="links"><path id="wl1" d="M264 80 L264 128"/><path id="wl2" d="M352 124 L298 150"/><path id="wl3" d="M180 124 L230 150"/><path id="wl4" d="M190 220 L234 186"/><path id="wl5" d="M340 220 L294 186"/><path id="wl6" d="M264 200 L264 262"/></g>
+        <g class="pk"><circle r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#wl1"/></animateMotion></circle>
+          <circle r="3.5"><animateMotion dur="2.4s" begin="-.4s" repeatCount="indefinite"><mpath href="#wl2"/></animateMotion></circle>
+          <circle r="3.5"><animateMotion dur="2.4s" begin="-.8s" repeatCount="indefinite"><mpath href="#wl3"/></animateMotion></circle>
+          <circle r="3.5"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite"><mpath href="#wl4"/></animateMotion></circle>
+          <circle r="3.5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite"><mpath href="#wl5"/></animateMotion></circle>
+          <circle class="out" r="4"><animateMotion dur="2.4s" begin="-2s" repeatCount="indefinite"><mpath href="#wl6"/></animateMotion></circle></g>
+      </svg>
+      <span class="orb" style="--d:64px;position:absolute;left:232px;top:132px"><span class="ball"><span class="cl c1"></span><span class="cl c2"></span><span class="cl c3"></span><span class="cl c4"></span><span class="gloss"></span></span><span class="rim"></span></span>
+      <span class="sys on" style="left:228px;top:57px"><span class="tile xs teal">{{icon:mail}}</span>Email</span>
+      <span class="sys on" style="left:146px;top:107px"><span class="tile xs teal">{{icon:landmark}}</span>ERP</span>
+      <span class="sys on" style="left:317px;top:107px"><span class="tile xs teal">{{icon:handshake}}</span>CRM</span>
+      <span class="sys on" style="left:117px;top:207px"><span class="tile xs teal">{{icon:file-spreadsheet}}</span>Spreadsheets</span>
+      <span class="sys on" style="left:293px;top:207px"><span class="tile xs teal">{{icon:headset}}</span>Service desk</span>
+      <span class="sys team" style="left:211px;top:257px"><span class="tile xs green">{{icon:users}}</span>Your teams</span>
+    </div>
+    <ul class="points on" aria-label="With OneIWS">
+      <li>{{icon:network}}One connected ecosystem</li><li>{{icon:database}}Single source of truth</li>
+      <li>{{icon:sparkles}}Automated insights</li><li>{{icon:lightbulb}}Proactive intelligence</li>
+      <li>{{icon:workflow}}Connected teams &amp; workflows</li><li>{{icon:trending-up}}Faster, informed decisions</li>
+    </ul>
+  </article>
 </section>
