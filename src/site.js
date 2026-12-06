@@ -872,13 +872,36 @@
   var footEl = d.getElementById('site-footer'), footOpen = $('.fl-open'), footScrim = d.getElementById('foot-scrim');
   var activeTab = $('.nav-links a.active') || $('.nav-actions .btn[aria-current]'), segsEl = null;
 
+  /* Ecosystem wires: redrawn for the stretched map (columns grow in proportion, the hub keeps its size) */
+  function ecoStretch(E) {
+    var svg = d.querySelector('.eco-wires');
+    if (!svg) return;
+    var k = 1 + E / 1152, W = 1152 * k, L = 372 * k, R = 780 * k, C = W / 2;
+    svg.setAttribute('viewBox', '0 0 ' + W.toFixed(1) + ' 423');
+    $$('path.w', svg).forEach(function (p) {
+      var o = p.getAttribute('data-d') || p.getAttribute('d');
+      p.setAttribute('data-d', o);
+      var i = 0;
+      p.setAttribute('d', o.replace(/-?\d+(\.\d+)?/g, function (n) {
+        var v = parseFloat(n), isX = (i++ % 2 === 0);
+        if (!isX) return n;
+        if (v <= 576) return (L + (v - 372) * ((C - 116) - L) / 88).toFixed(1);
+        return (R - (780 - v) * (R - (C + 116)) / 88).toFixed(1);
+      }));
+    });
+  }
   function deckScale() {
     var vw = window.innerWidth, vh = window.innerHeight;
     var s = Math.min(vw / 1440, vh / 900), floor = Math.min(vw / 1440, 0.82);
     if (s < floor) s = floor;
     var tall = 900 * s > vh + 1;
+    // wide monitors: the stage grows sideways (up to 2200 design px) instead of leaving empty gutters
+    var W = Math.max(1440, Math.min(2200, vw / s)), E = W - 1440;
     html.classList.toggle('deck-scroll', tall);
     html.style.setProperty('--s', s.toFixed(4));
+    html.style.setProperty('--sw', W.toFixed(1) + 'px');
+    html.style.setProperty('--E', E.toFixed(1) + 'px');
+    ecoStretch(E);
     html.style.setProperty('--stage-top', tall ? '0px' : ((vh - 900 * s) / 2).toFixed(1) + 'px');
     d.body.style.height = tall ? Math.ceil(900 * s) + 'px' : '';
   }
@@ -963,6 +986,7 @@
     if (onNow === deckOn) return;
     deckOn = onNow;
     html.classList.toggle('deck', onNow);
+    html.classList.toggle('deck-ready', onNow);
     if (onNow) {
       deckScale();
       scr = -1;
@@ -970,6 +994,7 @@
     } else {
       $$('main > section').forEach(function (sec) { sec.classList.remove('deck-on'); });
       html.classList.remove('deck-scroll'); d.body.style.height = '';
+      html.style.removeProperty('--E'); html.style.removeProperty('--sw'); ecoStretch(0);
       SCREENS.forEach(function (x) { x.el.classList.remove('is-current'); });
       setFoot(false);
       prevBtn.hidden = nextBtn.hidden = true;
