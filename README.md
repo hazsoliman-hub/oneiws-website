@@ -76,16 +76,16 @@ The service is the site's own API (`api/`, Azure Functions run by the Static Web
 
 1. **Email sending.** In the Azure portal, create an *Email Communication Service* and add an *Azure managed domain* (no DNS changes needed; it sends from an address like `DoNotReply@xxxxxxxx.azurecomm.net`). Create a *Communication Services* resource and connect the domain to it (Email > Domains > Connect domain). A custom sender on oneiws.com is possible later but needs DNS records.
 2. **Storage.** Create a *Storage account* (Standard, LRS, a nearby region such as UAE North). Keep blob anonymous access off. The service creates its tables and the private `tour` container by itself.
-3. **Settings.** In the Static Web App > Settings > Environment variables (Production), add:
+3. **Settings.** In the Static Web App > Settings > Environment variables (Production), add the first three (the rest are optional):
 
 | Name | Value |
 | --- | --- |
 | `STORAGE_CONNECTION` | the storage account's connection string (Security + networking > Access keys) |
 | `ACS_EMAIL_CONNECTION` | the Communication Services connection string (Settings > Keys) |
 | `MAIL_FROM` | the sender address of the managed domain (Email > Domains > the domain > MailFrom addresses) |
-| `SESSION_SECRET` | 40+ random characters. Signs cookies and report links; don't change it later or visitors must verify again |
+| `SESSION_SECRET` | optional: 40+ random characters that sign cookies and report links. Without it, a key is derived from the storage connection string (rotating the storage key then signs visitors out, which is harmless) |
 | `REPORT_TO` | where notifications and reports go (default `hazem.hassan@oneiws.com`) |
-| `SITE_URL` | `https://www.oneiws.com` once the domain is live (used in email links) |
+| `SITE_URL` | `https://www.oneiws.com` once the custom domain points to this site. Until then, email links use the address the site is reached on |
 | `ALLOW_FREE_EMAIL` | optional, `true` to accept Gmail, Outlook.com and similar addresses (rejected by default) |
 
 4. **Screens and video.** Upload to the `tour` container (Storage browser, or `STORAGE_CONNECTION=... node api/dev/upload.js <folder>`): `pp`, `fin`, `wf`, `ops`, `meet`, `rep`, `nav` as `.webp`/`.png`/`.jpg` (optional larger copies named `pp-full.webp` and so on), and `video.mp4` with optional `video-poster.webp`, `video.vtt` and `transcript.pdf`. Captions and alt text can be set in an optional `tour.json` (see `api/src/lib/media.js`). These files never go in this repository.

@@ -23,6 +23,7 @@ function route(name, methods, path, handler) {
     handler: async (req, ctx) => {
       if (!cfg.ready && name !== 'health' && name !== 'report-tick') return json(503, { ok: false, error: 'not_configured' });
       if (req.method !== 'GET' && !fromSite(req)) return json(403, { ok: false });
+      cfg.noteRequest(req);
       try { return await handler(req, ctx); } catch (e) { ctx.error(name, e && (e.stack || e.message || e)); return json(500, { ok: false }); }
     },
   });
