@@ -129,3 +129,8 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
 DEALINGS IN THE FONT SOFTWARE.
 ```
+
+## Product tour service libraries
+
+The service in `api/` installs these packages at deploy time (they are not stored in this repository):
+`@azure/functions`, `@azure/data-tables`, `@azure/storage-blob`, `@azure/communication-email` (MIT License, Copyright (c) Microsoft Corporation) and `mustache` (MIT License, Copyright (c) 2009 Chris Wanstrath (Ruby), Copyright (c) 2010-2014 Jan Lehnardt (JavaScript), Copyright (c) 2010-2015 The mustache.js community). Their full license texts are included in each package.

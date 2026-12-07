@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+
+# local test emails from the product tour service
+api/dev/outbox/

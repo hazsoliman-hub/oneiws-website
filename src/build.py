@@ -345,16 +345,22 @@ if not os.path.exists(os.path.join(OUT, "assets/js/config.js")):
     write("assets/js/config.js", """/* OneIWS website settings. Edit these values; the build never overwrites this file.
 
    email      Where access and demo requests go.
-   accessApi  Base URL of the verification service that sends one-time codes for the product tour,
-              for example "https://access.oneiws.com/api". Leave null to collect access requests by email.
-              Before you switch it on, update the privacy notice (src/build.py) to cover online verification.
-   demoApi    URL that receives Book a Demo requests as JSON. Leave null to send them by email. */
+   accessApi  Base URL of the product tour service (the site's own /api). The website asks it whether it is
+              configured; until it is, access requests go by email. Set null to always use email.
+   demoApi    URL that receives Book a Demo requests as JSON. Leave null: once the product tour service is
+              ready, demo requests go to it (accessApi + "/demo"); until then they go by email. */
 window.ONEIWS = {
   email: "hazem.hassan@oneiws.com",
-  accessApi: null,
+  accessApi: "/api",
   demoApi: null
 };
 """)
+
+
+# ------------------------------------------------------------------ private visitors page (product tour report; not linked, not indexed)
+ADMIN = os.path.join(HERE, "admin")
+write("visitors/index.html", open(os.path.join(ADMIN, "visitors.html")).read().replace("/assets/js/visitors.js", "/assets/js/visitors.js?v=" + VERSION))
+write("assets/js/visitors.js", open(os.path.join(ADMIN, "visitors.js")).read())
 
 
 # ------------------------------------------------------------------ simple pages
@@ -408,28 +414,29 @@ write("privacy.html", page(
 <ul>
 <li><strong>Book a Demo form:</strong> your name, business email, organization, job title, area of interest, preferred meeting date and message.</li>
 <li><strong>Product tour access form:</strong> your name, job title, company name, company size (optional), business email and mobile number, and your agreement to the consent statement.</li>
+<li><strong>Product tour activity, once you have confirmed your code:</strong> which product areas and screens you open and for how long they are on screen, which screens you enlarge, how much of the demo video you watch, when you visit, the type of device and browser, and signs that a screen may have been captured (the screenshot keys, printing, copying or right-clicking a screen). We do not record anything else you do on your device.</li>
 <li><strong>Email and calls:</strong> the details you choose to share when you contact us.</li>
 </ul>
 <h2>How the forms send your details</h2>
-<p>Both forms open your own email app with your details filled in. Nothing is sent to us until you press send.</p>
-<p>If we switch on online verification for the product tour, your details will go securely to our systems so that we can send you a one-time code by email, and a necessary cookie will remember your access on that device for 30 days. We will update this notice before that happens.</p>
+<p>When online verification is on, the product tour form sends your details securely to our systems on Microsoft Azure, and we email you a one-time code. When you confirm the code, a necessary cookie keeps the tour unlocked on that device for 30 days, and your tour activity (described above) is recorded so that we can understand what interests you and follow up. Your name and email appear faintly on the product screens while you view them.</p>
+<p>When online verification is off, the forms open your own email app with your details filled in, and nothing is sent to us until you press send. The Book a Demo form works the same way: online when verification is on, by email when it is off.</p>
 <h2>Why we use it</h2>
 <ul>
 <li>To arrange and run your demo.</li>
-<li>To give you access to the product tour.</li>
+<li>To give you access to the product tour, and to see which parts of it interest you.</li>
 <li>To reply to you, and to contact you about OneIWS if you agreed to that.</li>
 </ul>
 <h2>Sharing</h2>
 <p>We do not sell your details or share them for anyone else's marketing. Your messages pass through your email provider and ours.</p>
 <h2>How long we keep it</h2>
-<p>We keep your details only as long as we need them for the purposes above, and we delete them sooner if you ask.</p>
+<p>We keep your details and tour activity for up to 12 months after your last visit, and we delete them sooner if you ask.</p>
 <h2>Your choices</h2>
 <p>You can ask what we hold about you, ask us to correct or delete it, or ask us to stop contacting you. Email <a href="mailto:{{email}}">{{email}}</a>.</p>
 <h2>Cookies and tracking</h2>
-<p>This website does not use cookies, analytics or advertising trackers. Fonts and images are served from this website, so no other services are loaded while you browse.</p>
+<p>This website does not use analytics or advertising trackers. The only cookie is the necessary one that keeps the product tour unlocked after you confirm your code; the tour activity described above is recorded only for registered visitors who agreed to it. Fonts and images are served from this website and from our own Microsoft Azure storage, so no other services are loaded while you browse.</p>
 <h2>Hosting</h2>
 <p>The website is hosted on Microsoft Azure. Microsoft may record technical data such as your IP address to deliver the website and keep it secure, as described in the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</p>
-<p style="margin-top:36px" class="note">Last updated: 4 December 2026</p>""",
+<p style="margin-top:36px" class="note">Last updated: 7 December 2026</p>""",
     "https://www.oneiws.com/privacy.html"))
 
 write("terms.html", page(
@@ -491,7 +498,9 @@ SWA_CONFIG = {
         {"route": "/assets/css/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/assets/js/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/assets/img/*", "headers": {"Cache-Control": "public, max-age=604800"}},
+        {"route": "/visitors/*", "headers": {"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer"}},
     ],
+    "platform": {"apiRuntime": "node:22"},
     "globalHeaders": {
         "Content-Security-Policy": CSP + "; frame-ancestors 'none'",
         "X-Content-Type-Options": "nosniff",
