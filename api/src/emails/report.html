@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>{{subject}}</title>
+<style>
+  body { margin: 0; padding: 0; }
+  a { color: #087F79; }
+  @media (max-width: 540px) {
+    .px { padding-left: 18px !important; padding-right: 18px !important; }
+    .h1 { font-size: 22px !important; line-height: 28px !important; }
+    .stat { max-width: 100% !important; width: 100% !important; }
+    .hide-sm { display: none !important; }
+    .tot { width: 50% !important; max-width: 50% !important; min-width: 0 !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#EEF3F6;font-family:'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F2433;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#EEF3F6;">{{preheader}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EEF3F6;">
+<tr><td align="center" style="padding:24px 12px 32px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;">
+
+  <!-- brand bar -->
+  <tr><td style="padding:0 4px 14px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="font:800 19px/24px 'Manrope','Inter','Segoe UI',Arial,sans-serif;letter-spacing:-0.3px;color:#0F2433;">One<span style="color:#14A79A;">IWS</span></td>
+      <td align="right" style="font:600 12px/16px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{cadence}}</td>
+    </tr></table>
+  </td></tr>
+
+  {{#sample}}
+  <tr><td style="padding:0 0 10px;">
+    <div style="padding:8px 14px;border-radius:10px;background:#FFF1D2;color:#8A5A00;font:600 12px/16px 'Inter','Segoe UI',Arial,sans-serif;">Design preview with sample data. Every name, company and number is fictional.</div>
+  </td></tr>
+  {{/sample}}
+
+  <!-- main card -->
+  <tr><td style="background:#FFFFFF;border-radius:18px;border:1px solid #E2E9EF;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+
+    <!-- heading -->
+    <tr><td class="px" style="padding:28px 32px 6px;">
+      <div style="font:700 11px/14px 'Inter','Segoe UI',Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#087F79;">Product tour visitors</div>
+      <h1 class="h1" style="margin:8px 0 4px;font:700 26px/32px 'Manrope','Inter','Segoe UI',Arial,sans-serif;letter-spacing:-0.4px;color:#0F2433;">{{period}}</h1>
+      <div style="font:400 13px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{sentAt}}</div>
+    </td></tr>
+
+    <!-- totals -->
+    <tr><td class="px" style="padding:18px 26px 4px;font-size:0;">
+      {{#totals}}
+      <div class="tot" style="display:inline-block;width:25%;max-width:147px;min-width:118px;vertical-align:top;box-sizing:border-box;padding:0 6px 10px;">
+        <div style="padding:14px 14px 12px;border-radius:14px;background:#F4F8FA;border:1px solid #E2E9EF;">
+          <div style="font:700 26px/30px 'Manrope','Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{value}}</div>
+          <div style="margin-top:2px;font:500 12px/16px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{label}}</div>
+        </div>
+      </div>
+      {{/totals}}
+    </td></tr>
+    {{#unverified}}<tr><td class="px" style="padding:0 32px 8px;font:400 12px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#93A3AE;">{{unverified}}</td></tr>{{/unverified}}
+
+    <!-- most engaged -->
+    <tr><td class="px" style="padding:22px 32px 10px;">
+      <div style="font:700 17px/22px 'Manrope','Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">Most engaged this week</div>
+      <div style="margin-top:3px;font:400 13px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{#highlights.length}}High-interest visitors, with what they explored and how to reach them.{{/highlights.length}}{{^highlights.length}}Nobody reached high interest this week.{{/highlights.length}}</div>
+    </td></tr>
+
+    {{#highlights}}
+    <tr><td class="px" style="padding:6px 32px 12px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #E2E9EF;border-radius:16px;">
+        <tr><td style="padding:18px 20px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td valign="top">
+              <div style="font:700 17px/22px 'Manrope','Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{name}}</div>
+              <div style="margin-top:2px;font:500 13px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{title}} · {{company}}</div>
+              <div style="margin-top:1px;font:400 12px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{size}}</div>
+            </td>
+            <td valign="top" align="right" style="padding-left:10px;white-space:nowrap;">
+              <span style="display:inline-block;padding:5px 10px;border-radius:999px;background:{{interestBg}};color:{{interestFg}};font:700 11px/14px 'Inter','Segoe UI',Arial,sans-serif;letter-spacing:0.4px;">{{interest}} interest</span>
+            </td>
+          </tr></table>
+          <div style="margin-top:10px;padding:9px 12px;border-radius:10px;background:#EAF7F5;color:#087F79;font:600 12.5px/17px 'Inter','Segoe UI',Arial,sans-serif;">{{why}}</div>
+        </td></tr>
+
+        <!-- three numbers -->
+        <tr><td style="padding:14px 14px 2px;font-size:0;">
+          <div class="stat" style="display:inline-block;width:33.33%;max-width:184px;min-width:150px;vertical-align:top;box-sizing:border-box;padding:0 6px 10px;">
+            <div style="font:600 11px/14px 'Inter','Segoe UI',Arial,sans-serif;letter-spacing:0.8px;text-transform:uppercase;color:#93A3AE;">Visits</div>
+            <div style="margin-top:4px;font:700 20px/24px 'Manrope','Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{visits}}</div>
+            <div style="font:400 12px/16px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{visitsNote}}</div>
+          </div>
+          <div class="stat" style="display:inline-block;width:33.33%;max-width:184px;min-width:150px;vertical-align:top;box-sizing:border-box;padding:0 6px 10px;">
+            <div style="font:600 11px/14px 'Inter','Segoe UI',Arial,sans-serif;letter-spacing:0.8px;text-transform:uppercase;color:#93A3AE;">Viewing time</div>
+            <div style="margin-top:4px;font:700 20px/24px 'Manrope','Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{time}}</div>
+            <div style="font:400 12px/16px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{timeNote}}</div>
+          </div>
+          <div class="stat" style="display:inline-block;width:33.33%;max-width:184px;min-width:150px;vertical-align:top;box-sizing:border-box;padding:0 6px 10px;">
+            <div style="font:600 11px/14px 'Inter','Segoe UI',Arial,sans-serif;letter-spacing:0.8px;text-transform:uppercase;color:#93A3AE;">Demo video</div>
+            <div style="margin-top:4px;font:700 20px/24px 'Manrope','Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{video}}</div>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px;"><tr>
+              <td width="{{videoPct}}%" style="height:6px;background:#14A79A;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td>
+              <td width="{{videoRest}}%" style="height:6px;background:#E2E9EF;border-radius:3px;font-size:0;line-height:0;">&nbsp;</td>
+            </tr></table>
+          </div>
+        </td></tr>
+
+        <!-- areas -->
+        <tr><td style="padding:4px 20px 0;">
+          <div style="font:600 12px/16px 'Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">Explored {{areasCount}}</div>
+          <div style="margin-top:8px;font-size:0;">
+            {{#areas}}<span style="display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:999px;background:#F1F6F8;border:1px solid #E2E9EF;font:500 12px/15px 'Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{name}} <span style="color:#087F79;font-weight:700;">{{time}}</span></span>{{/areas}}
+          </div>
+          <div style="margin-top:4px;font:400 12px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">Most viewed screens: {{topScreens}}</div>
+          <div style="margin-top:2px;font:400 12px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">First seen {{firstSeen}} · Last seen {{lastSeen}}</div>
+          {{#shots}}<div style="margin-top:6px;font:600 12px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#B3261E;">Possible screenshots or copies: {{shots}}</div>{{/shots}}
+        </td></tr>
+
+        <!-- demo + contact -->
+        <tr><td style="padding:14px 20px 18px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #EDF2F5;"><tr><td style="padding-top:14px;">
+            <span style="display:inline-block;margin:0 8px 8px 0;padding:6px 11px;border-radius:999px;background:{{demoBg}};color:{{demoFg}};font:700 12px/15px 'Inter','Segoe UI',Arial,sans-serif;">{{demo}}</span>
+            <div style="font:400 12.5px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#546370;"><a href="mailto:{{email}}" style="color:#087F79;text-decoration:none;">{{email}}</a> · <a href="tel:{{mobileTel}}" style="color:#087F79;text-decoration:none;">{{mobile}}</a></div>
+            <div style="margin-top:12px;">
+              <a href="mailto:{{email}}?subject=Your%20OneIWS%20product%20tour" style="display:inline-block;margin:0 8px 6px 0;padding:10px 18px;border-radius:999px;background:#14A79A;color:#FFFFFF;font:700 13px/16px 'Inter','Segoe UI',Arial,sans-serif;text-decoration:none;">Email {{first}}</a><a href="tel:{{mobileTel}}" style="display:inline-block;margin:0 8px 6px 0;padding:9px 17px;border-radius:999px;border:1px solid #CFDCE3;background:#FFFFFF;color:#0F2433;font:700 13px/16px 'Inter','Segoe UI',Arial,sans-serif;text-decoration:none;">Call</a><a href="{{profileUrl}}" style="display:inline-block;margin:0 0 6px;padding:9px 17px;border-radius:999px;border:1px solid #CFDCE3;background:#FFFFFF;color:#0F2433;font:700 13px/16px 'Inter','Segoe UI',Arial,sans-serif;text-decoration:none;">Full timeline</a>
+            </div>
+          </td></tr></table>
+        </td></tr>
+      </table>
+    </td></tr>
+    {{/highlights}}
+
+    <!-- all visitors -->
+    <tr><td class="px" style="padding:22px 32px 8px;">
+      <div style="font:700 17px/22px 'Manrope','Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">Everyone who explored</div>
+    </td></tr>
+    <tr><td class="px" style="padding:0 32px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="padding:8px 0;border-bottom:1px solid #E2E9EF;font:600 11px/14px 'Inter','Segoe UI',Arial,sans-serif;letter-spacing:0.8px;text-transform:uppercase;color:#93A3AE;">Visitor</td>
+          <td class="hide-sm" style="padding:8px 0 8px 12px;border-bottom:1px solid #E2E9EF;font:600 11px/14px 'Inter','Segoe UI',Arial,sans-serif;letter-spacing:0.8px;text-transform:uppercase;color:#93A3AE;">Explored</td>
+          <td align="right" style="padding:8px 0 8px 12px;border-bottom:1px solid #E2E9EF;font:600 11px/14px 'Inter','Segoe UI',Arial,sans-serif;letter-spacing:0.8px;text-transform:uppercase;color:#93A3AE;">Interest</td>
+        </tr>
+        {{#visitors}}
+        <tr>
+          <td valign="top" style="padding:11px 0;border-bottom:1px solid #EDF2F5;">
+            <div style="font:700 13.5px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{name}}{{#demo}} <span style="display:inline-block;margin-left:4px;padding:2px 7px;border-radius:999px;background:#DDF4E8;color:#0B6B47;font:700 10.5px/14px 'Inter','Segoe UI',Arial,sans-serif;">Demo</span>{{/demo}}</div>
+            <div style="font:400 12px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{role}}</div>
+            <div style="font:400 12px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">Last visit {{last}}</div>
+          </td>
+          <td class="hide-sm" valign="top" style="padding:11px 0 11px 12px;border-bottom:1px solid #EDF2F5;font:400 12.5px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{explored}}{{#shots}}<br><span style="color:#B3261E;font-weight:600;">{{shots}}</span>{{/shots}}</td>
+          <td valign="top" align="right" style="padding:11px 0 11px 12px;border-bottom:1px solid #EDF2F5;white-space:nowrap;"><span style="display:inline-block;padding:4px 9px;border-radius:999px;background:{{interestBg}};color:{{interestFg}};font:700 11px/14px 'Inter','Segoe UI',Arial,sans-serif;">{{interest}}</span></td>
+        </tr>
+        {{/visitors}}
+      </table>
+    </td></tr>
+    {{#moreVisitors}}<tr><td class="px" style="padding:12px 32px 4px;font:400 12.5px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{moreVisitors}}</td></tr>{{/moreVisitors}}
+    {{^visitors.length}}<tr><td class="px" style="padding:4px 32px 4px;font:400 13px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">No registered visitor explored the tour this week.</td></tr>{{/visitors.length}}
+    <tr><td class="px" style="padding:10px 32px 6px;">
+      <a href="{{reportUrl}}" style="display:inline-block;padding:11px 20px;border-radius:999px;background:#0F2433;color:#FFFFFF;font:700 13px/16px 'Inter','Segoe UI',Arial,sans-serif;text-decoration:none;">Open the full report</a>
+    </td></tr>
+
+    <!-- areas chart -->
+    <tr><td class="px" style="padding:26px 32px 6px;">
+      <div style="font:700 17px/22px 'Manrope','Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">What drew attention</div>
+      <div style="margin-top:3px;font:400 13px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">How many visitors opened each product area.</div>
+    </td></tr>
+    <tr><td class="px" style="padding:6px 32px 4px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        {{#areas}}
+        <tr>
+          <td width="44%" style="padding:6px 10px 6px 0;font:500 12.5px/16px 'Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{name}}</td>
+          <td style="padding:6px 0;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td width="{{pct}}%" style="height:10px;background:#14A79A;border-radius:5px;font-size:0;line-height:0;">&nbsp;</td>
+              <td width="{{rest}}%" style="height:10px;font-size:0;line-height:0;">&nbsp;</td>
+            </tr></table>
+          </td>
+          <td width="34" align="right" style="padding:6px 0 6px 8px;font:700 12.5px/16px 'Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{opens}}</td>
+        </tr>
+        {{/areas}}
+      </table>
+    </td></tr>
+    {{#video}}<tr><td class="px" style="padding:8px 32px 4px;font:400 12.5px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#546370;">{{video}}</td></tr>{{/video}}
+
+    <!-- how it's rated -->
+    <tr><td class="px" style="padding:22px 32px 30px;">
+      <div style="padding:14px 16px;border-radius:12px;background:#F4F8FA;border:1px solid #E2E9EF;font:400 12px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#546370;">
+        <b style="color:#0F2433;">How interest is rated.</b> <b>High:</b> asked for a demo, or came back and either opened 5 or more areas or watched at least half the video. <b>Medium:</b> opened 3 or more areas or watched at least a quarter of the video. <b>Low:</b> everyone else.<br>
+        <b style="color:#0F2433;">Viewing time</b> is approximate: it counts only while the tour is open and on screen, and pauses after 2 minutes without activity. Times are Dubai time.<br>
+        <b style="color:#0F2433;">Possible screenshots</b> are the screenshot keys, printing, copying or right-clicking a screen on a computer. Phone screenshots and some snipping tools can't be detected.
+      </div>
+    </td></tr>
+
+  </table>
+  </td></tr>
+
+  <!-- footer -->
+  <tr><td style="padding:16px 8px 0;font:400 11.5px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#93A3AE;" align="center">
+    Sent to {{recipient}} by the OneIWS website. Visitors agreed to share these details, and to their tour activity being recorded, when they registered for the product tour (<a href="{{privacyUrl}}" style="color:#93A3AE;">privacy notice</a>).<br>
+    This report is for OneIWS internal use. Please don't forward it outside OneIWS.
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

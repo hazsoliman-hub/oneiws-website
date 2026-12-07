@@ -6,9 +6,9 @@
   var CFG = window.ONEIWS || {};
   var EMAIL = CFG.email || 'hazem.hassan@oneiws.com';
   var API = CFG.accessApi ? String(CFG.accessApi).replace(/\/+$/, '') : '';
-  var OTP = !!API;
+  var OTP = false;          // switches on once the verification service reports it is ready (see serviceReady)
+  var DEMO_API = CFG.demoApi || '';
   var d = document, html = d.documentElement, body = d.body;
-  if (OTP) html.classList.add('has-otp');
 
   function $(s, c) { return (c || d).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
@@ -427,7 +427,7 @@
   }
   function demoSuccess(v) {
     var dt = parseDate(v.date);
-    var n = firstName(v.name), mailed = !CFG.demoApi;
+    var n = firstName(v.name), mailed = !DEMO_API;
     d.getElementById('ds-title').textContent = mailed
       ? (n ? 'Almost done, ' + n + '.' : 'Almost done.')
       : (n ? 'Thank you, ' + n + '. Your request is in.' : 'Thank you. Your request is in.');
@@ -445,20 +445,20 @@
   }
   if (demo && /[?&]topic=security(&|$)/.test(location.search)) setTimeout(function () { prefillDemo('security'); }, 0);
   if (demo) {
-    if (CFG.demoApi) $$('[data-mailnote]', demo).forEach(function (el) { el.hidden = true; });
+    demoMode();
     liveValidate(demo);
     on(demo, 'submit', function (e) {
       e.preventDefault();
       if (!validate(demo)) return;
       var v = values(demo), t0 = Date.now(), url = '';
-      if (!CFG.demoApi) {
+      if (!DEMO_API) {
         url = demoMail(v);
         $$('[data-mailagain]', demoOk).forEach(function (a) { a.href = url; });
         launchMail(url);
       }
-      busy(demo, true, CFG.demoApi ? 'Sending your request…' : 'Opening your email app…');
-      var send = CFG.demoApi
-        ? fetch(CFG.demoApi, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(v) })
+      busy(demo, true, DEMO_API ? 'Sending your request…' : 'Opening your email app…');
+      var send = DEMO_API
+        ? fetch(DEMO_API, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(v) })
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
         : Promise.resolve();
       send.then(function () { return wait(600 - (Date.now() - t0)); })
@@ -486,6 +486,9 @@
     if (area && !area.value) area.value = 'Hosting, security and integrations';
     if (msg && !msg.value) msg.value = 'Please include the security documentation for our deployment.';
   }
+  function demoMode() {
+    if (demo) $$('[data-mailnote]', demo).forEach(function (el) { el.hidden = !!DEMO_API; });
+  }
   function prefillDemoFrom(v) {
     var map = { name: 'df-name', email: 'df-email', company: 'df-org', title: 'df-title' };
     Object.keys(map).forEach(function (k) { var el = d.getElementById(map[k]); if (el && !el.value && v[k]) el.value = v[k]; });
@@ -505,6 +508,9 @@
     if (name !== 'code') focusHeading(panes[name]);
   }
   function openAccess(mode, opener) {
+    st.openedAt = Date.now();
+    var ar = opener && opener.getAttribute && opener.getAttribute('data-area'), at = ar && typeof areaOf === 'function' ? areaOf(ar) : null;
+    st.from = (d.title.split(' · ')[0] || 'Website') + ' page' + (at && at.id === ar ? ', from ' + at.title : '');
     showPane(mode === 'returning' && OTP ? 'returning' : 'details');
     openDialog(accDlg, opener);
   }
@@ -512,7 +518,7 @@
   function onAccessTrigger(el) {
     if (unlocked) {
       var area = el.getAttribute('data-area');
-      if (area && d.getElementById('tour')) selectArea(area, true); else toTour();
+      if (area && d.getElementById('tour')) { selectArea(area, true); track('area', { a: area }); } else toTour();
       return;
     }
     openAccess(el.getAttribute('data-access'), el);
@@ -629,7 +635,8 @@
       return;
     }
     busy(f, true, 'Sending code…');
-    api('/start', { name: v.name, title: v.title, company: v.company, size: v.size, email: v.email, mobile: v.mobile, channel: 'email', consent: !!v.consent })
+    api('/start', { name: v.name, title: v.title, company: v.company, size: v.size, email: v.email, mobile: v.mobile, channel: 'email', consent: !!v.consent,
+      website: v.website || '', ft: Date.now() - (st.openedAt || Date.now()), from: st.from || '' })
       .then(function (j) { busy(f, false); afterSend(f, j, 'email', v.email, false); })
       .catch(function () { busy(f, false); sendFailed(f, null); });
   });
@@ -767,6 +774,8 @@
   }
   function unlock(j) {
     session = j; unlocked = true;
+    if (j.visitor) watermark(j.visitor);
+    startTracking();
     if (!tourRoot || !tabsEl || !stage) return;
     if (tourRoot.classList.contains('is-unlocked')) { selectArea(area, false); return; }
     tourRoot.classList.add('is-unlocked');
@@ -778,7 +787,7 @@
       a.btn.setAttribute('role', 'tab');
       a.btn.id = 'tt-' + a.id;
       a.btn.setAttribute('aria-controls', 'tour-stage');
-      on(a.btn, 'click', function () { selectArea(a.id); });
+      on(a.btn, 'click', function () { selectArea(a.id); track('area', { a: a.id }); });
       on(a.btn, 'keydown', function (e) {
         var n = AREAS.length, t = null;
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') t = (i + 1) % n;
@@ -786,7 +795,7 @@
         else if (e.key === 'Home') t = 0;
         else if (e.key === 'End') t = n - 1;
         if (t === null) return;
-        e.preventDefault(); selectArea(AREAS[t].id, true);
+        e.preventDefault(); selectArea(AREAS[t].id, true); track('area', { a: AREAS[t].id });
       });
     });
     var scr = $('.screen', stage);
@@ -802,14 +811,22 @@
     var sc = screens();
     liveEl.innerHTML = '<div class="tcards" role="list" aria-label="Product areas">' + AREAS.map(function (a, i) {
       var s = sc[a.id] || {};
-      return '<div class="tcard" role="listitem" aria-label="' + (i + 1) + ' of ' + AREAS.length + ': ' + esc(a.title) + '">'
+      return '<div class="tcard" data-card="' + a.id + '" role="listitem" aria-label="' + (i + 1) + ' of ' + AREAS.length + ': ' + esc(a.title) + '">'
         + '<button type="button" class="screen" data-full="' + a.id + '" aria-label="Enlarge ' + esc(a.title) + '"><img loading="lazy" src="' + esc(s.src || '') + '" alt="' + esc(s.alt || a.title + ', sample data') + '">'
         + '<span class="enlarge" aria-hidden="true">' + (ICON['maximize-2'] || '') + '</span></button>'
         + '<span class="tt-title">' + esc(a.title) + '</span><span class="tt-desc">' + esc(a.desc) + '</span></div>';
     }).join('') + '</div>';
     liveEl.hidden = false;
     $$('[data-full]', liveEl).forEach(function (b) { on(b, 'click', function () { openLightbox(b.getAttribute('data-full'), b); }); });
+    watchCards();
     $$('[data-access="returning"]').forEach(function (b) { b.hidden = true; });
+    var note = d.querySelector('[data-locked-note]');
+    if (note) {
+      note.classList.add('is-open');
+      note.innerHTML = '<span class="tile xs teal">' + (ICON['shield-check'] || '') + '</span>'
+        + '<span class="ut">All eight areas are open for you until ' + esc(fmtUntil(j.until)) + '.</span>'
+        + (j.tour && j.tour.video ? '<button type="button" class="btn btn-primary btn-sm" data-video>' + (ICON['circle-play'] || '') + '<span>Watch the demo video</span></button>' : '');
+    }
     selectArea(area, false);
   }
   function openLightbox(id, opener) {
@@ -819,6 +836,7 @@
     var lbOrb = $('.orb-live', lb); if (lbOrb) lbOrb.hidden = id !== 'cc';
     openDialog(lb, opener);
     focusEl($('[data-close]', lb));
+    if (TR) { TR.lb = id; track('enlarge', { a: id }); tickNow(); }
   }
   function openVideo(opener) {
     var v = session.tour.video, dlg = d.getElementById('video'), frame = $('.video-frame', dlg);
@@ -827,6 +845,7 @@
         + '<source src="' + esc(v.src) + '" type="' + esc(v.type || 'video/mp4') + '">'
         + (v.captions ? '<track kind="captions" srclang="en" label="English" src="' + esc(v.captions) + '" default>' : '')
         + '</video>';
+      watchVideo($('video', frame));
     }
     var tr = $('[data-transcript]', dlg);
     if (v.transcript) { tr.href = v.transcript; tr.hidden = false; }
@@ -835,11 +854,151 @@
   }
   $$('[data-public]').forEach(function (b) { on(b, 'click', function () { if (!unlocked) openLightbox(b.getAttribute('data-public'), b); }); });
   AREAS.forEach(function (a) { if (!a.btn.hasAttribute('data-access')) on(a.btn, 'click', function () { if (!unlocked) { var s = $('.screen', stage); if (s) focusEl(s); } }); });
-  if (OTP) api('/session').then(function (j) {
-    if (!j.ok) return;
-    if (j.visitor) prefillDemoFrom(j.visitor);
-    if (j.tour) unlock(j);
-  }).catch(function () { /* stay locked */ });
+  function serviceReady() {
+    OTP = true;
+    html.classList.add('has-otp');
+    if (!CFG.demoApi) DEMO_API = API + '/demo';
+    demoMode();
+    api('/session').then(function (j) {
+      if (!j.ok) return;
+      if (j.visitor) prefillDemoFrom(j.visitor);
+      if (j.tour) unlock(j);
+    }).catch(function () { /* stay locked */ });
+  }
+  if (API) fetch(API + '/health', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : {}; })
+    .then(function (j) { if (j && j.ready) serviceReady(); })
+    .catch(function () { /* no service: access requests go by email */ });
+
+  /* ------------------------------------- your name on the screens (verified visitors) */
+  function watermark(v) {
+    var who = [v.name, v.company].filter(Boolean).join(' · ');
+    var sub = [v.email, new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })].filter(Boolean).join(' · ');
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="440" height="230"><g transform="rotate(-22 220 115)" font-family="Inter, Segoe UI, Arial, sans-serif" fill="#0F2433" fill-opacity="0.13">'
+      + '<text x="24" y="112" font-size="15" font-weight="700">' + esc(who) + '</text><text x="24" y="132" font-size="11.5">' + esc(sub) + '</text></g></svg>';
+    html.style.setProperty('--wm', 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")');
+    html.classList.add('has-wm');
+  }
+
+  /* ------------------------------------------ tour activity (verified visitors only)
+     Records which areas and screens are on screen and for how long, enlarged screens, video progress
+     and possible screenshots. Time counts only while the tour is visible and the visitor was active in
+     the last 2 minutes. Sent to the service in small batches; nothing is recorded before verification. */
+  var TR = null;
+  function track(t, o) {
+    if (!TR) return;
+    o = o || {}; o.t = t; o.at = Date.now();
+    TR.q.push(o);
+    if (t !== 'dwell') tickNow();
+    if (TR.q.length > 40) flushTrack(false);
+  }
+  function lookingAt() {
+    var lb = d.getElementById('lightbox'), vd = d.getElementById('video');
+    if (d.visibilityState !== 'visible' || Date.now() - TR.act > 120000) return '';
+    if (lb && lb.open && TR.lb) return TR.lb + '|1';
+    if (vd && vd.open) return '';
+    if (!TR.inView) return '';
+    return (isNarrow() && TR.card ? TR.card : area) + '|0';
+  }
+  function tickNow() {
+    if (!TR) return;
+    var now = Date.now();
+    if (TR.cur && TR.since) TR.b[TR.cur] = (TR.b[TR.cur] || 0) + Math.min(now - TR.since, 30000);
+    TR.cur = lookingAt(); TR.since = now;
+  }
+  function flushTrack(beacon) {
+    if (!TR) return;
+    tickNow();
+    Object.keys(TR.b).forEach(function (k) {
+      var p = k.split('|');
+      if (TR.b[k] >= 1000) TR.q.push({ t: 'dwell', a: p[0], z: p[1] === '1' ? 1 : 0, ms: Math.round(TR.b[k]), at: Date.now() });
+    });
+    TR.b = {};
+    if (!TR.q.length) return;
+    var now = Date.now(), e = TR.q.splice(0, 80).map(function (x) {
+      var y = {}, k; for (k in x) if (k !== 'at') y[k] = x[k]; y.ago = now - x.at; return y;
+    });
+    var data = JSON.stringify({ v: TR.v, e: e });
+    try { sessionStorage.setItem('oiws_seen', String(now)); } catch (_) { /* private mode */ }
+    if (beacon && navigator.sendBeacon && navigator.sendBeacon(API + '/track', new Blob([data], { type: 'text/plain' }))) return;
+    fetch(API + '/track', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: data }).catch(function () {});
+  }
+  function shot(k) {
+    if (!TR) return;
+    var lb = d.getElementById('lightbox');
+    if (!TR.inView && !(lb && lb.open)) return;
+    var now = Date.now();
+    if (TR.lastShot && TR.lastShot.k === k && now - TR.lastShot.t < 3000) return;
+    TR.lastShot = { k: k, t: now };
+    tickNow();
+    track('shot', { k: k, a: (TR.cur || '').split('|')[0] || area });
+    flushTrack(false);
+  }
+  function watchVideo(v) {
+    if (!v || !TR) return;
+    var done = {}, maxT = 0;
+    function mark(p) { if (done[p]) return; done[p] = 1; track('video', { p: p, sec: Math.round(maxT) }); }
+    on(v, 'play', function () { mark(0); });
+    on(v, 'timeupdate', function () {
+      if (!v.duration) return;
+      maxT = Math.max(maxT, v.currentTime);
+      var pct = maxT / v.duration * 100;
+      [25, 50, 75].forEach(function (m) { if (pct >= m) mark(m); });
+      if (pct >= 98) mark(100);
+    });
+    on(v, 'ended', function () { maxT = v.duration || maxT; mark(100); });
+  }
+  function device() {
+    var touch = 'ontouchstart' in window || navigator.maxTouchPoints > 0, w = Math.min(screen.width, screen.height);
+    return touch && w < 600 ? 'phone' : touch && w < 1100 ? 'tablet' : 'desktop';
+  }
+  function browser() {
+    var u = navigator.userAgent;
+    return /Edg\//.test(u) ? 'Edge' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox\//.test(u) ? 'Firefox' : /Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Other';
+  }
+  function startTracking() {
+    if (TR || !OTP || !API) return;
+    var vid = '', seen = 0;
+    try { vid = sessionStorage.getItem('oiws_visit') || ''; seen = Number(sessionStorage.getItem('oiws_seen')) || 0; } catch (_) { /* private mode */ }
+    var fresh = !vid || Date.now() - seen > 30 * 60e3;
+    if (fresh) { vid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); try { sessionStorage.setItem('oiws_visit', vid); } catch (_) {} }
+    TR = { v: vid, q: [], b: {}, cur: '', since: Date.now(), act: Date.now(), inView: false, card: '', lb: null, lastShot: null };
+    if (fresh) track('visit', { pg: d.title.split(' · ')[0] || 'Website', dv: device(), br: browser() });
+    var root = d.getElementById('tour-root');
+    if (root && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (x) { TR.inView = x.isIntersecting; }); tickNow(); }, { threshold: 0.25 }).observe(root);
+    }
+    ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll', 'touchstart'].forEach(function (ev) {
+      on(window, ev, function () { var idle = Date.now() - TR.act > 120000; TR.act = Date.now(); if (idle) tickNow(); }, { passive: true });
+    });
+    on(d, 'visibilitychange', function () { tickNow(); if (d.visibilityState === 'hidden') flushTrack(true); });
+    on(window, 'pagehide', function () { flushTrack(true); });
+    var lb = d.getElementById('lightbox'); if (lb) on(lb, 'close', function () { tickNow(); });
+    var vd = d.getElementById('video'); if (vd) on(vd, 'close', function () { tickNow(); });
+    // possible screenshots: keys and actions a browser can see (phone screenshots can't be detected)
+    on(d, 'keyup', function (e) { if (e.key === 'PrintScreen') shot('printscreen'); });
+    on(d, 'keydown', function (e) {
+      if (e.key === 'PrintScreen') shot('printscreen');
+      else if (e.metaKey && e.shiftKey && /^(Digit[345])$/.test(e.code || '')) shot('mac-shortcut');
+      else if (e.metaKey && e.shiftKey && (e.code === 'KeyS')) shot('win-snip');
+    });
+    on(window, 'beforeprint', function () { shot('print'); });
+    on(d, 'copy', function () { shot('copy'); });
+    function onScreenImg(e) { return e.target && e.target.closest && e.target.closest('#tour-stage img, .tcards img, #lightbox img'); }
+    on(d, 'contextmenu', function (e) { if (onScreenImg(e)) shot('contextmenu'); });
+    on(d, 'dragstart', function (e) { if (onScreenImg(e)) shot('drag'); });
+    setInterval(tickNow, 5000);
+    setInterval(function () { flushTrack(false); }, 20000);
+    tickNow();
+  }
+  function watchCards() {
+    if (!TR || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) TR.card = x.target.getAttribute('data-card'); });
+      tickNow();
+    }, { threshold: 0.6 });
+    $$('.tcard[data-card]').forEach(function (c) { io.observe(c); });
+  }
 
 
   /* ------------------------------------------- desktop screens, no scrolling */

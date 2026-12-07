@@ -61,45 +61,67 @@ Python 3 only. Check the result through a local web server, for example `cd docs
 - Use sample data only.
 - **Never commit product screenshots or the demo video to this repository.** The repository and the website are public. Product screens are shown only to verified visitors, through short-lived links from the verification service.
 
-## Product tour access
+## Product tour access and the visitor report
 
-The product screens and demo video are for verified visitors.
+The product screens and the demo video are for verified visitors. The journey is:
 
-**Today (no verification service):** the access form opens the visitor's email app with their details filled in, addressed to the contact email in `config.js`. You reply with access.
+1. **Your details**: name, job title, company, business email and mobile (company size optional), and consent.
+2. **Send my code**: the service emails a 6-digit code to the business email and emails you a notification with the visitor's details.
+3. **Verify**: a correct code unlocks the seven areas and the demo video on that device for 30 days.
+4. **Explore**: what the visitor opens, for how long, enlarged screens, video progress and possible screenshots are recorded for your report.
 
-**With a verification service:** set `accessApi` in `docs/assets/js/config.js` to its base URL. The page then switches to one-time codes sent to the business email, and a correct code unlocks the tour straight away. Before switching it on, update the privacy notice in `src/build.py` and rebuild.
+The service is the site's own API (`api/`, Azure Functions run by the Static Web App, same address `/api/`). The website asks `/api/health` whether it is configured. **Until it is, nothing changes: the forms keep opening the visitor's email app.** Once the settings below exist, the site switches to codes by itself, and Book a Demo requests go to the service too.
 
-The service must provide these endpoints. Requests and responses are JSON, and every request is sent with credentials, so the service must set CORS headers for `https://www.oneiws.com` with `Access-Control-Allow-Credentials: true`.
+### Set it up (once)
 
-| Endpoint | Request | Success response |
-| --- | --- | --- |
-| `GET /session` | (cookie) | `{ ok: true, name, contact, channel, until, tour }`. Return `200` with `{ ok: false }` when there is no session. |
-| `POST /start` | `{ name, title, company, size, email, mobile, channel: "email", consent: true }` | `{ ok: true, requestId, sentTo, expiresIn: 600, resendIn: 30 }` |
-| `POST /returning` | `{ contact, channel: "email" }` (contact is the business email) | Same as `/start`. Respond the same way whether or not the contact is registered. |
-| `POST /resend` | `{ requestId, channel }` | Same as `/start` |
-| `POST /verify` | `{ requestId, code }` | `{ ok: true, name, contact, channel, until, tour, visitor }`, and set the session cookie |
+1. **Email sending.** In the Azure portal, create an *Email Communication Service* and add an *Azure managed domain* (no DNS changes needed; it sends from an address like `DoNotReply@xxxxxxxx.azurecomm.net`). Create a *Communication Services* resource and connect the domain to it (Email > Domains > Connect domain). A custom sender on oneiws.com is possible later but needs DNS records.
+2. **Storage.** Create a *Storage account* (Standard, LRS, a nearby region such as UAE North). Keep blob anonymous access off. The service creates its tables and the private `tour` container by itself.
+3. **Settings.** In the Static Web App > Settings > Environment variables (Production), add:
 
-Errors: `400` with `{ fields: { email: "message" } }` for invalid details; `400` with `{ error: "wrong_code", attemptsLeft }`; `410` or `{ error: "expired" }` for an expired code; `{ error: "locked" }` after too many wrong codes; `429` when rate-limited.
+| Name | Value |
+| --- | --- |
+| `STORAGE_CONNECTION` | the storage account's connection string (Security + networking > Access keys) |
+| `ACS_EMAIL_CONNECTION` | the Communication Services connection string (Settings > Keys) |
+| `MAIL_FROM` | the sender address of the managed domain (Email > Domains > the domain > MailFrom addresses) |
+| `SESSION_SECRET` | 40+ random characters. Signs cookies and report links; don't change it later or visitors must verify again |
+| `REPORT_TO` | where notifications and reports go (default `hazem.hassan@oneiws.com`) |
+| `SITE_URL` | `https://www.oneiws.com` once the domain is live (used in email links) |
+| `ALLOW_FREE_EMAIL` | optional, `true` to accept Gmail, Outlook.com and similar addresses (rejected by default) |
 
-`tour` describes the screens and the video, all as short-lived signed HTTPS links:
+4. **Screens and video.** Upload to the `tour` container (Storage browser, or `STORAGE_CONNECTION=... node api/dev/upload.js <folder>`): `pp`, `fin`, `wf`, `ops`, `meet`, `rep`, `nav` as `.webp`/`.png`/`.jpg` (optional larger copies named `pp-full.webp` and so on), and `video.mp4` with optional `video-poster.webp`, `video.vtt` and `transcript.pdf`. Captions and alt text can be set in an optional `tour.json` (see `api/src/lib/media.js`). These files never go in this repository.
+5. Open `/api/health`: `"ready": true` means it is live. Then try the form with your own email.
 
-```json
-{
-  "screens": {
-    "cc":   { "src": "https://...", "full": "https://...", "alt": "...", "caption": "...", "ring": [10, 20, 30, 25] },
-    "pp": {}, "fin": {}, "wf": {}, "ops": {}, "meet": {}, "rep": {}, "nav": {}
-  },
-  "video": { "src": "https://....mp4", "poster": "https://...", "captions": "https://....vtt", "transcript": "https://..." }
-}
+### What you receive
+
+- **For each request**, when the visitor presses *Send my code*: their details, where they started, and Email / Call / Full report buttons. Replying goes to the visitor. (One email per visitor per 12 hours.)
+- **For each Book a Demo request**: the request, plus their tour activity if they registered.
+- **Every Monday at 09:00 Dubai time**: last week's report, sent by the *Weekly visitor report* workflow. Note that GitHub pauses scheduled workflows after 60 days without commits; re-enable it under Actions if that happens.
+- **The full report** at `/visitors/`, opened from the link in any of these emails (valid 14 days; the page can email you a fresh link). It lists every visitor with interest level, and for each one: contact details, consent, visits, time per area and per enlarged screen, video progress, possible screenshots, the demo request and a step-by-step timeline of each visit. The page is not linked anywhere and not indexed.
+
+Interest: **High** = asked for a demo, or came back and either opened 5+ areas or watched half the video; **Medium** = opened 3+ areas or watched a quarter of the video; **Low** = everyone else. Viewing time counts only while the tour is on screen and the visitor was active in the last 2 minutes. Possible screenshots are the screenshot keys, printing, copying or right-clicking a screen on a computer; phone screenshots and some snipping tools can't be detected, so each verified visitor's name and email are shown faintly across the screens.
+
+### Safeguards
+
+Codes are 6 digits, valid 10 minutes, stored only as a keyed hash, 5 wrong entries per code, resend after 30 seconds, at most 3 codes per 15 minutes per email and 10 per IP address. A hidden field and a minimum fill time stop simple bots. The session is a signed, HTTP-only, secure cookie for 30 days. Screens and video are served as read-only links that expire after 3 hours. Requests that change anything must come from the site's own address. Nothing is recorded before a visitor confirms the code and agrees to the consent statement; the privacy notice describes it.
+
+### Endpoints
+
+All JSON under `/api/`. `GET /health`; `POST /start` `{ name, title, company, size, email, mobile, consent, website, ft, from }`; `POST /returning` `{ contact }`; `POST /resend` `{ requestId }`; `POST /verify` `{ requestId, code }` (sets the cookie); `GET /session`; `POST /track` `{ v, e: [...] }`; `POST /demo`; and for the report (header `x-oiws-key` from the email link) `GET /visitors?days=`, `GET /visitors/{id}`, `POST /report/send`; plus `POST /report/link` and `POST /report/tick` (both only ever email `REPORT_TO`).
+
+### Test it locally
+
+```
+cd api && npm install
+npx azurite --silent --location /tmp/azurite &          # storage emulator
+STORAGE_CONNECTION=UseDevelopmentStorage=true SESSION_SECRET=<40 characters> MAIL_OUTBOX=dev/outbox \
+  SITE_URL=http://localhost:8790 SITE_ORIGINS=http://localhost:8790 node dev/server.js 8790
 ```
 
-`ring` is an optional highlight box in percent of the screen (left, top, width, height). Video and captions are loaded with `crossorigin="anonymous"`, so the storage service needs CORS for them too.
-
-Rules for the service: 6-digit codes valid for 10 minutes, stored only as a hash; 5 wrong entries per code; resend after 30 seconds; at most 3 codes per 15 minutes per email, phone number and IP address; bot protection before any code is sent; a signed, HTTP-only, secure cookie valid for 30 days; screens and video kept in private storage. If you add a bot challenge such as Cloudflare Turnstile, add its domains to the Content-Security-Policy in `src/build.py`.
+Emails are written to `api/dev/outbox/` instead of being sent. Use placeholder images for the screens.
 
 ## Book a Demo
 
-Today the form opens the visitor's email app with the request filled in. To send requests to a service instead, set `demoApi` in `config.js` to a URL that accepts a JSON `POST` of `{ name, email, organization, title, area, date, message }` and returns `2xx`.
+Until the product tour service is configured, the form opens the visitor's email app with the request filled in. Once `/api/health` reports ready, requests go to `/api/demo`, which emails you the request (with the visitor's tour activity if they registered) and marks it in the report. To use a different service, set `demoApi` in `config.js` to a URL that accepts a JSON `POST` of `{ name, email, organization, title, area, date, message }` and returns `2xx`.
 
 ## Deployment
 

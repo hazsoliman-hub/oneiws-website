@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>{{subject}}</title>
+<style>
+  body { margin: 0; padding: 0; }
+  @media (max-width: 540px) {
+    .px { padding-left: 18px !important; padding-right: 18px !important; }
+    .k { width: 100% !important; display: block !important; padding-bottom: 0 !important; border-bottom: 0 !important; }
+    .v { display: block !important; padding-top: 2px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#EEF3F6;font-family:'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F2433;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#EEF3F6;">{{preheader}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EEF3F6;">
+<tr><td align="center" style="padding:24px 12px 32px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+
+  <tr><td style="padding:0 4px 14px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="font:800 19px/24px 'Manrope','Inter','Segoe UI',Arial,sans-serif;letter-spacing:-0.3px;color:#0F2433;">One<span style="color:#14A79A;">IWS</span></td>
+      <td align="right" style="font:600 12px/16px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{kind}}</td>
+    </tr></table>
+  </td></tr>
+
+  {{#sample}}
+  <tr><td style="padding:0 0 10px;">
+    <div style="padding:8px 14px;border-radius:10px;background:#FFF1D2;color:#8A5A00;font:600 12px/16px 'Inter','Segoe UI',Arial,sans-serif;">Design preview with sample data. The visitor and their details are fictional.</div>
+  </td></tr>
+  {{/sample}}
+
+  <tr><td style="background:#FFFFFF;border-radius:18px;border:1px solid #E2E9EF;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+
+    <tr><td class="px" style="padding:26px 30px 0;">
+      <span style="display:inline-block;padding:5px 11px;border-radius:999px;background:{{chipBg}};color:{{chipFg}};font:700 11px/14px 'Inter','Segoe UI',Arial,sans-serif;letter-spacing:0.4px;">{{chip}}</span>
+      <h1 style="margin:14px 0 4px;font:700 24px/30px 'Manrope','Inter','Segoe UI',Arial,sans-serif;letter-spacing:-0.3px;color:#0F2433;">{{heading}}</h1>
+      <div style="font:500 14px/20px 'Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{sub}}</div>
+      <div style="margin-top:2px;font:400 12.5px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{when}}</div>
+    </td></tr>
+
+    <tr><td class="px" style="padding:20px 30px 6px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #E2E9EF;border-radius:14px;">
+        <tr><td style="padding:6px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            {{#rows}}
+            <tr>
+              <td class="k" width="34%" valign="top" style="padding:10px 10px 10px 0;border-bottom:1px solid #EDF2F5;font:500 12.5px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#657A89;">{{k}}</td>
+              <td class="v" valign="top" style="padding:10px 0;border-bottom:1px solid #EDF2F5;font:600 13px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#0F2433;">{{#href}}<a href="{{href}}" style="color:#087F79;text-decoration:none;">{{v}}</a>{{/href}}{{^href}}{{v}}{{/href}}{{#badge}} <span style="display:inline-block;margin-left:4px;padding:2px 7px;border-radius:999px;background:{{badgeBg}};color:{{badgeFg}};font:700 10.5px/14px 'Inter','Segoe UI',Arial,sans-serif;">{{badge}}</span>{{/badge}}{{#extra}}<br><span style="font-weight:400;color:#657A89;">{{extra}}</span>{{/extra}}</td>
+            </tr>
+            {{/rows}}
+          </table>
+        </td></tr>
+      </table>
+    </td></tr>
+
+    <tr><td class="px" style="padding:18px 30px 4px;">
+      {{#actions}}<a href="{{href}}" style="display:inline-block;margin:0 8px 8px 0;{{#primary}}padding:11px 20px;background:#14A79A;color:#FFFFFF;border:0;{{/primary}}{{^primary}}padding:10px 19px;border:1px solid #CFDCE3;background:#FFFFFF;color:#0F2433;{{/primary}}border-radius:999px;font:700 13.5px/16px 'Inter','Segoe UI',Arial,sans-serif;text-decoration:none;">{{label}}</a>{{/actions}}
+    </td></tr>
+
+    {{#note}}
+    <tr><td class="px" style="padding:10px 30px 28px;">
+      <div style="padding:13px 15px;border-radius:12px;background:#F4F8FA;border:1px solid #E2E9EF;font:400 12.5px/19px 'Inter','Segoe UI',Arial,sans-serif;color:#546370;">{{note}}</div>
+    </td></tr>
+    {{/note}}
+    {{^note}}<tr><td style="padding:0 0 22px;"></td></tr>{{/note}}
+
+  </table>
+  </td></tr>
+
+  <tr><td style="padding:16px 8px 0;font:400 11.5px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#93A3AE;" align="center">
+    Sent to {{recipient}} by the OneIWS website. {{footer}}<br>
+    The visitor shared these details and agreed to be contacted (<a href="{{privacyUrl}}" style="color:#93A3AE;">privacy notice</a>). For OneIWS internal use.
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Product tour visitors · OneIWS</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/assets/fonts/inter-regular.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(/assets/fonts/inter-medium.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/assets/fonts/inter-semibold.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(/assets/fonts/inter-bold.woff2) format("woff2"); }
+@font-face { font-family: Manrope; font-weight: 700; font-display: swap; src: url(/assets/fonts/manrope-700.woff2) format("woff2"); }
+@font-face { font-family: Manrope; font-weight: 800; font-display: swap; src: url(/assets/fonts/manrope-800.woff2) format("woff2"); }
+:root { --ink: #0F2433; --text: #3D5261; --muted: #657A89; --faint: #93A3AE; --line: #E2E9EF; --soft: #F4F8FA; --teal: #087F79; --teal-3: #14A79A; --tint: #EAF7F5; --red: #B3261E;
+  --display: Manrope, Inter, system-ui, sans-serif; --body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+html { background: linear-gradient(180deg, #F3F8FA, #EAF1F6); min-height: 100%; }
+body { margin: 0; font: 400 14px/1.5 var(--body); color: var(--ink); }
+a { color: var(--teal); }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 24px 60px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.brand { font: 800 21px/1 var(--display); letter-spacing: -.3px; } .brand span { color: var(--teal-3); }
+.brand small { margin-left: 10px; font: 600 12px/1 var(--body); color: var(--muted); letter-spacing: 0; }
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(15,36,51,.06); }
+.seg button { border: 0; background: none; padding: 7px 13px; border-radius: 999px; font-weight: 600; font-size: 13px; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15,36,51,.12); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid #CFDCE3; background: #fff; color: var(--ink); font-weight: 700; font-size: 13px; text-decoration: none; }
+.btn.primary { background: var(--teal-3); border-color: var(--teal-3); color: #fff; }
+.btn:disabled { opacity: .6; cursor: default; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+h1 { margin: 0 0 4px; font: 700 28px/1.2 var(--display); letter-spacing: -.4px; }
+.sub { color: var(--muted); font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0; }
+.tile { padding: 14px 16px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); }
+.tile b { display: block; font: 700 26px/1.1 var(--display); } .tile span { font-size: 12px; color: var(--muted); font-weight: 500; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font: 600 11px/1.3 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 12px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 11px 10px; border-bottom: 1px solid #EDF2F5; vertical-align: top; font-size: 13px; }
+tbody tr { cursor: pointer; } tbody tr:hover { background: #F7FAFB; } tbody tr[aria-selected="true"] { background: var(--tint); }
+.nm { font-weight: 700; } .mt { color: var(--muted); font-size: 12px; }
+.pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font: 700 11px/1.4 var(--body); white-space: nowrap; }
+.High { background: #DDF4E8; color: #0B6B47; } .Medium { background: #FFF1D2; color: #8A5A00; } .Low, .none { background: #EEF2F5; color: #546370; } .wait { background: #FFF1D2; color: #8A5A00; }
+.shots { color: var(--red); font-weight: 600; }
+.list { padding: 4px 8px 8px; overflow-x: auto; }
+.detail { padding: 20px 22px; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+.detail h2 { margin: 0; font: 700 21px/1.25 var(--display); }
+.why { margin: 12px 0; padding: 9px 12px; border-radius: 10px; background: var(--tint); color: var(--teal); font-weight: 600; font-size: 13px; }
+.kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 14px 0; font-size: 13px; } .kv dt { color: var(--muted); } .kv dd { margin: 0; font-weight: 600; }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+.nums div { padding: 10px 12px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); } .nums b { display: block; font: 700 18px/1.2 var(--display); } .nums span { font-size: 11.5px; color: var(--muted); }
+h3 { margin: 20px 0 8px; font: 700 15px/1.3 var(--display); }
+.bar { height: 8px; border-radius: 4px; background: #E2E9EF; overflow: hidden; min-width: 60px; } .bar i { display: block; height: 100%; background: var(--teal-3); border-radius: 4px; }
+.visit { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.visit header { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 700; font-size: 13px; } .visit header span { color: var(--muted); font-weight: 500; }
+.steps { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12.5px; }
+.steps li { display: grid; grid-template-columns: 46px 1fr; gap: 8px; padding: 3px 0; } .steps time { color: var(--faint); font-variant-numeric: tabular-nums; }
+.steps li.shot { color: var(--red); font-weight: 600; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.empty, .gate { padding: 40px 24px; text-align: center; color: var(--muted); }
+.gate h1 { color: var(--ink); }
+.note { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.msg { margin-left: 4px; font-size: 12.5px; color: var(--teal); }
+@media (max-width: 980px) { .grid { grid-template-columns: 1fr; } .detail { position: static; max-height: none; } .tiles { grid-template-columns: repeat(2, 1fr); } .hide-sm { display: none; } }
+@media (max-width: 520px) { .wrap { padding: 16px 12px 40px; } .nums { grid-template-columns: repeat(2, 1fr); } .kv { grid-template-columns: 1fr; } .kv dd { margin-bottom: 6px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">One<span>IWS</span><small>Product tour visitors · private</small></div>
+    <div class="tools" id="tools" hidden>
+      <div class="seg" role="group" aria-label="Period">
+        <button type="button" data-days="7">7 days</button><button type="button" data-days="30" aria-pressed="true">30 days</button><button type="button" data-days="90">90 days</button><button type="button" data-days="0">All</button>
+      </div>
+      <button type="button" class="btn" id="send-report">Email me this week's report</button>
+    </div>
+  </div>
+  <main id="app" aria-live="polite"><div class="card empty">Loading…</div></main>
+</div>
+<script src="/assets/js/visitors.js?v=202612071127"></script>
+</body>
+</html>

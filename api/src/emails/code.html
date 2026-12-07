@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>{{subject}}</title>
+<style>
+  body { margin: 0; padding: 0; }
+  @media (max-width: 540px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .code { font-size: 30px !important; letter-spacing: 6px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#EEF3F6;font-family:'Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0F2433;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#EEF3F6;">{{preheader}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EEF3F6;">
+<tr><td align="center" style="padding:24px 12px 32px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+
+  <tr><td style="padding:0 4px 14px;font:800 19px/24px 'Manrope','Inter','Segoe UI',Arial,sans-serif;letter-spacing:-0.3px;color:#0F2433;">One<span style="color:#14A79A;">IWS</span></td></tr>
+
+  {{#sample}}
+  <tr><td style="padding:0 0 10px;">
+    <div style="padding:8px 14px;border-radius:10px;background:#FFF1D2;color:#8A5A00;font:600 12px/16px 'Inter','Segoe UI',Arial,sans-serif;">Design preview with sample data. The name, email and code are fictional.</div>
+  </td></tr>
+  {{/sample}}
+
+  <tr><td style="background:#FFFFFF;border-radius:18px;border:1px solid #E2E9EF;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td class="px" style="padding:30px 32px 0;">
+      <h1 style="margin:0 0 10px;font:700 23px/29px 'Manrope','Inter','Segoe UI',Arial,sans-serif;letter-spacing:-0.3px;color:#0F2433;">Your access code</h1>
+      <div style="font:400 14px/21px 'Inter','Segoe UI',Arial,sans-serif;color:#3D5261;">Hi {{first}}, enter this code on the OneIWS website to unlock the product tour.</div>
+    </td></tr>
+    <tr><td class="px" style="padding:22px 32px 6px;">
+      <div style="padding:20px 10px;border-radius:14px;background:#EAF7F5;border:1px solid #CDEBE6;text-align:center;">
+        <div class="code" style="font:700 36px/42px 'Manrope','Inter','Segoe UI',Arial,sans-serif;letter-spacing:8px;color:#0F2433;">{{code}}</div>
+        <div style="margin-top:6px;font:500 12.5px/18px 'Inter','Segoe UI',Arial,sans-serif;color:#087F79;">Expires in {{expires}}</div>
+      </div>
+    </td></tr>
+    <tr><td class="px" style="padding:16px 32px 28px;font:400 13px/20px 'Inter','Segoe UI',Arial,sans-serif;color:#546370;">
+      Once it's confirmed, all eight product areas and the demo video open on that device for 30 days. We'll never ask for this code by phone or email.<br><br>
+      Didn't ask for a code? You can ignore this email. Nothing is unlocked without it.
+    </td></tr>
+  </table>
+  </td></tr>
+
+  <tr><td style="padding:16px 8px 0;font:400 11.5px/17px 'Inter','Segoe UI',Arial,sans-serif;color:#93A3AE;" align="center">
+    Sent to {{email}} because this address was entered on <a href="{{siteUrl}}" style="color:#93A3AE;">oneiws.com</a>.<br>
+    Questions? <a href="mailto:{{contactEmail}}" style="color:#93A3AE;">{{contactEmail}}</a> · <a href="{{privacyUrl}}" style="color:#93A3AE;">Privacy notice</a>
+  </td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

@@ -999,3 +999,26 @@ html.deck:not(.deck-ready) .panel > .screen:first-of-type { display: block; }
 @container (max-width: 400px) {
   .s-art img { -webkit-mask-image: linear-gradient(90deg, transparent 18%, rgba(0,0,0,.45) 40%, #000 62%); mask-image: linear-gradient(90deg, transparent 18%, rgba(0,0,0,.45) 40%, #000 62%); }
 }
+
+/* ================================================================== product tour: bot trap, name watermark */
+.hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+html.has-wm #tour-stage button.screen, html.has-wm .tcards button.screen, html.has-wm #lightbox .lb-img { position: relative; display: block; }
+html.has-wm #tour-stage button.screen::after, html.has-wm .tcards button.screen::after, html.has-wm #lightbox .lb-img::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background-image: var(--wm); background-repeat: repeat; background-size: 440px 230px; }
+
+/* ================================================================== product tour, unlocked (after the code is confirmed) */
+.tour-live { display: none !important; }
+.window > button.screen { position: relative; inset: auto; display: block; width: 100%; height: 420px; padding: 0; border: 0; border-radius: 0; background: #0F2433; overflow: hidden; cursor: zoom-in; }
+.window > button.screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; animation: fade .3s ease both; }
+button.screen .ring { position: absolute; border: 2px solid var(--teal-3); border-radius: 12px; box-shadow: 0 0 0 4px rgba(20,167,154,.18), 0 0 24px rgba(20,167,154,.35); pointer-events: none; }
+button.screen .enlarge { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); box-shadow: 0 6px 16px -6px rgba(15,36,51,.4); }
+button.screen .enlarge svg.i { width: 18px; height: 18px; }
+button.screen:hover .enlarge, button.screen:focus-visible .enlarge { background: var(--teal-3); color: #fff; }
+.tour-root.is-unlocked .tt-lock { display: none; }
+.tour-root.is-unlocked .tour-tab.is-public { min-height: 50px; border-color: rgba(15,36,51,.08); box-shadow: none; background: rgba(255,255,255,.72); }
+.tour-root.is-unlocked .tour-tab[aria-selected="true"] { border-color: rgba(20,167,154,.6); box-shadow: 0 10px 24px -10px rgba(20,167,154,.45), inset 0 1px 0 #fff; background: linear-gradient(180deg, #fff, rgba(234,247,245,.9)); }
+.tour-root.is-unlocked .tour-tab[aria-selected="true"] .tt-title { color: var(--ink); }
+.unlock-row.is-open .ut { flex: 1; }
+.unlock-row .btn > span { display: inline-flex; align-items: center; }
+#lightbox .lb-img { display: block; position: relative; }
+html:not(.deck) .window > button.screen { height: auto; aspect-ratio: 764 / 420; }
