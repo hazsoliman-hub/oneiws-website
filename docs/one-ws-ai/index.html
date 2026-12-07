@@ -27,10 +27,10 @@
 <link rel="preload" href="/assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-200.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=202612070620">
+<link rel="stylesheet" href="/assets/css/site.css?v=202612070934">
 <script>(function(){var h=document.documentElement;h.classList.add('js');try{if(matchMedia('(min-width: 1180px) and (min-height: 600px) and (pointer: fine)').matches){var w=innerWidth,v=innerHeight,s=Math.min(w/1440,v/900),f=Math.min(w/1440,.82);if(s<f)s=f;var W=Math.max(1440,Math.min(2200,w/s)),t=900*s>v+1;h.classList.add('deck');if(t)h.classList.add('deck-scroll');h.style.setProperty('--s',s.toFixed(4));h.style.setProperty('--sw',W.toFixed(1)+'px');h.style.setProperty('--E',(W-1440).toFixed(1)+'px');h.style.setProperty('--stage-top',t?'0px':((v-900*s)/2).toFixed(1)+'px')}}catch(e){}})()</script>
-<script src="/assets/js/config.js?v=202612070620"></script>
-<script src="/assets/js/site.js?v=202612070620" defer></script>
+<script src="/assets/js/config.js?v=202612070934"></script>
+<script src="/assets/js/site.js?v=202612070934" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -328,12 +328,12 @@
   <!-- 1 · details -->
   <form class="pane" data-pane="details" novalidate>
     <div class="a-top">
-      <ol class="a-steps" data-mode="otp" aria-label="Progress"><li class="as on" aria-current="step"><i>1</i>Your details</li><li class="ln" aria-hidden="true"></li><li class="as"><i>2</i>Verify</li><li class="ln" aria-hidden="true"></li><li class="as"><i>3</i>Explore</li></ol>
+      <ol class="a-steps" data-mode="otp" aria-label="Progress"><li class="as on" aria-current="step"><i>1</i><span class="al">Your details</span></li><li class="ln" aria-hidden="true"></li><li class="as"><i>2</i><span class="al">Verify email</span></li><li class="ln" aria-hidden="true"></li><li class="as"><i>3</i><span class="al">Explore</span></li></ol>
       <span class="tag" data-mode="mail"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Access by email</span>
       <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="a-head"><span class="tile tile-44"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><h2 class="h3" id="ac-title" tabindex="-1">Unlock the product tour</h2></div>
-    <p class="body-sr mist"><span data-mode="otp">The other seven product areas and the demo video are for registered visitors. Tell us who you are, then confirm with a one-time code sent to your email or mobile.</span><span data-mode="mail">The other seven product areas and the demo video are for registered visitors. Tell us who you are, and we'll reply by email with access.</span></p>
+    <p class="body-sr mist"><span data-mode="otp">The other seven product areas and the demo video are for registered visitors. Tell us who you are and confirm the one-time code we send to your business email. The tour unlocks as soon as you do.</span><span data-mode="mail">The other seven product areas and the demo video are for registered visitors. Tell us who you are, and we'll reply by email with access.</span></p>
     <div class="alert" role="alert" tabindex="-1" hidden data-alert><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><div><p data-alert-text>Please complete the highlighted fields.</p><ul class="err-links"></ul></div></div>
     <div class="fgrid">
       <div class="field"><label for="ac-name">Full name<span class="req" aria-hidden="true">*</span></label><div class="control"><input id="ac-name" name="name" autocomplete="name" placeholder="Your full name" required data-err="Enter your full name"></div><p class="ferr" id="ac-name-err"></p></div>
@@ -343,11 +343,6 @@
       <div class="field"><label for="ac-email">Business email<span class="req" aria-hidden="true">*</span></label><div class="control"><input id="ac-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" required data-err="Enter a business email, like name@company.com"></div><p class="ferr" id="ac-email-err"></p></div>
       <div class="field"><label for="ac-mobile">Mobile number<span class="req" aria-hidden="true">*</span></label><div class="control"><input id="ac-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+971 50 123 4567" required data-err="Enter a mobile number with the country code"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div><p class="ferr" id="ac-mobile-err"></p></div>
     </div>
-    <fieldset class="methods" data-mode="otp">
-      <legend>Send my code by</legend>
-      <label class="method"><input type="radio" name="channel" value="email" checked><span class="radio" aria-hidden="true"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="mtx"><b>Email</b><span>To your business email</span></span></label>
-      <label class="method"><input type="radio" name="channel" value="sms"><span class="radio" aria-hidden="true"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span class="mtx"><b>SMS</b><span>To your mobile number</span></span></label>
-    </fieldset>
     <div class="field"><label class="check"><input type="checkbox" name="consent" id="ac-consent" required data-err="Please accept to continue."><span>I agree that OneIWS can use these details to give me access and to contact me about OneIWS. See the <a href="/privacy.html" target="_blank" rel="noopener">Privacy notice</a>.</span></label><p class="ferr" id="ac-consent-err"></p></div>
     <div class="a-foot">
       <button type="submit" class="btn btn-primary btn-lg" data-submit><span data-mode="otp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Send code</span><span data-mode="mail"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email my request</span></button>
@@ -359,18 +354,13 @@
   <!-- 1b · returning -->
   <form class="pane" data-pane="returning" novalidate hidden>
     <div class="a-top">
-      <ol class="a-steps" aria-label="Progress"><li class="as on" aria-current="step"><i>1</i>Your details</li><li class="ln" aria-hidden="true"></li><li class="as"><i>2</i>Verify</li><li class="ln" aria-hidden="true"></li><li class="as"><i>3</i>Explore</li></ol>
+      <ol class="a-steps" aria-label="Progress"><li class="as on" aria-current="step"><i>1</i><span class="al">Your details</span></li><li class="ln" aria-hidden="true"></li><li class="as"><i>2</i><span class="al">Verify email</span></li><li class="ln" aria-hidden="true"></li><li class="as"><i>3</i><span class="al">Explore</span></li></ol>
       <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <div class="a-head"><span class="tile tile-44"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></span><h2 class="h3" tabindex="-1">Welcome back</h2></div>
-    <p class="body-sr mist">Enter the email or mobile number you registered with, and we'll send you a new code.</p>
+    <p class="body-sr mist">Enter the business email you registered with, and we'll send you a new code.</p>
     <div class="alert" role="alert" tabindex="-1" hidden data-alert><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><div><p data-alert-text></p></div></div>
-    <div class="field"><label for="ac-contact">Business email or mobile number<span class="req" aria-hidden="true">*</span></label><div class="control"><input id="ac-contact" name="contact" autocomplete="email" placeholder="name@company.com" required data-err="Enter the email or mobile number you registered with"></div><p class="ferr" id="ac-contact-err"></p></div>
-    <fieldset class="methods">
-      <legend>Send my code by</legend>
-      <label class="method"><input type="radio" name="channel" value="email" checked><span class="radio" aria-hidden="true"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="mtx"><b>Email</b><span>To your business email</span></span></label>
-      <label class="method"><input type="radio" name="channel" value="sms"><span class="radio" aria-hidden="true"></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg><span class="mtx"><b>SMS</b><span>To your mobile number</span></span></label>
-    </fieldset>
+    <div class="field"><label for="ac-contact">Business email<span class="req" aria-hidden="true">*</span></label><div class="control"><input id="ac-contact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" required data-err="Enter the business email you registered with"></div><p class="ferr" id="ac-contact-err"></p></div>
     <button type="submit" class="btn btn-primary btn-lg btn-block" data-submit><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>Send code</button>
     <button type="button" class="link center" data-goto="details">New here? Register instead</button>
   </form>
@@ -378,10 +368,10 @@
   <!-- 2 · code -->
   <form class="pane" data-pane="code" novalidate hidden>
     <div class="a-top">
-      <ol class="a-steps" aria-label="Progress"><li class="as done"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i>Your details</li><li class="ln done" aria-hidden="true"></li><li class="as on" aria-current="step"><i>2</i>Verify</li><li class="ln" aria-hidden="true"></li><li class="as"><i>3</i>Explore</li></ol>
+      <ol class="a-steps" aria-label="Progress"><li class="as done"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><span class="al">Your details</span></li><li class="ln done" aria-hidden="true"></li><li class="as on" aria-current="step"><i>2</i><span class="al">Verify email</span></li><li class="ln" aria-hidden="true"></li><li class="as"><i>3</i><span class="al">Explore</span></li></ol>
       <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
-    <div class="a-head"><span class="tile tile-44" data-ch-icon="email"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><span class="tile tile-44" data-ch-icon="sms" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span><h2 class="h3" tabindex="-1" data-code-title>Check your email</h2></div>
+    <div class="a-head"><span class="tile tile-44"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><h2 class="h3" tabindex="-1">Check your email</h2></div>
     <p class="body-sr mist">We sent a 6-digit code to <b data-sent-to></b>. Enter it below to confirm it's you.</p>
     <div class="otp" role="group" aria-label="6-digit code">
       <input inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1 of 6">
@@ -395,13 +385,13 @@
     <p class="amsg att" role="alert" hidden data-msg="expired"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>This code has expired. We can send you a new one.</span></p>
     <div class="timers"><span data-expiry aria-live="off">Code expires in 10:00</span><button type="button" class="link" data-resend disabled>Resend code in 0:30</button></div>
     <button type="submit" class="btn btn-primary btn-lg btn-block" data-submit><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span data-label>Verify</span></button>
-    <div class="a-foot"><button type="button" class="link" data-goto="details">Change details</button><button type="button" class="link" data-switch-channel>Send it by SMS instead</button></div>
+    <div class="a-foot"><button type="button" class="link" data-goto="details">Change details</button></div>
   </form>
 
   <!-- 3 · success -->
   <div class="pane" data-pane="success" hidden>
     <div class="a-top">
-      <ol class="a-steps" aria-label="Progress"><li class="as done"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i>Your details</li><li class="ln done" aria-hidden="true"></li><li class="as done"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i>Verify</li><li class="ln done" aria-hidden="true"></li><li class="as on" aria-current="step"><i>3</i>Explore</li></ol>
+      <ol class="a-steps" aria-label="Progress"><li class="as done"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><span class="al">Your details</span></li><li class="ln done" aria-hidden="true"></li><li class="as done"><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></i><span class="al">Verify email</span></li><li class="ln done" aria-hidden="true"></li><li class="as on" aria-current="step"><i>3</i><span class="al">Explore</span></li></ol>
       <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
     </div>
     <span class="ok-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>

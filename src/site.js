@@ -550,7 +550,7 @@
     });
   }
   var otpIns = $$('.otp input', accDlg);
-  var expEl = $('[data-expiry]', accDlg), resendBtn = $('[data-resend]', accDlg), switchBtn = $('[data-switch-channel]', accDlg);
+  var expEl = $('[data-expiry]', accDlg), resendBtn = $('[data-resend]', accDlg);
   var codeForm = panes.code;
   function codeValue() { return otpIns.map(function (i) { return i.value; }).join('').replace(/\D/g, ''); }
   function codeMsg(text) {
@@ -582,18 +582,12 @@
     var lbl = $('[data-submit] [data-label]', codeForm); if (lbl) lbl.textContent = x ? 'Send a new code' : 'Verify';
   }
   function prepCode(isReturning) {
-    var sms = st.channel === 'sms';
-    $('[data-code-title]', codeForm).textContent = sms ? 'Check your phone' : 'Check your email';
-    $('[data-ch-icon="email"]', codeForm).hidden = sms;
-    $('[data-ch-icon="sms"]', codeForm).hidden = !sms;
     var p = $('[data-sent-to]', codeForm).parentNode;
     p.innerHTML = isReturning
       ? 'If <b data-sent-to>' + esc(st.sentTo) + '</b> is registered, we sent a 6-digit code to it. Enter it below to confirm it\'s you.'
       : 'We sent a 6-digit code to <b data-sent-to>' + esc(st.sentTo) + '</b>. Enter it below to confirm it\'s you.';
     if (!p.id) p.id = 'ac-code-desc';
     $('.otp', codeForm).setAttribute('aria-describedby', p.id);
-    switchBtn.textContent = sms ? 'Send it by email instead' : 'Send it by SMS instead';
-    switchBtn.hidden = !!isReturning;
     otpIns.forEach(function (i) { i.value = ''; });
     codeMsg(''); setExpired(false);
   }
@@ -635,9 +629,8 @@
       return;
     }
     busy(f, true, 'Sending code…');
-    var ch = v.channel || 'email';
-    api('/start', { name: v.name, title: v.title, company: v.company, size: v.size, email: v.email, mobile: v.mobile, channel: ch, consent: !!v.consent })
-      .then(function (j) { busy(f, false); afterSend(f, j, ch, ch === 'sms' ? v.mobile : v.email, false); })
+    api('/start', { name: v.name, title: v.title, company: v.company, size: v.size, email: v.email, mobile: v.mobile, channel: 'email', consent: !!v.consent })
+      .then(function (j) { busy(f, false); afterSend(f, j, 'email', v.email, false); })
       .catch(function () { busy(f, false); sendFailed(f, null); });
   });
   liveValidate(panes.returning);
@@ -645,7 +638,7 @@
     e.preventDefault();
     var f = panes.returning;
     if (!validate(f)) return;
-    var v = values(f), ch = v.channel || 'email';
+    var v = values(f), ch = 'email';
     busy(f, true, 'Sending code…');
     api('/returning', { contact: v.contact, channel: ch })
       .then(function (j) { busy(f, false); afterSend(f, j, ch, v.contact, true); })
@@ -665,11 +658,6 @@
     }).catch(function () { codeMsg("We couldn't send a new code. Please try again."); updTimers(); });
   }
   on(resendBtn, 'click', function () { resend(); });
-  on(switchBtn, 'click', function () {
-    var ch = st.channel === 'sms' ? 'email' : 'sms';
-    if (st.details) st.sentTo = ch === 'sms' ? st.details.mobile : st.details.email;
-    resend(ch);
-  });
   otpIns.forEach(function (inp, i) {
     on(inp, 'input', function () {
       var v = inp.value.replace(/\D/g, '');
@@ -724,7 +712,7 @@
     var p = panes.success, n = firstName(j.name || (st.details && st.details.name));
     $('h2', p).textContent = n ? "You're in, " + n + '.' : "You're in.";
     var ch = j.channel || st.channel;
-    $('[data-verified-by]', p).textContent = 'Verified by ' + (ch === 'sms' ? 'SMS' : 'email') + ' · ' + (j.contact || st.sentTo);
+    $('[data-verified-by]', p).textContent = 'Email verified · ' + (j.contact || st.sentTo);
     $('[data-until]', p).textContent = 'Access on this device until ' + fmtUntil(j.until);
     if (j.visitor) prefillDemoFrom(j.visitor);
     showPane('success');
