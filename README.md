@@ -67,15 +67,15 @@ The product screens and demo video are for verified visitors.
 
 **Today (no verification service):** the access form opens the visitor's email app with their details filled in, addressed to the contact email in `config.js`. You reply with access.
 
-**With a verification service:** set `accessApi` in `docs/assets/js/config.js` to its base URL. The page then switches to one-time codes by email or SMS. Before switching it on, update the privacy notice in `src/build.py` and rebuild.
+**With a verification service:** set `accessApi` in `docs/assets/js/config.js` to its base URL. The page then switches to one-time codes sent to the business email, and a correct code unlocks the tour straight away. Before switching it on, update the privacy notice in `src/build.py` and rebuild.
 
 The service must provide these endpoints. Requests and responses are JSON, and every request is sent with credentials, so the service must set CORS headers for `https://www.oneiws.com` with `Access-Control-Allow-Credentials: true`.
 
 | Endpoint | Request | Success response |
 | --- | --- | --- |
 | `GET /session` | (cookie) | `{ ok: true, name, contact, channel, until, tour }`. Return `200` with `{ ok: false }` when there is no session. |
-| `POST /start` | `{ name, title, company, size, email, mobile, channel: "email" or "sms", consent: true }` | `{ ok: true, requestId, sentTo, expiresIn: 600, resendIn: 30 }` |
-| `POST /returning` | `{ contact, channel }` | Same as `/start`. Respond the same way whether or not the contact is registered. |
+| `POST /start` | `{ name, title, company, size, email, mobile, channel: "email", consent: true }` | `{ ok: true, requestId, sentTo, expiresIn: 600, resendIn: 30 }` |
+| `POST /returning` | `{ contact, channel: "email" }` (contact is the business email) | Same as `/start`. Respond the same way whether or not the contact is registered. |
 | `POST /resend` | `{ requestId, channel }` | Same as `/start` |
 | `POST /verify` | `{ requestId, code }` | `{ ok: true, name, contact, channel, until, tour, visitor }`, and set the session cookie |
 
