@@ -243,7 +243,7 @@
       s.classList.toggle('done', k < i);
     });
     slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
-    if (progress) progress.style.width = (i / (slides.length - 1) * 80) + '%';
+    if (progress) progress.style.setProperty('--p', (i / (slides.length - 1)).toFixed(4));
     dots.forEach(function (dt, k) { dt.classList.toggle('on', k === i); });
     if (countEl) countEl.textContent = 'Step ' + (i + 1) + ' of ' + slides.length;
   }

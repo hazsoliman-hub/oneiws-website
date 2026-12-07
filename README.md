@@ -27,11 +27,11 @@ The design is the Figma prototype "OneIWS Website v5 · App look & feel". Each p
 
 ## Pictures
 
-The Platform screens use the pictures from the Figma frame "Website pictures · export", saved in `docs/assets/img/v5/` as WebP: `team` (756 × 244), `areas` (600 × 200) and the seven Decision intelligence stages `di-simplify`, `di-connect`, `di-understand`, `di-predict`, `di-optimize`, `di-execute`, `di-learn` (320 × 240). To replace one, save the new picture under the same name and rebuild. If a picture is missing, the build draws a stand-in, so the site never links a missing file.
+The Platform screens use the pictures from the Figma frame "Website pictures · export", saved in `docs/assets/img/v5/` as WebP: `team` (756 × 244), `areas` (600 × 200) and the seven Decision intelligence stages `di-simplify`, `di-connect`, `di-understand`, `di-predict`, `di-optimize`, `di-execute`, `di-learn` (320 × 240). The three Home step cards use `step-integrate` (572 × 312), `step-analyse` (531 × 312) and `step-decide` (572 × 312), from the Figma "Website pictures · export" copies of the card art; each sits on the right of its card and fades into the navy. To replace one, save the new picture under the same name and rebuild. If a picture is missing, the build draws a stand-in, so the site never links a missing file.
 
 ## Motion
 
-The hero mark is drawn by `src/hero.py` from the Figma layers of "Hero visual · OneIWS mark (v19 motion)", with the Figma keyframes of its 3.6 s cycle: packets run down the three spokes into One WS AI, ripples travel with them, the orb thinks, and a decision flows out through the port to Workspace & workforce, which glows. The One WS AI step bar plays the Figma track light and step ripples (4 s cycle).
+The hero mark is drawn by `src/hero.py` from the Figma layers of "Hero visual · OneIWS mark (v19 motion)", with the Figma keyframes of its 3.6 s cycle: packets run down the three spokes into One WS AI, ripples travel with them, the orb thinks, and a decision flows out through the port to Workspace & workforce, which glows. The One WS AI step bar plays the Figma track light and step ripples (4 s cycle). The Home step cards play their Figma light layers on the same 3.6 s cycle as the hero: packets run into the Integrate hub, a scan line crosses the Analyse orb and lights the insight cards, and on Decide the options are weighed, the chosen card glows, the check lands and a pulse runs up the arrow. On One WS AI, each step has a "Behind the answer" card (the areas it reads from, the trail so far and who it acts for); its Live dot pings every 2 s and a highlight sweeps the four areas every 4 s, as in Figma.
 
 ## Layout
 
