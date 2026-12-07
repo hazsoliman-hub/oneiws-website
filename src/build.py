@@ -412,7 +412,7 @@ write("privacy.html", page(
 </ul>
 <h2>How the forms send your details</h2>
 <p>Both forms open your own email app with your details filled in. Nothing is sent to us until you press send.</p>
-<p>If we switch on online verification for the product tour, your details will go securely to our systems so that we can send you a one-time code by email, and a necessary cookie will remember your access on that device for 30 days. We will update this notice before that happens.</p>
+<p>If we switch on online verification for the product tour, your details will go securely to our systems so that we can send you a one-time code by email or SMS, and a necessary cookie will remember your access on that device for 30 days. We will update this notice before that happens.</p>
 <h2>Why we use it</h2>
 <ul>
 <li>To arrange and run your demo.</li>
