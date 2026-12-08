@@ -2,36 +2,21 @@
 
 The OneIWS website. Azure Static Web Apps serves the `docs/` folder.
 
-Pages: `/` (home), `/platform/`, `/one-ws-ai/`, `/product-tour/`, `/business-value/`, `/editions/`, `/security/`, `/about/`, `/book-a-demo/`, plus `/privacy.html`, `/terms.html` and the 404 page.
+Pages: `/` (home); `/platform/` with `connected-ecosystem/`, `start-fresh/` and `decision-intelligence/`; `/one-ws-ai/` with `capabilities/`; `/product-tour/`; `/business-value/`; `/editions/` with `tailoring/`; `/security/`; `/about/`; `/book-a-demo/`; plus `/privacy.html`, `/terms.html` and the 404 page.
 
-The design is the Figma prototype "OneIWS Website v5 · App look & feel". Each page is one or more screens:
-
-| Page | Screens |
-| --- | --- |
-| Home | Overview (`hero`), Explore (`explore`) |
-| Platform | The challenge (`challenge`), Ecosystem (`ecosystem`), Starting fresh (`fresh`), Decision intelligence (`di`) |
-| One WS AI | Meet One WS AI (`meet`), Capabilities (`caps`) |
-| Product Tour | Executive AI Command Center (`tour`) |
-| Business Value | `value` |
-| Editions | Deployment (`deploy`), Tailoring (`tailor`) |
-| Security | `security` |
-| About Us | `about` |
-| Book a Demo | `demo` |
+The design is the Figma prototype "OneIWS Website V9" (modelled on core42.ai, with the Mist palette).
 
 ## Screen sizes
 
-- **Laptops and monitors** (mouse or trackpad, window at least 1180 px wide and 600 px tall): the page is a 1440 × 900 stage scaled to fit the window, showing one screen at a time with Back and Next arrows, the dots in the footer line, the arrow keys or the mouse wheel. On short laptop windows the stage keeps a readable size (at least 82 %) and the page scrolls a little. On wide monitors the stage also grows sideways (up to 2200 design px), so the panel and its content fill the screen instead of leaving empty gutters.
-- **Tablets and phones** (or narrower windows): the screens stack into one scrolling page. Grids reflow to the width, and the three fixed-size visuals (the hero mark, the challenge diagrams and the Command Center window) are zoomed to fit.
-- The layout is chosen before the page first paints, and pages cross-fade when you change tabs (in browsers that support view transitions).
-- Headlines type in when a screen appears. "Pause motion" in the footer line stops all animation, and reduced-motion settings are respected.
+The pages are ordinary scrolling pages that reflow from small phones (320 px) to large monitors. Type and spacing scale with the window, and on screens wider than 1200 px the whole layout grows a little with the width, so a 2560 px monitor shows the same composition as a laptop, only larger. Grids drop to two columns and then one; the team tabs, the area list of the product tour and the card rows become horizontal swipes on phones; the Explore panels stack. Motion stops for visitors who ask their system for reduced motion.
 
 ## Pictures
 
-The Platform screens use the pictures from the Figma frame "Website pictures · export", saved in `docs/assets/img/v5/` as WebP: `team` (756 × 244), `areas` (600 × 200) and the seven Decision intelligence stages `di-simplify`, `di-connect`, `di-understand`, `di-predict`, `di-optimize`, `di-execute`, `di-learn` (320 × 240). The three Home step cards use `step-integrate` (572 × 312), `step-analyse` (531 × 312) and `step-decide` (572 × 312), from the Figma "Website pictures · export" copies of the card art; each sits on the right of its card and fades into the navy. To replace one, save the new picture under the same name and rebuild. If a picture is missing, the build draws a stand-in, so the site never links a missing file.
+The V9 pictures (Canva art from the Figma file) are in `docs/assets/img/v9/` as WebP at two widths each, listed in `src/images.json`. To replace them, export each picture as PNG strips named `<name>-00.png`, `<name>-01.png`, ... into a folder and run `python3 src/images.py <folder>` (needs Pillow), then rebuild. A missing picture is drawn as a dark stand-in, so the site never links a missing file. The Inside OneIWS cards, the Start fresh areas card and the Decision intelligence stages reuse pictures from `docs/assets/img/v5/`.
 
-## Motion
+## Product tour
 
-The hero mark is drawn by `src/hero.py` from the Figma layers of "Hero visual · OneIWS mark (v19 motion)", with the Figma keyframes of its 3.6 s cycle: packets run down the three spokes into One WS AI, ripples travel with them, the orb thinks, and a decision flows out through the port to Workspace & workforce, which glows. The One WS AI step bar plays the Figma track light and step ripples (4 s cycle). The Home step cards play their Figma light layers on the same 3.6 s cycle as the hero: packets run into the Integrate hub, a scan line crosses the Analyse orb and lights the insight cards, and on Decide the options are weighed, the chosen card glows, the check lands and a pulse runs up the arrow. On One WS AI, each step has a "Behind the answer" card (the areas it reads from, the trail so far and who it acts for); its Live dot pings every 2 s and a highlight sweeps the four areas every 4 s, as in Figma.
+The Executive AI Command Center is public: `src/tour.js` draws it and plays how One WS AI supports the decision in four steps (Ask, Analyse, Recommend, Decide), with numbered marks on the screen for each finding, the recommendation, the approval and the follow-up actions. The other seven areas open after the visitor confirms the code (see below). Their content is **not in this repository**: it is the file `walkthroughs.json` in the private `tour` container, which verified visitors receive as a link valid for 3 hours. Until that file is uploaded, verified visitors see the screen pictures from the same container.
 
 ## Layout
 
@@ -39,12 +24,15 @@ The hero mark is drawn by `src/hero.py` from the Figma layers of "Hero visual ·
 | --- | --- |
 | `docs/` | The published website. Everything here is public. |
 | `docs/assets/js/config.js` | Site settings (contact email, verification service, demo service). The build never overwrites it. |
-| `src/partials/` | The building blocks: head, navigation, footer line, footer, dialogs and one file per screen (see the table above). `{{icon:name}}`, `{{mark:...}}` and similar placeholders are filled by the build. |
-| `src/site.css`, `src/site.js` | Styles and behaviour. Plain CSS and JavaScript, no frameworks. |
-| `src/build.py` | Builds `docs/` from `src/`. The `PAGES` list sets each page's address, title, description and sections. Also writes the privacy, terms and 404 pages, the sitemap and `staticwebapp.config.json`. |
-| `.github/workflows/azure-static-web-apps.yml` | Uploads `docs/` to Azure whenever it changes on `main`. |
-| `src/mark/` | Generates the OneIWS mark (SVG). |
+| `src/layout/` | The parts every page shares: head, header, menu, footer, dialogs (sign in, product tour access, enlarged screen, video). |
+| `src/pages/` | One file per page. `{{icon:name}}`, `{{pic:name|alt|sizes}}` and similar placeholders are filled by the build. |
+| `src/site.css`, `src/site.js`, `src/tour.js` | Styles and behaviour. Plain CSS and JavaScript, no frameworks. `tour.js` loads only on the product tour. |
+| `src/build.py` | Builds `docs/` from `src/`. The `PAGES` list sets each page's address, title, header and next-page link. Also writes the sitemap, the web manifest and `staticwebapp.config.json`. |
+| `src/hero.py`, `src/mark/` | The animated OneIWS mark of the home page, and the logo. |
+| `src/images.py`, `src/images.json` | Prepares the pictures (see above). |
 | `src/icons/` | Lucide icons used on the site. |
+| `.github/workflows/azure-static-web-apps.yml` | Uploads `docs/` and `api/` to the live site whenever they change on `main`. |
+| `.github/workflows/preview.yml` | Uploads the `v9` branch to the preview address (see Deployment). |
 
 ## Edit and build
 
@@ -88,7 +76,7 @@ The service is the site's own API (`api/`, Azure Functions run by the Static Web
 | `SITE_URL` | `https://www.oneiws.com` once the custom domain points to this site. Until then, email links use the address the site is reached on |
 | `ALLOW_FREE_EMAIL` | optional, `true` to accept Gmail, Outlook.com and similar addresses (rejected by default) |
 
-4. **Screens and video.** Upload to the `tour` container (Storage browser, or `STORAGE_CONNECTION=... node api/dev/upload.js <folder>`): `pp`, `fin`, `wf`, `ops`, `meet`, `rep`, `nav` as `.webp`/`.png`/`.jpg` (optional larger copies named `pp-full.webp` and so on), and `video.mp4` with optional `video-poster.webp`, `video.vtt` and `transcript.pdf`. Captions and alt text can be set in an optional `tour.json` (see `api/src/lib/media.js`). These files never go in this repository.
+4. **Walkthroughs, screens and video.** Upload to the `tour` container (Storage browser, or `STORAGE_CONNECTION=... node api/dev/upload.js <folder>`): `walkthroughs.json` (the seven animated areas), and as a fallback `pp`, `fin`, `wf`, `ops`, `meet`, `rep`, `nav` as `.webp`/`.png`/`.jpg` (optional larger copies named `pp-full.webp` and so on), and `video.mp4` with optional `video-poster.webp`, `video.vtt` and `transcript.pdf`. Captions and alt text can be set in an optional `tour.json` (see `api/src/lib/media.js`). These files never go in this repository.
 5. Open `/api/health`: `"ready": true` means it is live. Then try the form with your own email.
 
 ### What you receive
@@ -129,6 +117,8 @@ Hosting: Azure Static Web App `swa-oneiws-website-prod` (Free plan) in resource 
 Temporary address: https://yellow-sea-00aec530f.3.azurestaticapps.net
 
 Every push to `main` that changes `docs/` runs the workflow in `.github/workflows/azure-static-web-apps.yml`. It uploads `docs/` as it is; Azure runs no build step.
+
+**Preview.** Every push to the `v9` branch runs `.github/workflows/preview.yml`, which uploads the same way to the named environment `preview` of the same Static Web App: https://yellow-sea-00aec530f-preview.3.azurestaticapps.net. The live site is not touched. The product tour service settings are not copied to the preview, so there the forms open the visitor's email app. To publish, merge `v9` into `main`.
 
 One-time setup:
 

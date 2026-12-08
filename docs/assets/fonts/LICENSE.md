@@ -24,6 +24,18 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
+## Hanken Grotesk
+
+Used for body text and headings (`docs/assets/fonts/hanken-grotesk-*.woff2`). https://github.com/marcologous/hanken-grotesk
+
+Copyright 2021 The Hanken Grotesk Project Authors. Licensed under the SIL Open Font License, Version 1.1 (below).
+
+## Unbounded
+
+Used for The Decision Grid (`docs/assets/fonts/unbounded-*.woff2`). https://github.com/googlefonts/unbounded
+
+Copyright 2022 The Unbounded Project Authors. Licensed under the SIL Open Font License, Version 1.1 (below).
+
 ## Inter
 
 Used for body text (`docs/assets/fonts/inter-*.woff2`). https://github.com/rsms/inter

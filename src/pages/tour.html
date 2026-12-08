@@ -1,0 +1,41 @@
+<section class="sec light tour" aria-labelledby="tr-h">
+  <div class="wrap">
+    <h2 class="sr-only" id="tr-h">Explore the product tour</h2>
+    <ol class="unlock-steps" data-rv>
+      <li class="on"><span class="us-n">1</span><span><b>Explore the Command Center</b><span>Open to everyone. Watch One WS AI brief Sara on her day.</span></span></li>
+      <li><span class="us-n">2</span><span><b>Register once</b><span>Tell us who you are, then confirm the 6-digit code sent to your business email.</span></span></li>
+      <li><span class="us-n">3</span><span><b>See all eight areas</b><span>Each area shows how One WS AI analyses the data and supports the decision.</span></span></li>
+    </ol>
+    <div class="explorer" id="tour" tabindex="-1">
+      <div class="ex-areas" id="tour-tabs" role="tablist" aria-label="Product areas" aria-orientation="vertical">
+        <button type="button" class="ta" role="tab" id="tt-cc" data-area="cc" aria-selected="true" aria-controls="tour-stage"><span class="tile">{{icon:layout-dashboard}}</span><span class="ta-t"><b>Executive AI Command Center</b><span>Priorities, five strategic views and AI briefings</span></span></button>
+        <button type="button" class="ta" role="tab" id="tt-pp" data-area="pp" aria-selected="false" aria-controls="tour-stage" tabindex="-1" data-access="details"><span class="tile">{{icon:kanban}}</span><span class="ta-t"><b>Portfolio &amp; projects</b><span>Health, phases and milestones</span></span><span class="ta-lock">{{icon:lock}}<span class="sr-only">Register to unlock</span></span></button>
+        <button type="button" class="ta" role="tab" id="tt-fin" data-area="fin" aria-selected="false" aria-controls="tour-stage" tabindex="-1" data-access="details"><span class="tile">{{icon:wallet}}</span><span class="ta-t"><b>Finance &amp; procurement</b><span>Requests, approvals and budgets</span></span><span class="ta-lock">{{icon:lock}}<span class="sr-only">Register to unlock</span></span></button>
+        <button type="button" class="ta" role="tab" id="tt-wf" data-area="wf" aria-selected="false" aria-controls="tour-stage" tabindex="-1" data-access="details"><span class="tile">{{icon:users}}</span><span class="ta-t"><b>Workforce &amp; resources</b><span>Capacity, skills and availability</span></span><span class="ta-lock">{{icon:lock}}<span class="sr-only">Register to unlock</span></span></button>
+        <button type="button" class="ta" role="tab" id="tt-ops" data-area="ops" aria-selected="false" aria-controls="tour-stage" tabindex="-1" data-access="details"><span class="tile">{{icon:wrench}}</span><span class="ta-t"><b>Operations &amp; services</b><span>Coming soon · requests and SLAs</span></span><span class="ta-lock">{{icon:lock}}<span class="sr-only">Register to unlock</span></span></button>
+        <button type="button" class="ta" role="tab" id="tt-meet" data-area="meet" aria-selected="false" aria-controls="tour-stage" tabindex="-1" data-access="details"><span class="tile">{{icon:message-square}}</span><span class="ta-t"><b>Meetings &amp; collaboration</b><span>WS Teams chat, meetings, Planner</span></span><span class="ta-lock">{{icon:lock}}<span class="sr-only">Register to unlock</span></span></button>
+        <button type="button" class="ta" role="tab" id="tt-rep" data-area="rep" aria-selected="false" aria-controls="tour-stage" tabindex="-1" data-access="details"><span class="tile">{{icon:presentation}}</span><span class="ta-t"><b>Reporting &amp; presentations</b><span>Meeting reports built from live data</span></span><span class="ta-lock">{{icon:lock}}<span class="sr-only">Register to unlock</span></span></button>
+        <button type="button" class="ta" role="tab" id="tt-nav" data-area="nav" aria-selected="false" aria-controls="tour-stage" tabindex="-1" data-access="details"><span class="tile">{{icon:compass}}</span><span class="ta-t"><b>AI Navigator</b><span>Flags what's missing, then waits</span></span><span class="ta-lock">{{icon:lock}}<span class="sr-only">Register to unlock</span></span></button>
+      </div>
+      <div class="ex-stage" id="tour-stage" role="tabpanel" aria-labelledby="tt-cc">
+        <div class="win">
+          <div class="win-bar"><span class="dots3" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-addr">{{icon:lock}}<span data-address>Executive AI Command Center</span></span><span class="pill amber sm"><i class="pd"></i>Sample data</span><button type="button" class="win-btn" data-replay aria-label="Play the walkthrough again" hidden>{{icon:rotate-ccw}}</button><button type="button" class="win-btn" data-enlarge aria-label="Enlarge the screen">{{icon:maximize-2}}</button></div>
+          <div class="win-body" data-screen>
+            <img class="win-static" src="/assets/img/tour/command-center-1200.webp" width="1200" height="680" alt="Executive AI Command Center with sample data: priorities, five strategic views and the One WS AI assistant">
+          </div>
+        </div>
+        <ol class="ex-caps" aria-label="How One WS AI supports the decision">
+          <li><span class="cn">1</span><span><b>Ask</b><span>Ask in plain words, or give it a task</span></span><i aria-hidden="true"><b></b></i></li>
+          <li><span class="cn">2</span><span><b>Analyse</b><span>One WS AI reads the connected areas</span></span><i aria-hidden="true"><b></b></i></li>
+          <li><span class="cn">3</span><span><b>Recommend</b><span>It proposes the next step, linked to the data</span></span><i aria-hidden="true"><b></b></i></li>
+          <li><span class="cn">4</span><span><b>Decide</b><span>You approve. Nothing changes until you do</span></span><i aria-hidden="true"><b></b></i></li>
+        </ol>
+        <div class="ex-locked" data-locked-note>
+          <span class="tile t-amber">{{icon:lock}}</span>
+          <span class="ut"><b>Seven more areas and the demo video open when you register.</b><span>Register once with your business email. Access lasts 30 days on this device.</span></span>
+          <span class="ex-lk-btns"><button type="button" class="link-btn" data-access="returning">Already registered?</button><button type="button" class="btn btn-teal" data-access="details">Register to unlock</button></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

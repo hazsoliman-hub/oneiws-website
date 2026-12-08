@@ -7,6 +7,9 @@
 //   pp-full, fin-full, ...                   optional larger copy for enlarging e.g. pp-full.webp
 //   video.mp4, video-poster.webp, video.vtt  demo video, optional poster and captions
 //   transcript.pdf or transcript.html        optional transcript
+//   walkthroughs.json                        the animated walkthroughs of the seven areas (website design V9);
+//                                            when present the website draws the areas from it, otherwise it
+//                                            shows the screens above
 //   tour.json                                optional overrides: { "screens": { "pp": { "file", "full", "alt", "caption", "ring": [l,t,w,h] } }, "video": { ... } }
 const { BlobServiceClient, BlobSASPermissions } = require('@azure/storage-blob');
 const cfg = require('./config');
@@ -77,7 +80,10 @@ async function tour() {
     if (captions) video.captions = await link(captions);
     if (transcript) video.transcript = await link(transcript);
   }
-  return { screens, video };
+  const walk = pick(m.custom.walkthroughs, 'walkthroughs.json');
+  const out = { screens, video };
+  if (walk) out.walkthroughs = await link(walk);
+  return out;
 }
 
 module.exports = { tour };

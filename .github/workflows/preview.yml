@@ -1,0 +1,34 @@
+# Uploads the v9 branch (docs/ and api/) to the named preview environment of swa-oneiws-website-prod,
+# https://yellow-sea-00aec530f-preview.3.azurestaticapps.net. The live site is not touched.
+# Uses the same repository secret as the live deployment: AZURE_STATIC_WEB_APPS_API_TOKEN.
+name: Deploy preview
+
+on:
+  push:
+    branches: [v9]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-static-web-apps-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Upload to the preview environment
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: docs
+          api_location: api
+          output_location: ""
+          skip_app_build: true
+          deployment_environment: preview

@@ -1,0 +1,123 @@
+
+<dialog class="dlg dlg-sm" id="signin" aria-labelledby="si-title">
+  <div class="dlg-in">
+    <div class="dlg-top"><span class="tile">{{icon:log-in}}</span><button type="button" class="icon-btn" data-close aria-label="Close">{{icon:x}}</button></div>
+    <h2 class="dlg-h" id="si-title">Sign in to your workspace</h2>
+    <p class="dlg-p">Each organization has its own OneIWS edition, with its own address. Sign in with the link your administrator gave you.</p>
+    <p class="dlg-p">Can't find it? Email <a href="mailto:{{support}}">{{support}}</a> and we'll point you to your workspace.</p>
+    <div class="dlg-foot"><a class="btn btn-dark" href="mailto:{{support}}?subject=Find%20my%20OneIWS%20workspace">{{icon:mail}}Email support</a><button type="button" class="btn btn-line" data-close>Close</button></div>
+  </div>
+</dialog>
+
+<dialog class="dlg access" id="access" aria-labelledby="ac-title">
+  <!-- 1 · details -->
+  <form class="dlg-in pane" data-pane="details" novalidate>
+    <div class="dlg-top">
+      <ol class="a-steps" aria-label="Progress"><li class="on" aria-current="step"><i>1</i>Your details</li><li class="ln" aria-hidden="true"></li><li><i>2</i>Verify</li><li class="ln" aria-hidden="true"></li><li><i>3</i>Explore</li></ol>
+      <button type="button" class="icon-btn" data-close aria-label="Close">{{icon:x}}</button>
+    </div>
+    <p class="eyebrow"><span data-mode="otp">Register once</span><span data-mode="mail">Access by email</span></p>
+    <h2 class="dlg-h" id="ac-title" tabindex="-1">Unlock the product tour</h2>
+    <p class="dlg-p"><span data-mode="otp">The other seven product areas and the demo video are for registered visitors. Tell us who you are, then confirm the one-time code we send to your business email.</span><span data-mode="mail">The other seven product areas and the demo video are for registered visitors. Tell us who you are, and we'll reply by email with access.</span></p>
+    <div class="alert" role="alert" tabindex="-1" hidden>{{icon:circle-alert}}<div><p data-alert-text>Please complete the highlighted fields.</p><ul class="err-links"></ul></div></div>
+    <div class="fgrid">
+      <div class="field"><label for="ac-name">Full name<span class="req" aria-hidden="true">*</span></label><input id="ac-name" name="name" autocomplete="name" placeholder="Your full name" required data-err="Enter your full name"><p class="ferr" id="ac-name-err"></p></div>
+      <div class="field"><label for="ac-jt">Job title<span class="req" aria-hidden="true">*</span></label><input id="ac-jt" name="title" autocomplete="organization-title" placeholder="Your job title" required data-err="Enter your job title"><p class="ferr" id="ac-jt-err"></p></div>
+      <div class="field"><label for="ac-co">Company name<span class="req" aria-hidden="true">*</span></label><input id="ac-co" name="company" autocomplete="organization" placeholder="Your company" required data-err="Enter your company's name"><p class="ferr" id="ac-co-err"></p></div>
+      <div class="field"><label for="ac-size">Company size<span class="opt">Optional</span></label><div class="sel"><select id="ac-size" name="size" class="placeholder"><option value="" selected>Choose a range</option><option>1 to 50 employees</option><option>51 to 250 employees</option><option>251 to 1,000 employees</option><option>1,001 to 5,000 employees</option><option>More than 5,000 employees</option></select>{{icon:chevron-down}}</div></div>
+      <div class="field"><label for="ac-email">Business email<span class="req" aria-hidden="true">*</span></label><input id="ac-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" required data-err="Enter a business email, like name@company.com"><p class="ferr" id="ac-email-err"></p></div>
+      <div class="field"><label for="ac-mobile">Mobile number<span class="req" aria-hidden="true">*</span></label><input id="ac-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+971 50 123 4567" required data-err="Enter a mobile number with the country code"><p class="ferr" id="ac-mobile-err"></p></div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="ac-web">Leave this empty</label><input id="ac-web" name="website" tabindex="-1" autocomplete="off"></div>
+    <div class="field"><label class="check"><input type="checkbox" name="consent" id="ac-consent" required data-err="Please accept to continue."><span><span data-mode="mail">I agree that OneIWS can use these details to give me access and to contact me about OneIWS. See the <a href="/privacy.html" target="_blank" rel="noopener">Privacy notice</a>.</span><span data-mode="otp">I agree that OneIWS can use these details to give me access, record which parts of the tour I view, and contact me about OneIWS. See the <a href="/privacy.html" target="_blank" rel="noopener">Privacy notice</a>.</span></span></label><p class="ferr" id="ac-consent-err"></p></div>
+    <div class="dlg-foot stack">
+      <button type="submit" class="btn btn-cyan btn-lg" data-submit><span data-mode="mail">{{icon:mail}}Request access</span><span data-mode="otp">{{icon:send}}Send my code</span></button>
+      <p class="note"><span data-mode="mail">Your email app opens with your request. Press send to finish.</span><span data-mode="otp">We'll email you a 6-digit code. It expires after 10 minutes.</span></p>
+      <button type="button" class="link-btn" data-goto="returning" data-mode="otp">Already registered?</button>
+    </div>
+  </form>
+
+  <!-- 1b · returning -->
+  <form class="dlg-in pane" data-pane="returning" novalidate hidden>
+    <div class="dlg-top">
+      <ol class="a-steps" aria-label="Progress"><li class="on" aria-current="step"><i>1</i>Your details</li><li class="ln" aria-hidden="true"></li><li><i>2</i>Verify</li><li class="ln" aria-hidden="true"></li><li><i>3</i>Explore</li></ol>
+      <button type="button" class="icon-btn" data-close aria-label="Close">{{icon:x}}</button>
+    </div>
+    <p class="eyebrow">Already registered</p>
+    <h2 class="dlg-h" tabindex="-1">Welcome back</h2>
+    <p class="dlg-p">Enter the business email you registered with, and we'll send you a new code.</p>
+    <div class="alert" role="alert" tabindex="-1" hidden>{{icon:circle-alert}}<div><p data-alert-text></p></div></div>
+    <div class="field"><label for="ac-contact">Business email<span class="req" aria-hidden="true">*</span></label><input id="ac-contact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" required data-err="Enter the business email you registered with"><p class="ferr" id="ac-contact-err"></p></div>
+    <div class="dlg-foot stack">
+      <button type="submit" class="btn btn-cyan btn-lg" data-submit>{{icon:send}}Send my code</button>
+      <button type="button" class="link-btn" data-goto="details">New here? Register instead</button>
+    </div>
+  </form>
+
+  <!-- 2 · code -->
+  <form class="dlg-in pane" data-pane="code" novalidate hidden>
+    <div class="dlg-top">
+      <ol class="a-steps" aria-label="Progress"><li class="done"><i>{{icon:check}}</i>Your details</li><li class="ln done" aria-hidden="true"></li><li class="on" aria-current="step"><i>2</i>Verify</li><li class="ln" aria-hidden="true"></li><li><i>3</i>Explore</li></ol>
+      <button type="button" class="icon-btn" data-close aria-label="Close">{{icon:x}}</button>
+    </div>
+    <p class="eyebrow">Verify</p>
+    <h2 class="dlg-h" tabindex="-1">Check your email</h2>
+    <p class="dlg-p">We sent a 6-digit code to <b data-sent-to></b>. Enter it below to confirm it's you.</p>
+    <div class="otp" role="group" aria-label="6-digit code">
+      <input inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" aria-label="Digit 1 of 6">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2 of 6" autocomplete="off">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3 of 6" autocomplete="off">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4 of 6" autocomplete="off">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 5 of 6" autocomplete="off">
+      <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 6 of 6" autocomplete="off">
+    </div>
+    <p class="amsg risk" role="alert" hidden data-msg="error">{{icon:circle-alert}}<span></span></p>
+    <p class="amsg warn" role="alert" hidden data-msg="expired">{{icon:clock}}<span>This code has expired. We can send you a new one.</span></p>
+    <div class="timers"><span data-expiry aria-live="off">Code expires in 10:00</span><button type="button" class="link-btn" data-resend disabled>Resend code in 0:30</button></div>
+    <div class="dlg-foot stack">
+      <button type="submit" class="btn btn-cyan btn-lg" data-submit>{{icon:shield-check}}<span data-label>Verify</span></button>
+      <button type="button" class="link-btn" data-goto="details">Change details</button>
+    </div>
+  </form>
+
+  <!-- 3 · success -->
+  <div class="dlg-in pane" data-pane="success" hidden>
+    <div class="dlg-top">
+      <ol class="a-steps" aria-label="Progress"><li class="done"><i>{{icon:check}}</i>Your details</li><li class="ln done" aria-hidden="true"></li><li class="done"><i>{{icon:check}}</i>Verify</li><li class="ln done" aria-hidden="true"></li><li class="on" aria-current="step"><i>3</i>Explore</li></ol>
+      <button type="button" class="icon-btn" data-close aria-label="Close">{{icon:x}}</button>
+    </div>
+    <span class="ok-badge" aria-hidden="true">{{icon:circle-check}}</span>
+    <h2 class="dlg-h" tabindex="-1">You're in.</h2>
+    <p class="dlg-p">The product tour is unlocked on this device for 30 days. Explore all eight areas, watch One WS AI at work and enlarge any screen.</p>
+    <ul class="access-rows">
+      <li>{{icon:shield-check}}<span data-verified-by></span></li>
+      <li>{{icon:clock}}<span data-until></span></li>
+      <li>{{icon:eye}}<span>All screens use sample data</span></li>
+    </ul>
+    <div class="dlg-foot"><button type="button" class="btn btn-cyan btn-lg" data-start-tour>Start the tour{{icon:arrow-right}}</button><a class="btn btn-line btn-lg" href="{{demo}}" data-demo data-close>Book a demo</a></div>
+  </div>
+
+  <!-- mail mode · request composed -->
+  <div class="dlg-in pane" data-pane="mailsent" hidden>
+    <div class="dlg-top"><span class="pill ok">{{icon:mail}}Request ready to send</span><button type="button" class="icon-btn" data-close aria-label="Close">{{icon:x}}</button></div>
+    <span class="ok-badge" aria-hidden="true">{{icon:mail}}</span>
+    <h2 class="dlg-h" tabindex="-1">Almost done.</h2>
+    <p class="dlg-p">Your email app should now show your request. Press send, and we'll reply with access to the tour.</p>
+    <ul class="access-rows"><li>{{icon:info}}<span>Nothing opened? Email <a href="mailto:{{support}}">{{support}}</a> with your name, job title and company.</span></li></ul>
+    <div class="dlg-foot"><button type="button" class="btn btn-cyan btn-lg" data-close>Done</button><a class="btn btn-line btn-lg" href="mailto:{{support}}" data-mailagain>{{icon:mail}}Open email again</a></div>
+  </div>
+</dialog>
+
+<dialog class="dlg dlg-wide lightbox" id="lightbox" aria-labelledby="lb-title">
+  <div class="lb-top"><h2 class="lb-h" id="lb-title"></h2><button type="button" class="icon-btn" data-close aria-label="Close">{{icon:x}}</button></div>
+  <div class="lb-body" tabindex="0" aria-label="Screen, scroll to see all of it"></div>
+  <p class="lb-cap">Sample data. <span data-lb-note></span></p>
+</dialog>
+
+<dialog class="dlg dlg-wide video-dlg" id="video" aria-labelledby="video-title">
+  <div class="lb-top"><h2 class="lb-h" id="video-title">OneIWS product demo</h2><button type="button" class="icon-btn" data-close aria-label="Close the video">{{icon:x}}</button></div>
+  <div class="video-frame"></div>
+  <p class="lb-cap">A guided tour of OneIWS and One WS AI, with sample data. <a data-transcript hidden href="#">Read the transcript</a></p>
+</dialog>
+
+<template id="icons"><span data-i="circle-alert">{{icon:circle-alert}}</span><span data-i="maximize-2">{{icon:maximize-2}}</span><span data-i="loader">{{icon:loader-circle}}</span><span data-i="shield-check">{{icon:shield-check}}</span><span data-i="lock">{{icon:lock}}</span><span data-i="circle-play">{{icon:circle-play}}</span><span data-i="check">{{icon:check}}</span><span data-i="sparkles">{{icon:sparkles}}</span><span data-i="send">{{icon:send}}</span><span data-i="arrow-right">{{icon:arrow-right}}</span><span data-i="rotate-ccw">{{icon:rotate-ccw}}</span><span data-i="mic">{{icon:mic}}</span><span data-i="eye">{{icon:eye}}</span></template>
