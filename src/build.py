@@ -61,7 +61,7 @@ V9_MARK = re.sub(r"\s*\n\s*", "", V9_MARK[V9_MARK.index(">", V9_MARK.index("<svg
 def svg_mark(u, cls="mark"):
     """The V9 logo mark (Figma 'Logo / OneIWS' › Mark), with ids made unique for each copy on a page."""
     return (f'<svg class="{cls}" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false">'
-            + V9_MARK.replace("_163_3163", "-" + u) + '</svg>')
+            + V9_MARK.replace("_163_3163", "-" + u).replace('stroke="#233948"', 'stroke="#233948" class="mk-ring"') + '</svg>')
 
 
 def logo(u, home=True):
