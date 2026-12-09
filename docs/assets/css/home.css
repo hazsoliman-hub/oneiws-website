@@ -8,9 +8,9 @@
 .hl-glow { left: 14.7450%; top: 14.7450%; width: 70.2882%; height: 70.5100%; }
 .hl-s34 { left: 13.9690%; top: 16.6297%; width: 72.0621%; height: 72.2838%; }
 .hl-s5 { left: 21.9512%; top: 16.4080%; width: 56.3193%; height: 63.4146%; }
-.hl-ep1 { left: 44.7894%; top: 14.6341%; width: 10.1996%; height: 10.4213%; }
-.hl-ep2 { left: 67.0732%; top: 68.5144%; width: 10.1996%; height: 10.4213%; }
-.hl-ep3 { left: 22.6164%; top: 68.5144%; width: 10.1996%; height: 10.4213%; }
+.hl-ep1 { left: 44.7894%; top: 14.6341%; width: 10.4213%; height: 10.6430%; }
+.hl-ep2 { left: 67.0732%; top: 68.2927%; width: 10.4213%; height: 10.6430%; }
+.hl-ep3 { left: 22.3947%; top: 68.2927%; width: 10.6430%; height: 10.6430%; }
 .hl-s6 { left: 33.8137%; top: 36.0310%; width: 32.3725%; height: 32.3725%; }
 .hl-port { left: 74.0576%; top: 44.1242%; width: 14.8559%; height: 14.6341%; }
 .hl-dot { left: 77.2727%; top: 45.6763%; width: 8.4257%; height: 8.6475%; }
@@ -64,9 +64,9 @@
 #n15_6372 { transform-origin: 50.000% 50.000%; transform: var(--motion-layout-transform, translate(0px)) rotate(var(--rotate-transform, 0rad));  animation: kf_15_6372_rotate_0 81s linear; animation-iteration-count: infinite; }
 #n15_6380 { transform-origin: 50.000% 50.000%; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1));  animation: kf_15_6380_scale_0 81s linear; animation-iteration-count: infinite; }
 #n15_6381 { transform-origin: 50.155% 49.997%; animation: kf_15_6381_opacity_0 81s linear; animation-iteration-count: infinite; }
-#n15_6444 { transform-origin: 51.087% 37.000%; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1));  animation: kf_15_6444_scale_0 81s linear; animation-iteration-count: infinite; }
-#n15_6446 { transform-origin: 51.087% 36.170%; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1));  animation: kf_15_6446_scale_0 81s linear; animation-iteration-count: infinite; }
-#n15_6448 { transform-origin: 50.022% 36.170%; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1));  animation: kf_15_6448_scale_0 81s linear; animation-iteration-count: infinite; }
+#n15_6444 { transform-origin: 50.000% 36.229%; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1));  animation: kf_15_6444_scale_0 81s linear; animation-iteration-count: infinite; }
+#n15_6446 { transform-origin: 50.000% 37.500%; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1));  animation: kf_15_6446_scale_0 81s linear; animation-iteration-count: infinite; }
+#n15_6448 { transform-origin: 50.021% 37.500%; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1));  animation: kf_15_6448_scale_0 81s linear; animation-iteration-count: infinite; }
 #n15_6464 { transform-origin: 50.194% 40.152%; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1));  animation: kf_15_6464_scale_0 81s linear; animation-iteration-count: infinite; }
 #n15_6465 { transform-origin: 50.316% 49.974%; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1));  animation: kf_15_6465_scale_0 81s linear; animation-iteration-count: infinite; }
 #n15_6351 { transform-box: view-box; transform-origin: 360px 150px; transform: scale(1, var(--motion-scale-y, 1)); animation: kf_15_6351_--motion-scale-y_0 81s linear, kf_15_6351_opacity_0 81s linear; animation-iteration-count: infinite; }
