@@ -316,8 +316,9 @@ html.js [data-rv].in { opacity: 1; transform: none; }
 .hv { position: relative; width: 100%; aspect-ratio: 650 / 598; }
 /* the data wave and the contact shadow, in the 650 x 598 frame of the Figma hero visual */
 .hv-under { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-/* the mark: Figma frame 374 px plus its 38.5 px aura on each side = 451 px; the layers (src/hero/home.css) are in % of that box */
-.hm { position: absolute; left: 15.3%; top: 12.3%; width: 69.4%; aspect-ratio: 1; container-type: inline-size; }
+/* the mark: Figma frame 374 px plus its 38.5 px aura on each side = 451 px; the layers (src/hero/home.css) are in % of that box.
+   Shown 25% larger than in Figma, around the same centre (325, 299 in the 650 x 598 frame); the contact shadow grows with it. */
+.hm { position: absolute; left: 6.635%; top: 2.864%; width: 86.73%; aspect-ratio: 1; container-type: inline-size; }
 .hm > * { position: absolute; }
 .hm .hl { display: block; max-width: none; }
 .hm svg.hl { inset: 0; width: 100%; height: 100%; overflow: visible; }
