@@ -28,7 +28,8 @@ The Executive AI Command Center is public: `src/tour.js` draws it and plays how 
 | `src/pages/` | One file per page. `{{icon:name}}`, `{{pic:name|alt|sizes}}` and similar placeholders are filled by the build. |
 | `src/site.css`, `src/site.js`, `src/tour.js` | Styles and behaviour. Plain CSS and JavaScript, no frameworks. `tour.js` loads only on the product tour. |
 | `src/build.py` | Builds `docs/` from `src/`. The `PAGES` list sets each page's address, title, header and next-page link. Also writes the sitemap, the web manifest and `staticwebapp.config.json`. |
-| `src/mark/` | The logo mark (V9). The home page mark is the picture `hero-mark` with moving parts drawn in CSS. |
+| `src/mark/` | The logo mark (V9). |
+| `src/hero/` | The home hero, generated from the Figma file "OneIWS Website V9": `hero.html` (data wave, mark as stacked layers, One WS AI label), `earth.html` (the moving world) and `home.css` (layer placement and Figma's keyframes, 81 s loop, ids are Figma node ids; loaded on the home page only). The still layers are in `docs/assets/img/v9/hm/`. With reduced motion the hero holds its first frame. |
 | `src/images.py`, `src/images.json` | Prepares the pictures (see above). |
 | `src/icons/` | Lucide icons used on the site. |
 | `.github/workflows/azure-static-web-apps.yml` | Uploads `docs/` and `api/` to the live site whenever they change on `main`. |

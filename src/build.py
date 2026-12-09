@@ -60,7 +60,7 @@ V9_MARK = re.sub(r"\s*\n\s*", "", V9_MARK[V9_MARK.index(">", V9_MARK.index("<svg
 
 def svg_mark(u, cls="mark"):
     """The V9 logo mark (Figma 'Logo / OneIWS' › Mark), with ids made unique for each copy on a page."""
-    return (f'<svg class="{cls}" viewBox="0 0 38 38" aria-hidden="true" focusable="false">'
+    return (f'<svg class="{cls}" viewBox="0 0 38 38" fill="none" aria-hidden="true" focusable="false">'
             + V9_MARK.replace("_163_3163", "-" + u) + '</svg>')
 
 
@@ -71,41 +71,10 @@ def logo(u, home=True):
 
 
 
-def wave_svg():
-    """The particle sheet under the mark (Figma 'Data wave · particle sheet'): rows of dots on a rippling surface,
-    smaller and fainter towards the back."""
-    dots = []
-    W, H, rows, cols = 500, 300, 22, 70
-    for r in range(rows):
-        z = r / (rows - 1)                      # 0 = back, 1 = front
-        span = .58 + .42 * z
-        base = 40 + (z ** 1.35) * 200
-        for c in range(cols):
-            u = c / (cols - 1)
-            x = W / 2 + (u - .5) * W * span
-            y = base + (26 - 8 * z) * math.sin(u * math.pi * 2.2 + r * .32) + 10 * math.sin(u * math.pi * 5 - r * .5)
-            edge = min(u, 1 - u) * 2
-            a = max(0, min(1, edge * 2.2)) * (.25 + .75 * z) * (1 - .55 * (1 - z))
-            if a < .06:
-                continue
-            dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{.7 + 1.3 * z:.2f}" fill-opacity="{a:.2f}"/>')
-    return f'<svg class="wave" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false"><g fill="#5FE9F2">' + ''.join(dots) + '</g></svg>'
-
-
 def hero_visual():
-    """Figma 'Hero visual': the V9 mark (a picture exported from Figma, src/images.json 'hero-mark') with the parts
-    that move drawn on top: the comets on the ring, the thinking ring, the One WS AI orb, packets travelling in
-    along the spokes and out to the decision port, and pings on the endpoints and the port."""
-    orb = ('<span class="orb hm-orb" aria-hidden="true"><span class="ball"><span class="cl c1"></span><span class="cl c2"></span>'
-           '<span class="cl c3"></span><span class="cl c4"></span><span class="gloss"></span></span><span class="rim"></span></span>')
-    pk = ''.join(f'<i class="hm-pk p{k}" aria-hidden="true"></i>' for k in (1, 2, 3))
-    ping = ''.join(f'<i class="hm-ping e{k}" aria-hidden="true"></i>' for k in (1, 2, 3))
-    return ('<div class="hv" role="img" aria-label="The OneIWS mark: projects, finance and operations flow into One WS AI, and decisions flow out to your teams.">'
-            + wave_svg() +
-            '<div class="hm">' + pic("hero-mark", "", "(max-width: 980px) 70vw, 32vw", "hm-img", eager=True)
-            + '<i class="hm-comet" aria-hidden="true"></i><i class="hm-comet c2" aria-hidden="true"></i>' + ping
-            + '<i class="hm-port" aria-hidden="true"></i>' + pk + '<i class="hm-out" aria-hidden="true"></i>'
-            + '<i class="hm-think" aria-hidden="true"></i>' + orb + '<span class="hm-label" aria-hidden="true">One WS AI</span></div></div>')
+    """Figma 'Hero visual' (15:6348): the data wave, the mark as stacked layers and the One WS AI label. Generated from the
+    Figma file into src/hero/hero.html; its motion is in src/hero/home.css."""
+    return read("hero", "hero.html").strip()
 
 
 # ------------------------------------------------------------------ pictures
@@ -300,7 +269,8 @@ def fill(t, p):
         "{{page:robots}}": '\n<meta name="robots" content="noindex">' if p.get("noindex") else "",
         "{{page:jsonld}}": JSONLD if not slug else "",
         "{{page:scripts}}": "".join(f'\n<script src="/assets/js/{s}.js?v={VERSION}" defer></script>' for s in p.get("scripts", [])),
-        "{{logo}}": logo("lg"), "{{logo:menu}}": logo("lm"), "{{logo:foot}}": logo("lf"), "{{hero}}": hero_visual(),
+        "{{logo}}": logo("lg"), "{{logo:menu}}": logo("lm"), "{{logo:foot}}": logo("lf"), "{{hero}}": hero_visual(), "{{earth}}": read("hero", "earth.html").strip(),
+        "{{page:css}}": f'\n<link rel="stylesheet" href="/assets/css/home.css?v={VERSION}">' if p["file"] == "home" else "",
         "{{year}}": str(TODAY.year),
     }
     for k, v in reps.items():
@@ -341,6 +311,7 @@ for p in PAGES:
 
 # ------------------------------------------------------------------ styles, scripts
 write("assets/css/site.css", read("site.css"))
+write("assets/css/home.css", read("hero", "home.css"))
 write("assets/js/early.js", "document.documentElement.className+=' js';\n")
 write("assets/js/site.js", read("site.js"))
 TOUR_ICONS = ["layout-dashboard", "house", "kanban", "wallet", "wrench", "users", "message-square", "sparkles", "check", "circle-check", "plus", "lock", "send",
