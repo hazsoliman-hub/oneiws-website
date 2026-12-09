@@ -97,20 +97,24 @@ HERO_UNDER = re.sub(r'<g stroke="#2DD7D4" stroke-opacity=".5" stroke-width="1.25
 
 
 def wave_svg():
-    """The data wave under the hero mark: rows of dots displaced by two sine waves (Figma 'Data wave · particle sheet')."""
+    """The particle sheet under the mark (Figma 'Data wave · particle sheet'): rows of dots on a rippling surface,
+    smaller and fainter towards the back."""
     dots = []
-    W, H, cols, rows = 640, 260, 64, 18
+    W, H, rows, cols = 500, 300, 22, 70
     for r in range(rows):
+        z = r / (rows - 1)                      # 0 = back, 1 = front
+        span = .58 + .42 * z
+        base = 40 + (z ** 1.35) * 200
         for c in range(cols):
-            x = c / (cols - 1) * W
-            t = c / (cols - 1)
-            y = 70 + r * 9 + 34 * math.sin(t * math.pi * 2.1 + r * .22) + 18 * math.sin(t * math.pi * 5.3 - r * .35)
-            edge = min(t, 1 - t) * 2
-            a = max(0, min(1, edge * 1.6)) * (1 - abs(r - rows * .45) / rows) * .9
+            u = c / (cols - 1)
+            x = W / 2 + (u - .5) * W * span
+            y = base + (26 - 8 * z) * math.sin(u * math.pi * 2.2 + r * .32) + 10 * math.sin(u * math.pi * 5 - r * .5)
+            edge = min(u, 1 - u) * 2
+            a = max(0, min(1, edge * 2.2)) * (.25 + .75 * z) * (1 - .55 * (1 - z))
             if a < .06:
                 continue
-            dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{1.1 + .9 * a:.2f}" fill-opacity="{a:.2f}"/>')
-    return f'<svg class="wave" viewBox="0 0 {W} {H + 160}" aria-hidden="true" focusable="false"><g fill="#5FE9F2">' + ''.join(dots) + '</g></svg>'
+            dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{.7 + 1.3 * z:.2f}" fill-opacity="{a:.2f}"/>')
+    return f'<svg class="wave" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false"><g fill="#5FE9F2">' + ''.join(dots) + '</g></svg>'
 
 
 def hero_visual():

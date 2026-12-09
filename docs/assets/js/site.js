@@ -90,6 +90,14 @@
     openDialog(dlg, o);
   });
 
+  /* ------------------------------------------------- menu drawer: sub-pages open under their section */
+  $$('.dr-tog').forEach(function (b) {
+    var sub = d.getElementById(b.getAttribute('aria-controls'));
+    function set(x) { b.setAttribute('aria-expanded', String(x)); sub.hidden = !x; }
+    if ($('[aria-current]', sub) || $('.dr-a.on', b.parentNode)) set(true);
+    on(b, 'click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+  });
+
   /* ------------------------------------------------- header: hides on the way down, returns on the way up */
   var bar = d.getElementById('topbar'), lastY = window.scrollY, ticking = false;
   function onScroll() {
@@ -160,7 +168,7 @@
   /* ------------------------------------------------- hero mark: scale with its column */
   var hv = $('.hv');
   if (hv) {
-    var fit = function () { hv.style.setProperty('--hs', (hv.clientWidth / 450).toFixed(3)); };
+    var fit = function () { hv.style.setProperty('--hs', (hv.clientWidth / 496).toFixed(3)); };
     fit();
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(hv); else on(window, 'resize', fit);
   }
@@ -216,6 +224,33 @@
         Array.prototype.forEach.call(dots.children, function (dt, j) { dt.classList.toggle('on', j === (x >= max ? pages - 1 : k)); });
       }
     }
+    // drag with a mouse (touch and trackpads scroll natively)
+    var drag = null, suppress = false;
+    on(track, 'pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: track.scrollLeft, moved: false, id: e.pointerId };
+    });
+    on(track, 'pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 6) {
+        drag.moved = true; track.classList.add('dragging');
+        try { track.setPointerCapture(drag.id); } catch (_) { /* old browsers */ }
+      }
+      if (drag.moved) { e.preventDefault(); track.scrollLeft = drag.left - dx; }
+    });
+    function endDrag() {
+      if (!drag) return;
+      var moved = drag.moved; drag = null;
+      if (!moved) return;
+      suppress = true; setTimeout(function () { suppress = false; }, 50);
+      var s = step(), max = track.scrollWidth - track.clientWidth;
+      track.scrollTo({ left: Math.min(max, Math.round(track.scrollLeft / s) * s), behavior: smooth() });
+      setTimeout(function () { track.classList.remove('dragging'); }, reduce ? 0 : 450);
+    }
+    on(track, 'pointerup', endDrag); on(track, 'pointercancel', endDrag); on(track, 'lostpointercapture', endDrag);
+    on(track, 'click', function (e) { if (suppress) { e.preventDefault(); e.stopPropagation(); } }, true);
+    on(track, 'dragstart', function (e) { e.preventDefault(); });
     on(prev, 'click', function () { track.scrollBy({ left: -step(), behavior: smooth() }); });
     on(next, 'click', function () { track.scrollBy({ left: step(), behavior: smooth() }); });
     on(track, 'scroll', function () { requestAnimationFrame(upd); }, { passive: true });
