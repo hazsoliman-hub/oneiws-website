@@ -54,35 +54,14 @@ def icon(name, cls="i"):
 
 
 # ------------------------------------------------------------------ the OneIWS mark
-def _defs(u):
-    return (f'<radialGradient id="{u}h"><stop offset=".3" stop-color="#2EE0CF" stop-opacity=".16"/><stop offset="1" stop-color="#2EE0CF" stop-opacity="0"/></radialGradient>'
-            f'<linearGradient id="{u}r" x1=".12" y1=".1" x2=".88" y2=".9"><stop offset="0" stop-color="#71F0E6"/><stop offset=".5" stop-color="#2DD7D4"/><stop offset="1" stop-color="#18B4D1"/></linearGradient>'
-            f'<radialGradient id="{u}o" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#D6FDF7"/><stop offset=".38" stop-color="#30D2BF"/><stop offset=".78" stop-color="#0E8C93"/><stop offset="1" stop-color="#0A4E63"/></radialGradient>'
-            f'<radialGradient id="{u}n" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#8FF6F0"/><stop offset="1" stop-color="#16AFC2"/></radialGradient>'
-            f'<linearGradient id="{u}b0" gradientUnits="userSpaceOnUse" x1="50" y1="10" x2="50" y2="35.1"><stop offset="0" stop-color="#5AE8E0"/><stop offset="1" stop-color="#3FE0D8"/></linearGradient>'
-            f'<linearGradient id="{u}b1" gradientUnits="userSpaceOnUse" x1="78.28" y1="78.28" x2="60.54" y2="60.54"><stop offset="0" stop-color="#1FBFD1"/><stop offset="1" stop-color="#33D6D6"/></linearGradient>'
-            f'<linearGradient id="{u}b2" gradientUnits="userSpaceOnUse" x1="21.72" y1="78.28" x2="39.46" y2="60.54"><stop offset="0" stop-color="#3ADCD8"/><stop offset="1" stop-color="#38D9D7"/></linearGradient>'
-            f'<linearGradient id="{u}g" gradientUnits="userSpaceOnUse" x1="64.9" y1="50" x2="78.6" y2="50"><stop offset="0" stop-color="#40E5A0"/><stop offset="1" stop-color="#A6FBD7"/></linearGradient>')
+V9_MARK = open(os.path.join(HERE, "mark", "v9-mark.svg")).read()
+V9_MARK = re.sub(r"\s*\n\s*", "", V9_MARK[V9_MARK.index(">", V9_MARK.index("<svg")) + 1:V9_MARK.rindex("</svg>")])
 
 
-def mark_body(u, disc=True):
-    s = ''
-    if disc:
-        s += f'<circle cx="50" cy="50" r="40.3" fill="#112735"/><circle cx="50" cy="50" r="32.68" fill="url(#{u}h)"/>'
-    s += f'<circle cx="50" cy="50" r="38" fill="none" stroke="url(#{u}r)" stroke-width="4.6"/>'
-    s += (f'<path d="M55.8 10 L51.9 35.1 L48.1 35.1 L44.2 10 Z" fill="url(#{u}b0)"/>'
-          f'<path d="M74.18 82.39 L59.19 61.88 L61.88 59.19 L82.39 74.18 Z" fill="url(#{u}b1)"/>'
-          f'<path d="M17.61 74.18 L38.12 59.19 L40.81 61.88 L25.82 82.39 Z" fill="url(#{u}b2)"/>')
-    s += f'<path class="m-out" d="M64.9 55.8 L78.6 51.9 L78.6 48.1 L64.9 44.2 Z" fill="url(#{u}g)"/>'
-    s += ''.join(f'<circle cx="{x}" cy="{y}" r="5.4" fill="url(#{u}n)" stroke="#06111F" stroke-width="1.6"/>' for x, y in ((50, 12), (76.87, 76.87), (23.13, 76.87)))
-    s += '<circle cx="50" cy="50" r="15.3" fill="#0D2A3D"/>'
-    s += f'<g class="m-orb"><circle cx="50" cy="50" r="13.5" fill="url(#{u}o)"/><ellipse cx="45.55" cy="44.33" rx="5.67" ry="3.24" fill="#FFFFFF" fill-opacity=".42"/></g>'
-    s += '<g class="m-port"><circle cx="88" cy="50" r="8.2" fill="#06111F" stroke="#34E39A" stroke-width="3.2"/><circle cx="88" cy="50" r="3.2" fill="#34E39A"/></g>'
-    return s
-
-
-def svg_mark(u, disc=True, cls="mark"):
-    return f'<svg class="{cls}" viewBox="4 3 96 96" aria-hidden="true" focusable="false"><defs>{_defs(u)}</defs>{mark_body(u, disc)}</svg>'
+def svg_mark(u, cls="mark"):
+    """The V9 logo mark (Figma 'Logo / OneIWS' › Mark), with ids made unique for each copy on a page."""
+    return (f'<svg class="{cls}" viewBox="0 0 38 38" aria-hidden="true" focusable="false">'
+            + V9_MARK.replace("_163_3163", "-" + u) + '</svg>')
 
 
 def logo(u, home=True):
