@@ -28,7 +28,7 @@ The Executive AI Command Center is public: `src/tour.js` draws it and plays how 
 | `src/pages/` | One file per page. `{{icon:name}}`, `{{pic:name|alt|sizes}}` and similar placeholders are filled by the build. |
 | `src/site.css`, `src/site.js`, `src/tour.js` | Styles and behaviour. Plain CSS and JavaScript, no frameworks. `tour.js` loads only on the product tour. |
 | `src/build.py` | Builds `docs/` from `src/`. The `PAGES` list sets each page's address, title, header and next-page link. Also writes the sitemap, the web manifest and `staticwebapp.config.json`. |
-| `src/hero.py`, `src/mark/` | The animated OneIWS mark of the home page, and the logo. |
+| `src/mark/` | The logo mark (V9). The home page mark is the picture `hero-mark` with moving parts drawn in CSS. |
 | `src/images.py`, `src/images.json` | Prepares the pictures (see above). |
 | `src/icons/` | Lucide icons used on the site. |
 | `.github/workflows/azure-static-web-apps.yml` | Uploads `docs/` and `api/` to the live site whenever they change on `main`. |
