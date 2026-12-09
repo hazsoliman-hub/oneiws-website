@@ -165,14 +165,6 @@
     (function step(t) { var p = Math.min(1, (t - t0) / 900); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
   }
 
-  /* ------------------------------------------------- hero mark: scale with its column */
-  var hv = $('.hv');
-  if (hv) {
-    var fit = function () { hv.style.setProperty('--hs', (hv.clientWidth / 496).toFixed(3)); };
-    fit();
-    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(hv); else on(window, 'resize', fit);
-  }
-
   /* ------------------------------------------------- tabs (teams) */
   $$('[data-tabs]').forEach(function (root) {
     var tabs = $$('[role="tab"]', root);

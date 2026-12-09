@@ -69,10 +69,6 @@ def logo(u, home=True):
     return f'<a class="logo" href="/" aria-label="OneIWS home">{inner}</a>' if home else f'<span class="logo">{inner}</span>'
 
 
-import hero as _hero  # noqa: E402
-HERO_UNDER, HERO_TOP, HERO_CSS = _hero.build()
-# V9 shows the mark without the leader lines to the v5 feed cards
-HERO_UNDER = re.sub(r'<g stroke="#2DD7D4" stroke-opacity=".5" stroke-width="1.25">.*?</g><circle class="h-lp1"[^>]*/><circle class="h-lp2"[^>]*/>', '', HERO_UNDER)
 
 
 def wave_svg():
@@ -97,11 +93,19 @@ def wave_svg():
 
 
 def hero_visual():
-    return ('<div class="hv" role="img" aria-label="The OneIWS mark at work: information from projects, finance and operations feeds One WS AI, and decisions land in the workspace.">'
+    """Figma 'Hero visual': the V9 mark (a picture exported from Figma, src/images.json 'hero-mark') with the parts
+    that move drawn on top: the comets on the ring, the thinking ring, the One WS AI orb, packets travelling in
+    along the spokes and out to the decision port, and pings on the endpoints and the port."""
+    orb = ('<span class="orb hm-orb" aria-hidden="true"><span class="ball"><span class="cl c1"></span><span class="cl c2"></span>'
+           '<span class="cl c3"></span><span class="cl c4"></span><span class="gloss"></span></span><span class="rim"></span></span>')
+    pk = ''.join(f'<i class="hm-pk p{k}" aria-hidden="true"></i>' for k in (1, 2, 3))
+    ping = ''.join(f'<i class="hm-ping e{k}" aria-hidden="true"></i>' for k in (1, 2, 3))
+    return ('<div class="hv" role="img" aria-label="The OneIWS mark: projects, finance and operations flow into One WS AI, and decisions flow out to your teams.">'
             + wave_svg() +
-            '<div class="hv-stage">' + HERO_UNDER +
-            '<span class="orb hero-orb" aria-hidden="true"><span class="ball"><span class="cl c1"></span><span class="cl c2"></span><span class="cl c3"></span><span class="cl c4"></span><span class="gloss"></span></span><span class="rim"></span></span>'
-            + HERO_TOP + '<span class="orb-label" aria-hidden="true">One WS AI</span></div></div>')
+            '<div class="hm">' + pic("hero-mark", "", "(max-width: 980px) 70vw, 32vw", "hm-img", eager=True)
+            + '<i class="hm-comet" aria-hidden="true"></i><i class="hm-comet c2" aria-hidden="true"></i>' + ping
+            + '<i class="hm-port" aria-hidden="true"></i>' + pk + '<i class="hm-out" aria-hidden="true"></i>'
+            + '<i class="hm-think" aria-hidden="true"></i>' + orb + '<span class="hm-label" aria-hidden="true">One WS AI</span></div></div>')
 
 
 # ------------------------------------------------------------------ pictures
@@ -336,7 +340,7 @@ for p in PAGES:
     write(p.get("out") or ((p["slug"] + "/") if p["slug"] else "") + "index.html", assemble(p))
 
 # ------------------------------------------------------------------ styles, scripts
-write("assets/css/site.css", read("site.css") + "\n/* hero motion, generated from the Figma keyframes by src/hero.py */\n" + HERO_CSS + "\n")
+write("assets/css/site.css", read("site.css"))
 write("assets/js/early.js", "document.documentElement.className+=' js';\n")
 write("assets/js/site.js", read("site.js"))
 TOUR_ICONS = ["layout-dashboard", "house", "kanban", "wallet", "wrench", "users", "message-square", "sparkles", "check", "circle-check", "plus", "lock", "send",
