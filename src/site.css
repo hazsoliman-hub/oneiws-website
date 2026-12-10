@@ -155,11 +155,6 @@ main:focus { outline: none; }
 .logo { display: inline-flex; align-items: center; gap: .6rem; }
 .logo .mark { width: 2.5rem; height: 2.5rem; }
 .wordmark { font: 800 1.5625rem/1 var(--f-logo); letter-spacing: -.01em; }
-/* the ring around the logo's endpoints takes the colour of the background behind the logo, like the inside of the O */
-.logo { --mark-ring: #0B1C22; }
-.logo .mk-ring { stroke: var(--mark-ring); }
-.pg-home .topbar:not(.stuck) .logo { --mark-ring: #233948; }
-.foot .logo, #menu .logo { --mark-ring: #07141A; }
 .wordmark .w1 { color: #12EEF6; }
 .wordmark .w2 { color: #BDF5FF; }
 
