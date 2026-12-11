@@ -1,11 +1,96 @@
 {
   "responseOverrides": {
     "404": {
-      "rewrite": "/404.html",
+      "rewrite": "/index.html",
       "statusCode": 404
     }
   },
   "routes": [
+    {
+      "route": "/about",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/about/*",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/book-a-demo",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/book-a-demo/*",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/business-value",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/business-value/*",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/editions",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/editions/*",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/one-ws-ai",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/one-ws-ai/*",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/platform",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/platform/*",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/product-tour",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/product-tour/*",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/security",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/security/*",
+      "redirect": "/",
+      "statusCode": 302
+    },
+    {
+      "route": "/404.html",
+      "redirect": "/",
+      "statusCode": 302
+    },
     {
       "route": "/assets/js/config.js",
       "headers": {

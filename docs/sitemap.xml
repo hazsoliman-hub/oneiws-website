@@ -1,19 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.oneiws.com/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/platform/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/platform/connected-ecosystem/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/platform/start-fresh/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/platform/decision-intelligence/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/one-ws-ai/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/one-ws-ai/capabilities/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/product-tour/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/business-value/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/editions/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/editions/tailoring/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/security/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/about/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/book-a-demo/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/privacy.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://www.oneiws.com/terms.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.oneiws.com/</loc></url>
+  <url><loc>https://www.oneiws.com/privacy.html</loc></url>
+  <url><loc>https://www.oneiws.com/terms.html</loc></url>
 </urlset>

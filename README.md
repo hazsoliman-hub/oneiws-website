@@ -6,6 +6,12 @@ Pages: `/` (home); `/platform/` with `connected-ecosystem/`, `start-fresh/` and 
 
 The design is the Figma prototype "OneIWS Website V9" (modelled on core42.ai, with the Mist palette).
 
+## Temporary pre-launch mode
+
+Production currently serves the branded pre-launch page. The complete website source and all product pages are retained. The temporary page uses the existing V9 logo, animated hero mark, and brand fonts. Marketing page URLs redirect to the pre-launch page; the existing API, visitor administration, and legal pages are retained. The repository is public, so this is not an access-control or confidentiality boundary.
+
+To restore the full website, delete `src/prelaunch.enabled`, run `python3 src/build.py`, and commit the resulting `docs/` changes to main. The existing Azure workflow deploys them. Do not change DNS, email or the separate demo environment.
+
 ## Screen sizes
 
 The pages are ordinary scrolling pages that reflow from small phones (320 px) to large monitors. Type and spacing scale with the window, and on screens wider than 1200 px the whole layout grows a little with the width, so a 2560 px monitor shows the same composition as a laptop, only larger. Grids drop to two columns and then one; the team tabs, the area list of the product tour and the card rows become horizontal swipes on phones; the Explore panels stack. Motion stops for visitors who ask their system for reduced motion.

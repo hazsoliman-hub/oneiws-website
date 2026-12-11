@@ -368,4 +368,20 @@ SWA_CONFIG = {
     "mimeTypes": {".webmanifest": "application/manifest+json"},
 }
 write("staticwebapp.config.json", json.dumps(SWA_CONFIG, indent=2) + "\n")
+
+# Temporary public pre-launch mode. Remove src/prelaunch.enabled and rebuild
+# to restore the complete website. Product source pages and assets are preserved.
+if os.path.isfile(os.path.join(HERE, "prelaunch.enabled")):
+    write("index.html", fill(read("pages", "prelaunch.html"), PAGES[0]))
+    roots = sorted({p["slug"].split("/")[0] for p in PAGES if p["slug"] and not p.get("out")})
+    redirects = [{"route": path, "redirect": "/", "statusCode": 302}
+                 for root in roots for path in ("/" + root, "/" + root + "/*")]
+    redirects.append({"route": "/404.html", "redirect": "/", "statusCode": 302})
+    SWA_CONFIG["routes"] = redirects + SWA_CONFIG["routes"]
+    SWA_CONFIG["responseOverrides"]["404"] = {"rewrite": "/index.html", "statusCode": 404}
+    write("staticwebapp.config.json", json.dumps(SWA_CONFIG, indent=2) + "\n")
+    prelaunch_urls = [SITE + "/", SITE + "/privacy.html", SITE + "/terms.html"]
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"  <url><loc>{u}</loc></url>\n" for u in prelaunch_urls) + "</urlset>\n")
+
 print("built", VERSION, "·", len(PAGES), "pages ·", len(_icons), "icons" + (" · pictures still missing: " + ", ".join(sorted(MISSING)) if MISSING else ""))

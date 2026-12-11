@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OneIWS · One connected workspace · Coming soon</title>
+<meta name="description" content="OneIWS is a technology startup building an AI-powered intelligent workspace. Our official website is under construction. Connect with us for an early preview.">
+<meta name="theme-color" content="#07141A">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://www.oneiws.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OneIWS">
+<meta property="og:title" content="OneIWS · One connected workspace · Coming soon">
+<meta property="og:description" content="Building a more intelligent way to work. Our official website is under construction.">
+<meta property="og:url" content="https://www.oneiws.com/">
+<meta property="og:image" content="https://www.oneiws.com/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/site.css?v={{version}}">
+<link rel="stylesheet" href="/assets/css/home.css?v={{version}}">
+<style>
+body.pl-page { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; color:#fff; background:#07141A; background:radial-gradient(ellipse at 78% 41%,#153943 0%,#0B202A 37%,#07141A 76%); }
+.pl-wrap { width:min(calc(100% - 2 * clamp(1.25rem,5vw,5rem)),80rem); margin-inline:auto; }
+.pl-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-block:clamp(1.5rem,3.4vw,3rem); }
+.pl-header .logo { gap:.7rem; }
+.pl-header .logo .mark { width:3rem;height:3rem; }
+.pl-header .wordmark { font-size:clamp(1.6rem,2.5vw,2.1rem); }
+.pl-header-note { font:500 .72rem/1.5 var(--f-ui); letter-spacing:.14em; text-transform:uppercase; color:#a7bac0;text-align:right; }
+.pl-main { flex:1; display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:clamp(1rem,4vw,4rem);align-items:center; padding-block:clamp(1.4rem,5vw,5rem); }
+.pl-copy { position:relative; z-index:1; }
+.pl-status { display:inline-flex;align-items:center;gap:.65rem; color:#bdf5ff; font:600 .72rem/1.5 var(--f-ui); letter-spacing:.1em;text-transform:uppercase; }
+.pl-status-dot { width:.5rem;height:.5rem;border-radius:50%;background:#12eef6;box-shadow:0 0 14px rgba(18,238,246,.65); flex:none; }
+.pl-title { font:300 clamp(2.8rem,5.3vw,5.1rem)/1.03 var(--f-h); letter-spacing:-.045em;margin:1.35rem 0;max-width:13ch; }
+.pl-title strong { display:block;font-weight:700;color:#2ee0cf; }
+.pl-desc { max-width:35rem;font-size:clamp(1.03rem,1.65vw,1.27rem);line-height:1.6;color:#c1d6db; }
+.pl-note { max-width:33rem;margin-top:1.4rem;font-size:1rem;color:#e1ecee; }
+.pl-contact { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.25rem; margin-top:1.75rem; }
+.pl-email { color:#bdf5ff;font-size:.92rem; overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:4px; }
+.pl-contact .btn { min-height:3.2rem;white-space:normal; }
+.pl-visual { position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center; }
+.pl-art { width:100%;max-width:39rem; }
+.pl-art .hv { width:100%;max-width:none;margin:0; }
+.pl-pause { position:absolute;bottom:0;right:0;z-index:2;accent-color:#12eef6; width:1rem;height:1rem;margin:0;transform:translateY(-.15rem); }
+.pl-pause-label { position:absolute;right:1.5rem;bottom:0;z-index:2;color:#a7bac0;font-size:.78rem;cursor:pointer; }
+.pl-pause:checked ~ .pl-art .hv, .pl-pause:checked ~ .pl-art .hv * { animation-play-state:paused !important; }
+.pl-footer { display:flex; flex-wrap:wrap; align-items:center;justify-content:space-between;gap:.75rem 1.25rem;border-top:1px solid rgba(189,245,255,.14);padding-block:1.15rem 1.5rem;color:#a7bac0;font-size:.8rem; }
+.pl-footer-links { display:flex;gap:1.2rem;flex-wrap:wrap; }
+.pl-footer a:hover,.pl-email:hover { color:#fff; }
+.pl-page :focus-visible { outline-color:#12eef6; }
+@media(max-width:780px) {
+  .pl-header { padding-block:1.4rem; }
+  .pl-header-note { font-size:.65rem;max-width:12ch; }
+  .pl-main { grid-template-columns:1fr; gap:.5rem;padding-block:1.3rem 1rem; }
+  .pl-title { font-size:clamp(2.65rem,10vw,4rem);margin:1rem 0; }
+  .pl-note { margin-top:1rem; }
+  .pl-contact { margin-top:1.25rem; }
+  .pl-art { max-width:30rem; }
+  .pl-footer { padding-block:1rem; }
+}
+@media(max-width:380px) { .pl-header .logo .mark{width:2.4rem;height:2.4rem;} .pl-header-note { letter-spacing:.08em; } }
+@media(prefers-reduced-motion:reduce) { .pl-pause,.pl-pause-label { display:none; } .pl-art .hv,.pl-art .hv * { animation-play-state:paused !important; } }
+</style>
+</head>
+<body class="pl-page">
+<header class="pl-header pl-wrap">
+  {{logo}}
+  <span class="pl-header-note">Built around intelligence</span>
+</header>
+<main class="pl-main pl-wrap" id="main">
+  <section class="pl-copy" aria-labelledby="pl-title">
+    <p class="pl-status"><span class="pl-status-dot" aria-hidden="true"></span>Coming soon &middot; Pre-launch</p>
+    <h1 class="pl-title" id="pl-title">One connected <strong>workspace.</strong></h1>
+    <p class="pl-desc">We are building an intelligent digital workspace that connects people, processes, systems and data &mdash; with AI at its core.</p>
+    <p class="pl-note">OneIWS is an emerging technology startup. Our official website is under construction. Let&rsquo;s connect and explore what&rsquo;s next.</p>
+    <div class="pl-contact">
+      <a class="btn btn-cyan btn-lg" href="mailto:{{sales}}?subject=OneIWS%20-%20Early%20preview">Request an early preview <span aria-hidden="true">&nearr;</span></a>
+      <a class="pl-email" href="mailto:{{sales}}">{{sales}}</a>
+    </div>
+  </section>
+  <div class="pl-visual">
+    <input class="pl-pause" id="pl-pause" type="checkbox">
+    <label class="pl-pause-label" for="pl-pause">Pause animation</label>
+    <div class="pl-art">{{hero}}</div>
+  </div>
+</main>
+<footer class="pl-footer pl-wrap">
+  <span>&copy; {{year}} OneIWS. All rights reserved.</span>
+  <div class="pl-footer-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+</footer>
+</body>
+</html>
