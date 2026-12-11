@@ -61,6 +61,14 @@ body.pl-page { min-height:100vh; min-height:100svh; display:flex; flex-direction
 }
 @media(max-width:380px) { .pl-header .logo .mark{width:2.4rem;height:2.4rem;} .pl-header-note { letter-spacing:.08em; } }
 @media(prefers-reduced-motion:reduce) { .pl-pause,.pl-pause-label { display:none; } .pl-art .hv,.pl-art .hv * { animation-play-state:paused !important; } }
+/* Branded loading-style entrance: one pass; content remains available immediately. */
+.pl-header .logo { position:relative; --pl-mark-size:3rem; }
+.pl-header .logo::before { content:"";position:absolute;left:calc(var(--pl-mark-size) / 2 - (var(--pl-mark-size) + .45rem) / 2);top:50%;width:calc(var(--pl-mark-size) + .45rem);height:calc(var(--pl-mark-size) + .45rem);border:1px solid rgba(18,238,246,.14);border-top-color:#12eef6;border-right-color:#2ee0cf;border-radius:50%;pointer-events:none;opacity:0;animation:pl-mark-ring 1.4s ease-out both; }
+.pl-header .logo .mark { animation:pl-mark-arrive 1.4s ease-out both; }
+@keyframes pl-mark-ring { 0% { transform:translateY(-50%) rotate(-90deg);opacity:0; } 18% { opacity:1; } 72% { opacity:.85; } 100% { transform:translateY(-50%) rotate(270deg);opacity:0; } }
+@keyframes pl-mark-arrive { 0%,100% { transform:scale(1);filter:none; } 38% { transform:scale(.91);filter:drop-shadow(0 0 .45rem rgba(18,238,246,.5)); } 72% { transform:scale(1.04);filter:drop-shadow(0 0 .2rem rgba(18,238,246,.25)); } }
+@media(max-width:380px) { .pl-header .logo { --pl-mark-size:2.4rem; } }
+@media(prefers-reduced-motion:reduce) { .pl-header .logo::before,.pl-header .logo .mark { animation:none !important; } }
 </style>
 </head>
 <body class="pl-page">
