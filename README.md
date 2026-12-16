@@ -2,7 +2,7 @@
 
 The OneIWS website. Azure Static Web Apps serves the `docs/` folder.
 
-Pages: `/` (home); `/platform/` with `connected-ecosystem/`, `start-fresh/` and `decision-intelligence/`; `/one-ws-ai/` with `capabilities/`; `/product-tour/`; `/business-value/`; `/editions/` with `tailoring/`; `/security/`; `/about/`; `/book-a-demo/`; plus `/privacy.html`, `/terms.html` and the 404 page.
+Pages: `/` (home); `/platform/` with `connected-ecosystem/`, `start-fresh/` and `decision-intelligence/`; `/one-ws-ai/` with `capabilities/` and `ai-agents-team/`; `/product-tour/`; `/business-value/`; `/editions/` with `tailoring/`; `/security/`; `/about/`; `/book-a-demo/`; plus `/privacy.html`, `/terms.html` and the 404 page.
 
 The design is the Figma prototype "OneIWS Website V9" (modelled on core42.ai, with the Mist palette).
 
