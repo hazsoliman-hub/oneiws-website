@@ -69,7 +69,6 @@
   },
   "mimeTypes": {
     ".webmanifest": "application/manifest+json",
-    ".mp4": "video/mp4",
-    ".webm": "video/webm"
+    ".mp4": "video/mp4"
   }
 }

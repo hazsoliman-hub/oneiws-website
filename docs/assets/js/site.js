@@ -153,66 +153,36 @@
 
   /* ------------------------------------------------- the public film on the home page
      Plays inside its own card, for everyone. The product demo video stays behind registration (openVideo).
-     A check every second keeps it going: if the browser's sound or picture gets stuck, the film carries on
-     from the same moment with the silent copy; if the connection drops, it asks for the file again. */
+     While it plays, html.film-on pauses the page's moving effects: the hero runs over a hundred at once and
+     they starve the film of graphics time (it froze every few seconds in Chrome on a fast PC). */
   $$('[data-film]').forEach(function (card) {
-    var btn = $('[data-film-play]', card), note = $('[data-film-note]', card), film = null, tag = null;
-    var MAIN = card.getAttribute('data-film'), SILENT = card.getAttribute('data-film-silent');
-    var clock = 0, pos = 0, last = 0, frames = 0, idle = 0, frozen = 0, tries = 0, begun = false, silent = false;
+    var btn = $('[data-film-play]', card), note = $('[data-film-note]', card), film = null, timer = 0, tries = 0, pos = 0;
     if (!btn) return;
-    function fresh() { idle = 0; frozen = 0; begun = false; last = -1; frames = -1; }
     function reset(text, from) {
       if (!film) return;
       var v = film, had = d.activeElement === v;
-      clearInterval(clock); film = null; tries = 0; pos = from;
+      clearTimeout(timer); film = null; tries = 0; pos = from;
+      html.classList.remove('film-on');
       if (d.fullscreenElement === v && d.exitFullscreen) d.exitFullscreen().catch(function () {});
       else if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen();
       v.removeAttribute('src'); v.load(); v.remove();
-      if (tag) { tag.remove(); tag = null; }
       card.classList.remove('playing');
       if (note) note.textContent = text;
       if (had) btn.focus({ preventScroll: true });
     }
-    function load() {
-      fresh();
-      if (silent) film.muted = true;
-      film.src = silent && SILENT && film.canPlayType('video/webm; codecs="vp9"') ? SILENT : MAIN;
-      film.load();
+    function start() {
       var p = film.play();
       if (p && p.catch) p.catch(function () { /* the controls stay on screen, so the visitor can press play */ });
     }
-    function goSilent() {
-      silent = true;
-      tag = d.createElement('p');
-      tag.className = 'mf-tag'; tag.setAttribute('role', 'status'); tag.textContent = 'Playing without sound';
-      card.appendChild(tag);
-      load();
-    }
+    // The connection dropped or went quiet: ask for the film again and carry on from the same moment.
     function reconnect() {
+      if (!film) return;
       if (tries >= 3) { reset('The connection was lost. Press play to continue.', pos); return; }
-      tries++; load();
+      tries++;
+      film.src = card.getAttribute('data-film');
+      film.load(); start(); watch();
     }
-    function onScreen(v) {
-      var r = v.getBoundingClientRect();
-      return d.fullscreenElement === v || (r.bottom > 80 && r.top < window.innerHeight - 80);
-    }
-    function check() {
-      var v = film;
-      if (!v) return;
-      if (v.paused || v.seeking && idle < 8 || d.hidden) { if (v.seeking && !v.paused) idle++; else { idle = 0; frozen = 0; } last = v.currentTime; frames = -1; return; }
-      var t = v.currentTime, q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality().totalVideoFrames : -1;
-      if (t === last || !v.readyState) {
-        idle++; frozen = 0;
-        if (!silent && (begun ? idle >= 3 && v.readyState > 2 : idle >= 8)) { goSilent(); return; }
-        if (idle >= 10) { reconnect(); return; }
-      } else {
-        idle = 0;
-        if (last >= 0) { begun = true; tries = 0; pos = t; }
-        frozen = q >= 0 && q === frames && onScreen(v) ? frozen + 1 : 0;
-        if (!silent && frozen >= 3) { goSilent(); return; }
-      }
-      last = t; frames = q;
-    }
+    function watch() { clearTimeout(timer); timer = setTimeout(function () { if (film && !film.paused) reconnect(); }, 10000); }
     on(btn, 'click', function () {
       if (film) return;
       var v = film = d.createElement('video');
@@ -222,14 +192,19 @@
       v.setAttribute('aria-label', 'OneIWS in 90 seconds');
       function mine(fn) { return function () { if (film === v) fn(); }; }
       on(v, 'loadedmetadata', mine(function () { if (pos > 0 && pos < v.duration - 1) v.currentTime = pos; }));
+      on(v, 'timeupdate', mine(function () { if (v.readyState > 2 && !v.seeking && v.currentTime > 0) { pos = v.currentTime; if (!v.paused) { tries = 0; clearTimeout(timer); } } }));
       on(v, 'seeking', mine(function () { if (v.readyState > 0) pos = v.currentTime; }));
+      on(v, 'waiting', mine(watch));
+      on(v, 'play', mine(function () { html.classList.add('film-on'); }));
+      on(v, 'pause', mine(function () { clearTimeout(timer); html.classList.remove('film-on'); }));
       on(v, 'ended', mine(function () { reset('Watch again', 0); }));
-      on(v, 'error', mine(function () { setTimeout(mine(function () { if (!v.error) return; if (silent) reconnect(); else if (v.error.code === 2) reconnect(); else goSilent(); }), 1000); }));
+      on(v, 'error', mine(function () { clearTimeout(timer); timer = setTimeout(reconnect, 1500); }));
+      v.src = card.getAttribute('data-film');
       card.appendChild(v);
       card.classList.add('playing');
+      html.classList.add('film-on');
       v.focus({ preventScroll: true });
-      if (silent) { silent = false; goSilent(); } else load();
-      clearInterval(clock); clock = setInterval(check, 1000);
+      start(); watch();
     });
   });
 

@@ -372,7 +372,7 @@ SWA_CONFIG = {
         "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
         "Strict-Transport-Security": "max-age=31536000",
     },
-    "mimeTypes": {".webmanifest": "application/manifest+json", ".mp4": "video/mp4", ".webm": "video/webm"},
+    "mimeTypes": {".webmanifest": "application/manifest+json", ".mp4": "video/mp4"},
 }
 write("staticwebapp.config.json", json.dumps(SWA_CONFIG, indent=2) + "\n")
 print("built", VERSION, "·", len(PAGES), "pages ·", len(_icons), "icons" + (" · pictures still missing: " + ", ".join(sorted(MISSING)) if MISSING else ""))
