@@ -63,6 +63,7 @@
     "Strict-Transport-Security": "max-age=31536000"
   },
   "mimeTypes": {
-    ".webmanifest": "application/manifest+json"
+    ".webmanifest": "application/manifest+json",
+    ".mp4": "video/mp4"
   }
 }
