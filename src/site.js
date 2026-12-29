@@ -151,6 +151,39 @@
   });
   if (demoSection && location.hash === '#demo') setTimeout(function () { demoSection.scrollIntoView({ block: 'start' }); }, 50);
 
+  /* ------------------------------------------------- the public film on the home page
+     Plays inside its own card, for everyone. The product demo video stays behind registration (openVideo). */
+  $$('[data-film]').forEach(function (card) {
+    var btn = $('[data-film-play]', card), note = $('[data-film-note]', card), film = null;
+    if (!btn) return;
+    function reset(text) {
+      if (!film) return;
+      var had = film.contains(d.activeElement) || d.activeElement === film;
+      if (d.fullscreenElement === film && d.exitFullscreen) d.exitFullscreen().catch(function () {});
+      else if (film.webkitDisplayingFullscreen && film.webkitExitFullscreen) film.webkitExitFullscreen();
+      film.remove(); film = null;
+      card.classList.remove('playing');
+      if (note) note.textContent = text;
+      if (had) btn.focus({ preventScroll: true });
+    }
+    on(btn, 'click', function () {
+      if (film) return;
+      film = d.createElement('video');
+      film.className = 'mf-film';
+      film.controls = true;
+      film.setAttribute('playsinline', '');
+      film.setAttribute('aria-label', 'OneIWS in 90 seconds');
+      on(film, 'ended', function () { reset('Watch again'); });
+      on(film, 'error', function () { reset("The film couldn't load. Please try again."); });
+      film.src = card.getAttribute('data-film');
+      card.appendChild(film);
+      card.classList.add('playing');
+      film.focus({ preventScroll: true });
+      var p = film.play();
+      if (p && p.catch) p.catch(function () { /* the controls stay on screen, so the visitor can press play */ });
+    });
+  });
+
   /* ------------------------------------------------- reveal on scroll, numbers that count up */
   var rv = $$('[data-rv]');
   if ('IntersectionObserver' in window && !reduce) {

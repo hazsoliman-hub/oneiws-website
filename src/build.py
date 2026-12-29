@@ -359,6 +359,7 @@ SWA_CONFIG = {
         {"route": "/assets/css/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/assets/js/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/assets/img/*", "headers": {"Cache-Control": "public, max-age=604800"}},
+        {"route": "/assets/video/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/visitors/*", "headers": {"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer"}},
     ],
     "platform": {"apiRuntime": "node:22"},

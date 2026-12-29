@@ -49,6 +49,7 @@ Python 3 only. Check the result through a local web server, for example `cd docs
 - Keep capability statuses current (Available, In pilot, Planned, Coming soon) and update the "Statuses as of" date when they change.
 - Use sample data only.
 - **Never commit product screenshots or the demo video to this repository.** The repository and the website are public. Product screens are shown only to verified visitors, through short-lived links from the verification service.
+- The one public film is `docs/assets/video/why-oneiws-v2.mp4`, the "OneIWS in 90 seconds" card on the home page. It plays without registration. To replace it, add the new file under a new name (browsers keep the old one for a week), update `data-film` in `src/pages/home.html`, delete the old file and rebuild.
 
 ## Product tour access and the visitor report
 
