@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="96" viewBox="0 0 318 96" fill="none" overflow="visible">
+<style>text{font-family:Arimo,Arial,Helvetica,sans-serif;font-size:11px}.b{font-weight:700}</style>
+<defs><filter id="glow" x="-150%" y="-150%" width="400%" height="400%"><feDropShadow stdDeviation="4" flood-color="#DE9E40" flood-opacity=".7"/></filter></defs>
+<path d="M3 49.2C11.42 48.8 36.67 47.5 53.5 46.8C70.33 46.1 87.17 45.8 104 45C120.83 44.2 137.67 42.8 154.5 42C171.33 41.2 188.17 41.2 205 40.2C221.83 39.2 238.67 36.9 255.5 36C272.33 35.1 297.58 35 306 34.8V78H3Z" fill="#5EE0C4"/>
+<path d="M3 49.2C11.42 48.8 36.67 47.5 53.5 46.8C70.33 46.1 87.17 45.8 104 45C120.83 44.2 137.67 42.8 154.5 42C171.33 41.2 188.17 41.2 205 40.2C221.83 39.2 238.67 36.9 255.5 36C272.33 35.1 297.58 35 306 34.8" stroke="#5EE0C4" stroke-width="3" stroke-linecap="round"/>
+<line x1="0" y1="26.4" x2="318" y2="26.4" stroke="#96B4BF" stroke-width="1.2" stroke-dasharray="4 3" stroke-dashoffset="2"/>
+<text class="b" x="238" y="21.81" fill="#C4D8DF">Target 85%</text>
+<circle cx="306" cy="34.8" r="8.6" stroke="#FAC266" stroke-width="2" opacity=".55"/>
+<circle cx="306" cy="34.8" r="5.4" fill="#FAC266" filter="url(#glow)"/>
+<circle cx="306" cy="34.8" r="1.8" fill="#fff"/>
+<text x="0" y="91.81" fill="#96B4BF">Oct</text><text x="94" y="91.81" fill="#96B4BF">Nov</text><text x="245.5" y="91.81" fill="#96B4BF">Dec</text>
+</svg>

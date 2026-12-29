@@ -12,7 +12,7 @@ The pages are ordinary scrolling pages that reflow from small phones (320 px) to
 
 ## Pictures
 
-The V9 pictures (Canva art from the Figma file) are in `docs/assets/img/v9/` as WebP at two widths each, listed in `src/images.json`. To replace them, export each picture as PNG strips named `<name>-00.png`, `<name>-01.png`, ... into a folder and run `python3 src/images.py <folder>` (needs Pillow), then rebuild. A missing picture is drawn as a dark stand-in, so the site never links a missing file. The Inside OneIWS cards, the Start fresh areas card and the Decision intelligence stages reuse pictures from `docs/assets/img/v5/`.
+The V9 pictures (Canva art from the Figma file) are in `docs/assets/img/v9/` as WebP at two widths each, listed in `src/images.json`. To replace them, export each picture as PNG strips named `<name>-00.png`, `<name>-01.png`, ... into a folder and run `python3 src/images.py <folder>` (needs Pillow), then rebuild. A missing picture is drawn as a dark stand-in, so the site never links a missing file. The Inside OneIWS cards, the Start fresh areas card and the Decision intelligence stages reuse pictures from `docs/assets/img/v5/`. The phone on the home page (Mobile companion) is a drawing in `docs/assets/img/mobile/`: the app's Home screen redrawn from the Figma design with a sample name and sample figures, not a screenshot; its two charts are separate files so the page can keep their tilt.
 
 ## Product tour
 

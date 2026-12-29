@@ -146,7 +146,7 @@ PAGES = [
          next=("Next in Platform", "04 · Decision intelligence", "/platform/decision-intelligence/")),
     dict(slug="platform/decision-intelligence", file="platform-di", title="Decision intelligence · Platform · OneIWS", img="card-platform", group="/platform/", tab=3,
          crumb="Platform", sub="04 · Decision intelligence", h1=("Decision intelligence.", "A core pillar, not another module."),
-         intro="Decision intelligence runs through the whole product, from simplifying everyday work to learning from measured outcomes. The first three stages are in the workspace today. The next four arrive as your workspace matures.",
+         intro="Decision intelligence runs through the whole product, from simplifying everyday work to learning from measured outcomes. The first three stages work from day one; the next four work through your AI team and sharpen as your data grows.",
          desc="Decision intelligence runs through the whole product: seven stages, from simplifying everyday work to learning from measured outcomes.",
          next=("Next in OneIWS", "One WS AI · Beyond conversation", "/one-ws-ai/")),
     dict(slug="one-ws-ai", file="ai-meet", title="Meet One WS AI · OneIWS", img="card-ai", group="/one-ws-ai/", tab=0,

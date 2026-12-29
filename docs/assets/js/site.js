@@ -353,6 +353,116 @@
     }
   });
 
+  /* ------------------------------------------------- Platform › The challenge: the story in four steps
+     Eight scenes in 40 seconds (a to d: the challenge, e: connected ecosystem, f: start fresh, g and h: decision
+     intelligence). The page's CSS shows whatever carries the scene's letter in data-in; this draws the lines from
+     the same positions the CSS uses. It pauses while the pointer or keyboard focus is on it, when it is off screen
+     and on request; with reduced motion each step shows one still picture instead. */
+  $$('[data-cs]').forEach(function (cs) {
+    var SC = [['a', 5], ['b', 4], ['c', 4], ['d', 3.5], ['e', 7], ['f', 7], ['g', 5.5], ['h', 4]];
+    var CH = [0, 0, 0, 0, 1, 2, 3, 3], START = [], TOTAL = 0;
+    SC.forEach(function (s) { START.push(TOTAL); TOTAL += s[1]; });
+    var CH_START = [0, 16.5, 23.5, 30.5], CH_LEN = [16.5, 7, 7, 9.5], STILL = ['c', 'e', 'f', 'h'];
+    var btns = $$('.cs-ch', cs), play = $('.cs-play', cs), stage = $('.cs-stage', cs), diag = $('.cs-diag', cs), svg = $('.cs-svg', cs);
+    var NS = 'http://www.w3.org/2000/svg';
+    var t = 0, scene = '', last = 0, raf = 0, user = false, hold = false, seen = false;
+
+    function idx(s) { for (var i = 0; i < SC.length; i++) if (SC[i][0] === s) return i; return 0; }
+    function sceneAt(x) { for (var i = SC.length - 1; i >= 0; i--) if (x >= START[i]) return SC[i][0]; return 'a'; }
+    function setScene(s) {
+      if (s === scene) return;
+      scene = s; cs.setAttribute('data-scene', s);
+      $$('[data-in]', cs).forEach(function (el) {
+        var shown = (' ' + el.getAttribute('data-in') + ' ').indexOf(' ' + s + ' ') > -1;
+        if (el.classList.contains('cs-cap') || el.classList.contains('cs-pill')) el.setAttribute('aria-hidden', String(!shown));
+        if (el.tagName === 'A') { el.setAttribute('aria-hidden', String(!shown)); if (shown) el.removeAttribute('tabindex'); else el.setAttribute('tabindex', '-1'); }
+      });
+    }
+    function paint() {
+      var c = CH[idx(scene)];
+      btns.forEach(function (b, k) {
+        var p = reduce ? (k === c ? 1 : 0) : k < c ? 1 : k > c ? 0 : Math.max(0, Math.min(1, (t - CH_START[k]) / CH_LEN[k]));
+        b.style.setProperty('--p', p.toFixed(3));
+        b.setAttribute('aria-pressed', String(k === c));
+      });
+    }
+    function running() { return !reduce && seen && !user && !hold && !d.hidden; }
+    function tick(now) {
+      raf = 0;
+      if (!running()) { last = 0; return; }
+      if (last) t += Math.min(.1, (now - last) / 1000);
+      last = now;
+      if (t >= TOTAL) t = 0;
+      setScene(sceneAt(t)); paint();
+      raf = requestAnimationFrame(tick);
+    }
+    function go() { if (!raf && running()) { last = 0; raf = requestAnimationFrame(tick); } }
+
+    btns.forEach(function (b, k) {
+      on(b, 'click', function () {
+        t = CH_START[k];
+        setScene(reduce ? STILL[k] : sceneAt(t)); paint(); go();
+      });
+    });
+    on(play, 'click', function () {
+      user = !user;
+      cs.classList.toggle('paused', user);
+      play.setAttribute('aria-label', user ? 'Play the story' : 'Pause the story');
+      go();
+    });
+    on(stage, 'pointerenter', function (e) { if (e.pointerType === 'mouse') hold = true; });
+    on(stage, 'pointerleave', function () { hold = false; go(); });
+    on(cs, 'focusin', function (e) { try { if (e.target.matches(':focus-visible')) hold = true; } catch (x) { /* older browsers: keep playing */ } });
+    on(cs, 'focusout', function (e) { if (!cs.contains(e.relatedTarget)) { hold = false; go(); } });
+    on(d, 'visibilitychange', go);
+
+    /* lines, in pixels of the diagram, from the CSS positions */
+    function narrow() { return cs.clientWidth < 56 * parseFloat(getComputedStyle(html).fontSize); }
+    function v(el, name) { return parseFloat(getComputedStyle(el).getPropertyValue(name)); }
+    function at(el, W, H, kx, ky) { return [v(el, kx) * W / 100, v(el, ky) * H / 100]; }
+    function line(g, a, b, cls) {
+      var l = d.createElementNS(NS, 'line');
+      l.setAttribute('x1', a[0].toFixed(1)); l.setAttribute('y1', a[1].toFixed(1)); l.setAttribute('x2', b[0].toFixed(1)); l.setAttribute('y2', b[1].toFixed(1));
+      l.setAttribute('class', cls); g.appendChild(l); return l;
+    }
+    function flow(g, a, b) { line(g, a, b, 'ln'); line(g, a, b, 'pk'); }
+    function draw() {
+      var W = diag.clientWidth, H = diag.clientHeight, n = narrow();
+      if (!W || !H) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var X = n ? '--mx' : '--x', Y = n ? '--my' : '--y';
+      var orb = $('.cs-orb', diag), team = $('.cs-team', diag), rec = $('.cs-rec', diag);
+      var sys = $$('.cs-sys', diag).map(function (el) { return at(el, W, H, X, Y); });
+      var o = at(orb, W, H, X, Y), o4 = at(orb, W, H, X, n ? '--my4' : '--y'), r = orb.offsetWidth / 2;
+      var mesh = $('.cs-mesh', svg), spokes = $('.cs-spokes', svg), ins = $('.cs-ins', svg), out = $('.cs-out', svg);
+      [mesh, spokes, ins, out].forEach(function (g) { while (g.firstChild) g.removeChild(g.firstChild); });
+      var k = 0;
+      for (var i = 0; i < sys.length; i++) for (var j = i + 1; j < sys.length; j++) {
+        var l = line(mesh, sys[i], sys[j], 'm');
+        l.style.setProperty('--l', Math.hypot(sys[j][0] - sys[i][0], sys[j][1] - sys[i][1]).toFixed(1));
+        l.style.setProperty('--dl', (k++ * .05).toFixed(2) + 's');
+      }
+      $('.cs-flat', svg).setAttribute('d', 'M0 ' + o[1].toFixed(1) + 'H' + W);
+      var beat = $('.cs-beat', svg), y = o[1];
+      function spike(x) { return 'H' + (x).toFixed(1) + 'l' + (.25 * r).toFixed(1) + ' ' + (-.9 * r).toFixed(1) + 'l' + (.3 * r).toFixed(1) + ' ' + (1.6 * r).toFixed(1) + 'l' + (.25 * r).toFixed(1) + ' ' + (-.7 * r).toFixed(1); }
+      beat.setAttribute('d', 'M0 ' + y.toFixed(1) + spike(o[0] - 3.4 * r) + 'H' + o[0].toFixed(1) + spike(o[0] + 2.6 * r) + 'H' + W);
+      beat.style.setProperty('--l', beat.getTotalLength ? beat.getTotalLength().toFixed(1) : W * 1.2);
+      sys.forEach(function (p) { flow(spokes, p, o); });
+      $$('.cs-area', diag).forEach(function (el) { flow(ins, at(el, W, H, n ? '--mx4' : '--x4', n ? '--my4' : '--y4'), o4); });
+      var rl = rec.offsetLeft, rt = rec.offsetTop, rw = rec.offsetWidth, rh = rec.offsetHeight;
+      flow(ins, o4, n ? [rl + rw / 2, rt] : [rl, rt + rh * .4]);
+      flow(out, n ? [rl + rw / 2, rt + rh] : o4, at(team, W, H, X, Y));
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(function () { draw(); }).observe(diag);
+    draw();
+
+    if (reduce) { if (play) play.hidden = true; setScene(STILL[0]); paint(); return; }
+    setScene('a'); paint();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (x) { seen = x.isIntersecting; go(); }); }, { threshold: .35 }).observe(cs);
+    } else { seen = true; go(); }
+  });
+
   /* ------------------------------------------------- implementation journey: steps light up in turn */
   $$('.jr-list').forEach(function (l) {
     var li = $$('li', l), k = 0;

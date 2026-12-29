@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="104" viewBox="0 0 318 104" fill="none" overflow="visible">
+<style>text{font-family:Arimo,Arial,Helvetica,sans-serif;font-size:11px}.b{font-weight:700}</style>
+<line x1="30" y1="21.4" x2="318" y2="21.4" stroke="#96B4BF" stroke-width="1.2" stroke-dasharray="4 3" stroke-dashoffset="2"/>
+<text class="b" x="0" y="25.81" fill="#C4D8DF">≤ 6</text>
+<rect x="30.00" y="77" width="32.57" height="11" rx="5.5" fill="#fff" fill-opacity=".12"/>
+<text class="b" x="46.28" y="71.81" fill="#96B4BF" text-anchor="middle">1</text>
+<text x="46.28" y="100.81" fill="#96B4BF" text-anchor="middle">Mon</text>
+<rect x="72.57" y="66" width="32.57" height="22" rx="6" fill="#fff" fill-opacity=".12"/>
+<text class="b" x="88.86" y="60.81" fill="#96B4BF" text-anchor="middle">2</text>
+<text x="88.86" y="100.81" fill="#96B4BF" text-anchor="middle">Tue</text>
+<rect x="115.14" y="66" width="32.57" height="22" rx="6" fill="#fff" fill-opacity=".12"/>
+<text class="b" x="131.43" y="60.81" fill="#96B4BF" text-anchor="middle">2</text>
+<text x="131.43" y="100.81" fill="#96B4BF" text-anchor="middle">Wed</text>
+<rect x="157.71" y="44" width="32.57" height="44" rx="6" fill="#fff" fill-opacity=".12"/>
+<text class="b" x="174.00" y="38.81" fill="#96B4BF" text-anchor="middle">4</text>
+<text x="174.00" y="100.81" fill="#96B4BF" text-anchor="middle">Thu</text>
+<rect x="200.28" y="55" width="32.57" height="33" rx="6" fill="#fff" fill-opacity=".12"/>
+<text class="b" x="216.57" y="49.81" fill="#96B4BF" text-anchor="middle">3</text>
+<text x="216.57" y="100.81" fill="#96B4BF" text-anchor="middle">Fri</text>
+<rect x="242.85" y="66" width="32.57" height="22" rx="6" fill="#fff" fill-opacity=".12"/>
+<text class="b" x="259.14" y="60.81" fill="#96B4BF" text-anchor="middle">2</text>
+<text x="259.14" y="100.81" fill="#96B4BF" text-anchor="middle">Sat</text>
+<rect x="285.43" y="55" width="32.57" height="33" rx="6" fill="#5EE0C4"/>
+<text class="b" x="301.71" y="49.81" fill="#5EE0C4" text-anchor="middle">3</text>
+<text x="301.71" y="100.81" fill="#5EE0C4" text-anchor="middle">Sun</text>
+</svg>
