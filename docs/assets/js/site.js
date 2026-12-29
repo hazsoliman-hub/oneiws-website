@@ -154,33 +154,52 @@
   /* ------------------------------------------------- the public film on the home page
      Plays inside its own card, for everyone. The product demo video stays behind registration (openVideo). */
   $$('[data-film]').forEach(function (card) {
-    var btn = $('[data-film-play]', card), note = $('[data-film-note]', card), film = null;
+    var btn = $('[data-film-play]', card), note = $('[data-film-note]', card), film = null, timer = 0, tries = 0, pos = 0;
     if (!btn) return;
-    function reset(text) {
+    function reset(text, from) {
       if (!film) return;
-      var had = film.contains(d.activeElement) || d.activeElement === film;
-      if (d.fullscreenElement === film && d.exitFullscreen) d.exitFullscreen().catch(function () {});
-      else if (film.webkitDisplayingFullscreen && film.webkitExitFullscreen) film.webkitExitFullscreen();
-      film.remove(); film = null;
+      var v = film, had = d.activeElement === v;
+      clearTimeout(timer); film = null; tries = 0; pos = from;
+      if (d.fullscreenElement === v && d.exitFullscreen) d.exitFullscreen().catch(function () {});
+      else if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen();
+      v.removeAttribute('src'); v.load(); v.remove();
       card.classList.remove('playing');
       if (note) note.textContent = text;
       if (had) btn.focus({ preventScroll: true });
     }
-    on(btn, 'click', function () {
-      if (film) return;
-      film = d.createElement('video');
-      film.className = 'mf-film';
-      film.controls = true;
-      film.setAttribute('playsinline', '');
-      film.setAttribute('aria-label', 'OneIWS in 90 seconds');
-      on(film, 'ended', function () { reset('Watch again'); });
-      on(film, 'error', function () { reset("The film couldn't load. Please try again."); });
-      film.src = card.getAttribute('data-film');
-      card.appendChild(film);
-      card.classList.add('playing');
-      film.focus({ preventScroll: true });
+    function start() {
       var p = film.play();
       if (p && p.catch) p.catch(function () { /* the controls stay on screen, so the visitor can press play */ });
+    }
+    // The connection dropped or went quiet: ask for the film again and carry on from the same moment.
+    function reconnect() {
+      if (!film) return;
+      if (tries >= 3) { reset('The connection was lost. Press play to continue.', pos); return; }
+      tries++;
+      film.src = card.getAttribute('data-film');
+      film.load(); start(); watch();
+    }
+    function watch() { clearTimeout(timer); timer = setTimeout(function () { if (film && !film.paused) reconnect(); }, 10000); }
+    on(btn, 'click', function () {
+      if (film) return;
+      var v = film = d.createElement('video');
+      v.className = 'mf-film';
+      v.controls = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('aria-label', 'OneIWS in 90 seconds');
+      function mine(fn) { return function () { if (film === v) fn(); }; }
+      on(v, 'loadedmetadata', mine(function () { if (pos > 0 && pos < v.duration - 1) v.currentTime = pos; }));
+      on(v, 'timeupdate', mine(function () { if (v.readyState > 2 && !v.seeking && v.currentTime > 0) { pos = v.currentTime; if (!v.paused) { tries = 0; clearTimeout(timer); } } }));
+      on(v, 'seeking', mine(function () { if (v.readyState > 0) pos = v.currentTime; }));
+      on(v, 'waiting', mine(watch));
+      on(v, 'pause', mine(function () { clearTimeout(timer); }));
+      on(v, 'ended', mine(function () { reset('Watch again', 0); }));
+      on(v, 'error', mine(function () { clearTimeout(timer); timer = setTimeout(reconnect, 1500); }));
+      v.src = card.getAttribute('data-film');
+      card.appendChild(v);
+      card.classList.add('playing');
+      v.focus({ preventScroll: true });
+      start(); watch();
     });
   });
 
