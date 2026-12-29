@@ -37,6 +37,11 @@
       }
     },
     {
+      "route": "/assets/video/why-oneiws-v2.mp4",
+      "redirect": "/assets/video/why-oneiws-v3.mp4",
+      "statusCode": 302
+    },
+    {
       "route": "/assets/video/*",
       "headers": {
         "Cache-Control": "public, max-age=604800"
@@ -64,6 +69,7 @@
   },
   "mimeTypes": {
     ".webmanifest": "application/manifest+json",
-    ".mp4": "video/mp4"
+    ".mp4": "video/mp4",
+    ".webm": "video/webm"
   }
 }

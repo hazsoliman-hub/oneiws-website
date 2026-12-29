@@ -357,6 +357,8 @@ html.js [data-rv].in { opacity: 1; transform: none; }
 .mf-bar i { height: 2px; background: rgba(255,255,255,.25); border-radius: 2px; overflow: hidden; }
 .mf-bar i::after { content: ""; display: block; width: 18%; height: 100%; background: var(--cyan); animation: mfbar 6s ease-in-out infinite; }
 .mf-film { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; object-fit: contain; background: #03070B; }
+.mf-tag { position: absolute; left: 1rem; top: 1rem; z-index: 4; padding: .3rem .75rem; border-radius: 99px; background: rgba(7,20,26,.8); color: #fff; font: 500 .8125rem/1.25rem var(--f); pointer-events: none; animation: mftag 5s forwards; }
+@keyframes mftag { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 .mf-card.playing { aspect-ratio: 16 / 9; }
 .mf-card.playing .mf-in { visibility: hidden; }
 @keyframes mfbar { 0% { width: 0; } 100% { width: 100%; } }

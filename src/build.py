@@ -359,6 +359,7 @@ SWA_CONFIG = {
         {"route": "/assets/css/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/assets/js/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/assets/img/*", "headers": {"Cache-Control": "public, max-age=604800"}},
+        {"route": "/assets/video/why-oneiws-v2.mp4", "redirect": "/assets/video/why-oneiws-v3.mp4", "statusCode": 302},  # pages left open before v3
         {"route": "/assets/video/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/visitors/*", "headers": {"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer"}},
     ],
@@ -371,7 +372,7 @@ SWA_CONFIG = {
         "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
         "Strict-Transport-Security": "max-age=31536000",
     },
-    "mimeTypes": {".webmanifest": "application/manifest+json", ".mp4": "video/mp4"},
+    "mimeTypes": {".webmanifest": "application/manifest+json", ".mp4": "video/mp4", ".webm": "video/webm"},
 }
 write("staticwebapp.config.json", json.dumps(SWA_CONFIG, indent=2) + "\n")
 print("built", VERSION, "·", len(PAGES), "pages ·", len(_icons), "icons" + (" · pictures still missing: " + ", ".join(sorted(MISSING)) if MISSING else ""))
