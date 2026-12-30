@@ -2,7 +2,7 @@
 
 The OneIWS website. Azure Static Web Apps serves the `docs/` folder.
 
-Pages: `/` (home); `/platform/` with `connected-ecosystem/`, `start-fresh/` and `decision-intelligence/`; `/one-ws-ai/` with `capabilities/`; `/product-tour/`; `/business-value/`; `/editions/` with `tailoring/`; `/security/`; `/about/`; `/book-a-demo/`; plus `/privacy.html`, `/terms.html` and the 404 page.
+Pages: `/` (home); `/platform/` with `connected-ecosystem/`, `start-fresh/` and `decision-intelligence/`; `/one-ws-ai/` with `capabilities/` and `ai-agents-team/`; `/product-tour/`; `/business-value/`; `/editions/` with `tailoring/`; `/security/`; `/about/`; `/book-a-demo/`; plus `/privacy.html`, `/terms.html` and the 404 page.
 
 The design is the Figma prototype "OneIWS Website V9" (modelled on core42.ai, with the Mist palette).
 
@@ -18,7 +18,7 @@ The pages are ordinary scrolling pages that reflow from small phones (320 px) to
 
 ## Pictures
 
-The V9 pictures (Canva art from the Figma file) are in `docs/assets/img/v9/` as WebP at two widths each, listed in `src/images.json`. To replace them, export each picture as PNG strips named `<name>-00.png`, `<name>-01.png`, ... into a folder and run `python3 src/images.py <folder>` (needs Pillow), then rebuild. A missing picture is drawn as a dark stand-in, so the site never links a missing file. The Inside OneIWS cards, the Start fresh areas card and the Decision intelligence stages reuse pictures from `docs/assets/img/v5/`.
+The V9 pictures (Canva art from the Figma file) are in `docs/assets/img/v9/` as WebP at two widths each, listed in `src/images.json`. To replace them, export each picture as PNG strips named `<name>-00.png`, `<name>-01.png`, ... into a folder and run `python3 src/images.py <folder>` (needs Pillow), then rebuild. A missing picture is drawn as a dark stand-in, so the site never links a missing file. The Inside OneIWS cards, the Start fresh areas card and the Decision intelligence stages reuse pictures from `docs/assets/img/v5/`. The phone on the home page (Mobile companion) is a drawing in `docs/assets/img/mobile/`: the app's Home screen redrawn from the Figma design with a sample name and sample figures, not a screenshot; its two charts are separate files so the page can keep their tilt.
 
 ## Product tour
 
@@ -55,6 +55,7 @@ Python 3 only. Check the result through a local web server, for example `cd docs
 - Keep capability statuses current (Available, In pilot, Planned, Coming soon) and update the "Statuses as of" date when they change.
 - Use sample data only.
 - **Never commit product screenshots or the demo video to this repository.** The repository and the website are public. Product screens are shown only to verified visitors, through short-lived links from the verification service.
+- The one public film is `docs/assets/video/why-oneiws-v3.mp4`, the "OneIWS in 90 seconds" card on the home page. It plays without registration. To replace it, add the new file under a new name (browsers keep the old one for a week), update `data-film` in `src/pages/home.html`, delete the old file and rebuild.
 
 ## Product tour access and the visitor report
 

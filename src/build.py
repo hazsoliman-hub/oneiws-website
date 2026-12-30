@@ -115,7 +115,7 @@ def old_pic(path, w, h, alt="", cls=""):
 NAV = [
     ("Platform", "/platform/", [("The challenge", "/platform/"), ("Connected ecosystem", "/platform/connected-ecosystem/"),
                                ("Start fresh", "/platform/start-fresh/"), ("Decision intelligence", "/platform/decision-intelligence/")]),
-    ("One WS AI", "/one-ws-ai/", [("Meet One WS AI", "/one-ws-ai/"), ("Capabilities", "/one-ws-ai/capabilities/")]),
+    ("One WS AI", "/one-ws-ai/", [("Meet One WS AI", "/one-ws-ai/"), ("Capabilities", "/one-ws-ai/capabilities/"), ("AI Agents Team", "/one-ws-ai/ai-agents-team/")]),
     ("Product Tour", "/product-tour/", []),
     ("Business Value", "/business-value/", []),
     ("Editions", "/editions/", [("Deployment", "/editions/"), ("Tailoring", "/editions/tailoring/")]),
@@ -146,7 +146,7 @@ PAGES = [
          next=("Next in Platform", "04 · Decision intelligence", "/platform/decision-intelligence/")),
     dict(slug="platform/decision-intelligence", file="platform-di", title="Decision intelligence · Platform · OneIWS", img="card-platform", group="/platform/", tab=3,
          crumb="Platform", sub="04 · Decision intelligence", h1=("Decision intelligence.", "A core pillar, not another module."),
-         intro="Decision intelligence runs through the whole product, from simplifying everyday work to learning from measured outcomes. The first three stages are in the workspace today. The next four arrive as your workspace matures.",
+         intro="Decision intelligence runs through the whole product, from simplifying everyday work to learning from measured outcomes. The first three stages work from day one; the next four work through your AI team and sharpen as your data grows.",
          desc="Decision intelligence runs through the whole product: seven stages, from simplifying everyday work to learning from measured outcomes.",
          next=("Next in OneIWS", "One WS AI · Beyond conversation", "/one-ws-ai/")),
     dict(slug="one-ws-ai", file="ai-meet", title="Meet One WS AI · OneIWS", img="card-ai", group="/one-ws-ai/", tab=0,
@@ -158,6 +158,11 @@ PAGES = [
          crumb="One WS AI", sub="02 · Capabilities", h1=("What One WS AI can do.", "Each capability shows where it stands today."),
          intro="From answering in context to acting with authorization: every capability below is marked as available in the product, in pilot with users, or planned on the roadmap.",
          desc="What One WS AI can do, and where each capability stands today: available, in pilot or planned.",
+         next=("Next in One WS AI", "03 · AI Agents Team", "/one-ws-ai/ai-agents-team/")),
+    dict(slug="one-ws-ai/ai-agents-team", file="ai-team", title="AI Agents Team · One WS AI · OneIWS", img="card-ai", group="/one-ws-ai/", tab=2,
+         crumb="One WS AI", sub="03 · AI Agents Team", h1=("Meet your AI Agents Team.", "An AI Director and five specialists at work."),
+         intro="Each AI specialist looks after one area of your workspace and follows up with the people who own the work. The AI Director brings it together for your leadership, while AI Assurance and AI Security check the team independently. One WS AI stays your main assistant.",
+         desc="An AI Director and five AI specialists follow up on the work and report to your leadership, while AI Assurance and AI Security check the team independently.",
          next=("Next", "Product Tour · See the workspace at work", "/product-tour/")),
     dict(slug="product-tour", file="tour", title="Product Tour · OneIWS", img="card-tour", scripts=["tour"],
          crumb="Product Tour", h1=("See the workspace", "at work."),
@@ -354,6 +359,8 @@ SWA_CONFIG = {
         {"route": "/assets/css/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/assets/js/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/assets/img/*", "headers": {"Cache-Control": "public, max-age=604800"}},
+        {"route": "/assets/video/why-oneiws-v2.mp4", "redirect": "/assets/video/why-oneiws-v3.mp4", "statusCode": 302},  # pages left open before v3
+        {"route": "/assets/video/*", "headers": {"Cache-Control": "public, max-age=604800"}},
         {"route": "/visitors/*", "headers": {"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer"}},
     ],
     "platform": {"apiRuntime": "node:22"},
@@ -365,7 +372,7 @@ SWA_CONFIG = {
         "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
         "Strict-Transport-Security": "max-age=31536000",
     },
-    "mimeTypes": {".webmanifest": "application/manifest+json"},
+    "mimeTypes": {".webmanifest": "application/manifest+json", ".mp4": "video/mp4"},
 }
 write("staticwebapp.config.json", json.dumps(SWA_CONFIG, indent=2) + "\n")
 
