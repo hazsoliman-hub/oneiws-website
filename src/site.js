@@ -354,15 +354,14 @@
   });
 
   /* ------------------------------------------------- Platform › The challenge: the story in four steps
-     Eight scenes in 40 seconds (a to d: the challenge, e: connected ecosystem, f: start fresh, g and h: decision
+     Eight scenes in about 24 seconds (a to d: the challenge, e: connected ecosystem, f: start fresh, g and h: decision
      intelligence). The page's CSS shows whatever carries the scene's letter in data-in; this draws the lines from
-     the same positions the CSS uses. It pauses while the pointer or keyboard focus is on it, when it is off screen
-     and on request; with reduced motion each step shows one still picture instead. */
+     the same positions the CSS uses. It pauses while keyboard focus is in it, when it is off screen and on
+     request; with reduced motion each step shows one still picture instead. */
   $$('[data-cs]').forEach(function (cs) {
-    var SC = [['a', 5], ['b', 4], ['c', 4], ['d', 3.5], ['e', 7], ['f', 7], ['g', 5.5], ['h', 4]];
-    var CH = [0, 0, 0, 0, 1, 2, 3, 3], START = [], TOTAL = 0;
-    SC.forEach(function (s) { START.push(TOTAL); TOTAL += s[1]; });
-    var CH_START = [0, 16.5, 23.5, 30.5], CH_LEN = [16.5, 7, 7, 9.5], STILL = ['c', 'e', 'f', 'h'];
+    var SC = [['a', 3], ['b', 2.6], ['c', 2.8], ['d', 2.2], ['e', 3.8], ['f', 3.8], ['g', 3], ['h', 3.2]];
+    var CH = [0, 0, 0, 0, 1, 2, 3, 3], START = [], TOTAL = 0, CH_START = [], CH_LEN = [0, 0, 0, 0], STILL = ['c', 'e', 'f', 'h'];
+    SC.forEach(function (s, i) { START.push(TOTAL); if (CH_START[CH[i]] === undefined) CH_START[CH[i]] = TOTAL; CH_LEN[CH[i]] += s[1]; TOTAL += s[1]; });
     var btns = $$('.cs-ch', cs), play = $('.cs-play', cs), stage = $('.cs-stage', cs), diag = $('.cs-diag', cs), svg = $('.cs-svg', cs);
     var NS = 'http://www.w3.org/2000/svg';
     var t = 0, scene = '', last = 0, raf = 0, user = false, hold = false, seen = false;
@@ -410,10 +409,8 @@
       play.setAttribute('aria-label', user ? 'Play the story' : 'Pause the story');
       go();
     });
-    on(stage, 'pointerenter', function (e) { if (e.pointerType === 'mouse') hold = true; });
-    on(stage, 'pointerleave', function () { hold = false; go(); });
-    on(cs, 'focusin', function (e) { try { if (e.target.matches(':focus-visible')) hold = true; } catch (x) { /* older browsers: keep playing */ } });
-    on(cs, 'focusout', function (e) { if (!cs.contains(e.relatedTarget)) { hold = false; go(); } });
+    on(stage, 'focusin', function (e) { try { if (e.target.matches(':focus-visible')) hold = true; } catch (x) { /* older browsers: keep playing */ } });
+    on(stage, 'focusout', function (e) { if (!stage.contains(e.relatedTarget)) { hold = false; go(); } });
     on(d, 'visibilitychange', go);
 
     /* lines, in pixels of the diagram, from the CSS positions */
@@ -440,7 +437,7 @@
       for (var i = 0; i < sys.length; i++) for (var j = i + 1; j < sys.length; j++) {
         var l = line(mesh, sys[i], sys[j], 'm');
         l.style.setProperty('--l', Math.hypot(sys[j][0] - sys[i][0], sys[j][1] - sys[i][1]).toFixed(1));
-        l.style.setProperty('--dl', (k++ * .05).toFixed(2) + 's');
+        l.style.setProperty('--dl', (k++ * .025).toFixed(3) + 's');
       }
       $('.cs-flat', svg).setAttribute('d', 'M0 ' + o[1].toFixed(1) + 'H' + W);
       var beat = $('.cs-beat', svg), y = o[1];
